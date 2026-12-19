@@ -1,0 +1,1692 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+
+  <!-- =========================================================================
+       ZONA 1: METADATOS DE WHATSAPP Y TIPOGRAFÍAS (EDITABLE)
+       Aquí configuras cómo se ve el enlace al compartirlo por WhatsApp/Redes
+       y las 2 fuentes editoriales de esta plantilla de boda.
+       ========================================================================= -->
+
+  <!-- QUÉ ES: Título de la pestaña del navegador.
+       QUÉ EDITAR: "Nuestra Boda — Nombre & Nombre | E-Vite Studio".
+       POR QUÉ: Proyecta cuidado al detalle desde que el invitado abre el link. -->
+  <title>Nuestra Boda — Oswaldo &amp; Mérida | E-Vite Studio</title>
+
+  <!-- QUÉ ES: Título principal en la tarjeta de vista previa de WhatsApp.
+       QUÉ EDITAR: Nombres de los novios (máx. 60 caracteres).
+       POR QUÉ: Llama la atención al instante dentro del chat. -->
+  <meta property="og:title" content="Nuestra Boda — Oswaldo & Mérida" />
+
+  <!-- QUÉ ES: Subtítulo en la vista previa de WhatsApp.
+       QUÉ EDITAR: Fecha con letra y frase breve (máx. 120 caracteres).
+       POR QUÉ: Adelanta la fecha del evento e invita a abrir la invitación. -->
+  <meta property="og:description" content="¡A ponerse guapos que nos vamos a casar! Acompáñanos este 17 de Marzo de 2027." />
+
+  <!-- QUÉ ES: Miniatura de portada en WhatsApp (requiere URL completa https://... menor a 300 KB).
+       QUÉ EDITAR: Pega el enlace Raw de GitHub de la foto principal de los novios.
+       POR QUÉ: WhatsApp no muestra rutas locales ("./img/foto.jpg"). -->
+  <meta property="og:image" content="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1200&q=80" />
+  <meta property="og:type" content="website" />
+
+  <!-- QUÉ ES: Tipografías editoriales de lujo (Cormorant Garamond para títulos + Montserrat para lectura).
+       POR QUÉ: Le da a tu demo de boda un estilo editorial distinto al de XV Años, mostrando variedad en tu catálogo. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =========================================================================
+       ZONA 2: PALETA DE COLORES, FUENTES Y ESTILO VISUAL (EDITABLE)
+       Evolucionamos el verde limón original a un Verde Olivo / Salvia Editorial
+       combinado con Marfil y Dorado Champán para proyectar bodas de alta gama.
+       ========================================================================= */
+    :root {
+      /* QUÉ ES: Color principal de la boda (secciones oscuras, títulos, botones).
+         QUÉ EDITAR: Código Hexadecimal (#3E5040 verde olivo elegante; puedes cambiarlo a #1D2E42 azul marino o #7A4B56 palo de rosa).
+         POR QUÉ: Da sobriedad romántica y hace que la invitación luzca de $500+ MXN. */
+      --color-primario: #3E5040;
+
+      /* QUÉ ES: Tono más profundo del color principal (sobre inicial, degradados y hover).
+         QUÉ EDITAR: Un tono más oscuro que --color-primario.
+         POR QUÉ: Crea profundidad visual sin verse plano. */
+      --color-primario-oscuro: #253227;
+
+      /* QUÉ ES: Tono salvia suave para etiquetas y acentos botánicos sutiles.
+         QUÉ EDITAR: Un tono claro armónico con tu color principal.
+         POR QUÉ: Aporta frescura en badges y separadores. */
+      --color-salvia: #7D9179;
+
+      /* QUÉ ES: Color metálico de acento (bordes finos, divisores, íconos y sello).
+         QUÉ EDITAR: #C5A467 dorado champán (o #B8C4CC plata).
+         POR QUÉ: Aporta el acabado de papelería fina. */
+      --color-acento: #C5A467;
+
+      /* QUÉ ES: Fondo claro editorial de lectura.
+         QUÉ EDITAR: #FAF8F4 (marfil cálido).
+         POR QUÉ: Elimina el saturado de flores repetidas detrás de los textos; 100% legible en celular. */
+      --color-fondo-claro: #FAF8F4;
+
+      /* QUÉ ES: Fondo arena suave para alternar bloques claros.
+         QUÉ EDITAR: #F1ECE3.
+         POR QUÉ: Crea ritmo visual elegante entre secciones. */
+      --color-fondo-arena: #F1ECE3;
+
+      /* QUÉ ES: Fondo interno de tarjetas.
+         QUÉ EDITAR: #FFFFFF.
+         POR QUÉ: Hace destacar horarios, hoteles, dress code y confirmación. */
+      --color-fondo-tarjeta: #FFFFFF;
+
+      /* QUÉ ES: Color principal de texto sobre fondos claros.
+         QUÉ EDITAR: #242A25 (carbón verdoso suave).
+         POR QUÉ: Contraste nítido sin dureza visual. */
+      --color-texto: #242A25;
+
+      /* QUÉ ES: Color secundario para direcciones y notas.
+         QUÉ EDITAR: #646B64.
+         POR QUÉ: Establece jerarquía visual clara. */
+      --color-texto-suave: #646B64;
+
+      /* QUÉ ES: Fuente editorial para nombres, títulos y citas.
+         QUÉ EDITAR: 'Cormorant Garamond', Georgia, serif; */
+      --fuente-titulos: 'Cormorant Garamond', Georgia, serif;
+
+      /* QUÉ ES: Fuente limpia para fechas, horarios, direcciones y botones.
+         QUÉ EDITAR: 'Montserrat', sans-serif; */
+      --fuente-texto: 'Montserrat', sans-serif;
+
+      /* QUÉ ES: Redondeo de esquinas en tarjetas y fotos.
+         QUÉ EDITAR: 16px (moderno y suave). */
+      --radio-bordes: 16px;
+
+      /* QUÉ ES: Oscuridad del degradado inferior de la foto de portada (0.0 a 1.0).
+         QUÉ EDITAR: 0.58 recomendado (sube a 0.72 si la foto de playa es muy luminosa). */
+      --opacidad-portada: 0.58;
+    }
+
+    /* =========================================================================
+       ZONA BLOQUEADA (NO TOCAR) — MAQUETACIÓN, DISEÑO Y RESPONSIVIDAD
+       ========================================================================= */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--fuente-texto);
+      background-color: #E7E3DA;
+      background-image: radial-gradient(circle at top center, #F5F2EB 0%, #DFD9CD 100%);
+      color: var(--color-texto);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    body.no-scroll { overflow: hidden; }
+
+    .app-shell {
+      width: 100%;
+      max-width: 480px;
+      background-color: var(--color-fondo-claro);
+      position: relative;
+      box-shadow: 0 22px 60px rgba(36, 42, 37, 0.18);
+      overflow-x: hidden;
+    }
+
+    .eyebrow {
+      font-size: 0.66rem;
+      font-weight: 600;
+      letter-spacing: 0.26em;
+      text-transform: uppercase;
+      color: var(--color-acento);
+    }
+
+    .section-title {
+      font-family: var(--fuente-titulos);
+      font-size: 2.55rem;
+      font-weight: 600;
+      line-height: 1.1;
+      color: var(--color-primario);
+      margin: 6px 0 12px;
+    }
+    .section-title em { font-style: italic; font-weight: 500; }
+    .section-title.light { color: #F5E7C8; }
+
+    .section-pad {
+      padding: 58px 24px;
+      position: relative;
+    }
+
+    .bg-claro { background-color: var(--color-fondo-claro); color: var(--color-texto); }
+    .bg-arena { background-color: var(--color-fondo-arena); color: var(--color-texto); }
+    .bg-oscuro {
+      background: linear-gradient(160deg, var(--color-primario) 0%, var(--color-primario-oscuro) 100%);
+      color: var(--color-fondo-claro);
+    }
+
+    /* Animaciones suaves */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* Divisor botánico editorial */
+    .ornament {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin: 18px auto;
+      max-width: 220px;
+    }
+    .ornament::before,
+    .ornament::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--color-acento), transparent);
+    }
+    .ornament svg { width: 18px; height: 18px; stroke: var(--color-acento); fill: none; stroke-width: 1.5; flex-shrink: 0; }
+
+    /* Sobre de bienvenida con monograma */
+    .envelope-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: radial-gradient(circle at 50% 30%, var(--color-primario) 0%, var(--color-primario-oscuro) 78%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      transition: opacity 0.75s ease, visibility 0.75s ease, transform 0.75s ease;
+    }
+    .envelope-overlay.hidden {
+      opacity: 0;
+      visibility: hidden;
+      transform: scale(1.04);
+      pointer-events: none;
+    }
+
+    .envelope-card {
+      width: 100%;
+      max-width: 370px;
+      border: 1px solid rgba(197, 164, 103, 0.5);
+      border-radius: var(--radio-bordes);
+      padding: 40px 26px 34px;
+      text-align: center;
+      background: rgba(18, 26, 19, 0.42);
+      backdrop-filter: blur(8px);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.42);
+    }
+
+    .wax-seal {
+      width: 102px;
+      height: 102px;
+      margin: 0 auto 20px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #EFE0BC 0%, var(--color-acento) 55%, #8F713B 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: var(--color-primario-oscuro);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.38), inset 0 0 0 3px rgba(255, 255, 255, 0.32);
+      animation: sealPulse 2.8s ease-in-out infinite;
+    }
+    @keyframes sealPulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.04); } }
+    .wax-seal-mono { font-family: var(--fuente-titulos); font-size: 2rem; font-weight: 700; line-height: 1; letter-spacing: 0.04em; }
+    .wax-seal-sub { font-size: 0.54rem; font-weight: 700; letter-spacing: 0.24em; margin-top: 4px; text-transform: uppercase; }
+
+    .envelope-sub { font-size: 0.66rem; letter-spacing: 0.28em; text-transform: uppercase; color: #EFE0BC; }
+    .envelope-name {
+      font-family: var(--fuente-titulos);
+      font-size: 2.55rem;
+      font-weight: 600;
+      color: #FFFFFF;
+      line-height: 1.08;
+      margin: 8px 0 16px;
+    }
+    .envelope-name em { font-style: italic; color: #EFE0BC; }
+    .envelope-pill {
+      display: inline-block;
+      padding: 8px 18px;
+      border-radius: 999px;
+      border: 1px solid rgba(197, 164, 103, 0.45);
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--color-fondo-claro);
+      font-size: 0.8rem;
+      margin-bottom: 24px;
+    }
+    .envelope-pill strong { color: #F5E7C8; font-weight: 600; }
+
+    .btn-open {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      padding: 15px 22px;
+      border: none;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #EFE0BC 0%, var(--color-acento) 100%);
+      color: var(--color-primario-oscuro);
+      font-family: var(--fuente-texto);
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.3);
+    }
+    .envelope-hint { margin-top: 12px; font-size: 0.68rem; color: rgba(250, 248, 244, 0.72); }
+
+    /* Botón flotante de música */
+    .music-fab {
+      position: fixed;
+      bottom: 20px;
+      right: max(18px, calc(50% - 222px));
+      z-index: 900;
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      border: 1.5px solid var(--color-acento);
+      background: var(--color-primario);
+      color: #F5E7C8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+    }
+    .music-fab.playing::after {
+      content: "";
+      position: absolute;
+      inset: -6px;
+      border-radius: 50%;
+      border: 1.5px solid var(--color-acento);
+      animation: musicRipple 1.8s ease-out infinite;
+    }
+    @keyframes musicRipple { 0% { transform: scale(0.92); opacity: 0.85; } 100% { transform: scale(1.38); opacity: 0; } }
+    .music-bars { display: flex; align-items: flex-end; gap: 3px; height: 16px; }
+    .music-bars span { width: 3px; height: 5px; background: #F5E7C8; border-radius: 2px; }
+    .music-fab.playing .music-bars span:nth-child(1) { animation: barWave 0.9s infinite 0s; }
+    .music-fab.playing .music-bars span:nth-child(2) { animation: barWave 0.9s infinite 0.2s; }
+    .music-fab.playing .music-bars span:nth-child(3) { animation: barWave 0.9s infinite 0.4s; }
+    @keyframes barWave { 0%, 100% { height: 5px; } 50% { height: 16px; } }
+
+    /* Portada Hero */
+    .hero {
+      position: relative;
+      height: 100svh;
+      min-height: 600px;
+      max-height: 840px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      align-items: center;
+      text-align: center;
+      padding: 40px 24px 42px;
+      overflow: hidden;
+      background-color: var(--color-primario-oscuro);
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 22%;
+      z-index: 1;
+    }
+    .hero-gradient {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      background: linear-gradient(
+        to bottom,
+        rgba(18, 26, 19, 0.18) 0%,
+        rgba(18, 26, 19, 0.1) 42%,
+        rgba(18, 26, 19, var(--opacidad-portada)) 74%,
+        rgba(18, 26, 19, 0.92) 100%
+      );
+    }
+    .hero-frame {
+      position: absolute;
+      inset: 16px;
+      border: 1px solid rgba(197, 164, 103, 0.45);
+      border-radius: calc(var(--radio-bordes) - 2px);
+      z-index: 3;
+      pointer-events: none;
+    }
+    .hero-content { position: relative; z-index: 4; color: #FFFFFF; width: 100%; }
+    .hero-tag { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.34em; text-transform: uppercase; color: #F5E7C8; }
+    .hero-couple {
+      font-family: var(--fuente-titulos);
+      font-size: 3.45rem;
+      font-weight: 500;
+      line-height: 1.02;
+      color: #FFFFFF;
+      text-shadow: 0 6px 24px rgba(0, 0, 0, 0.45);
+      margin: 10px 0 6px;
+    }
+    .hero-couple .amp {
+      display: block;
+      font-style: italic;
+      font-size: 2.3rem;
+      color: #F5E7C8;
+      line-height: 0.95;
+      margin: 2px 0;
+    }
+    .hero-date { font-size: 0.86rem; font-weight: 500; letter-spacing: 0.24em; text-transform: uppercase; margin: 10px 0 24px; }
+    .scroll-cue {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      color: #F5E7C8;
+      text-decoration: none;
+      font-size: 0.62rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+    }
+    .scroll-cue svg { width: 18px; height: 18px; stroke: #F5E7C8; animation: bounceDown 2s infinite; }
+    @keyframes bounceDown { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(6px); } }
+
+    /* Bienvenida + Cita Neruda */
+    .lead-banner {
+      font-family: var(--fuente-titulos);
+      font-size: 1.95rem;
+      font-weight: 600;
+      line-height: 1.2;
+      color: var(--color-primario);
+      text-align: center;
+      margin-bottom: 12px;
+    }
+    .quote-photo {
+      width: 100%;
+      height: 215px;
+      object-fit: cover;
+      border-radius: var(--radio-bordes);
+      margin: 20px 0 18px;
+      border: 1px solid rgba(197, 164, 103, 0.4);
+    }
+    .poetic-text {
+      font-family: var(--fuente-titulos);
+      font-size: 1.32rem;
+      font-style: italic;
+      color: var(--color-texto);
+      text-align: center;
+      line-height: 1.5;
+      max-width: 390px;
+      margin: 0 auto;
+    }
+    .poetic-author {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--color-acento);
+      margin-top: 10px;
+      text-align: center;
+    }
+
+    /* Cuenta regresiva */
+    .countdown-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin: 22px 0 18px;
+    }
+    .countdown-box {
+      background: var(--color-fondo-tarjeta);
+      border: 1px solid rgba(197, 164, 103, 0.4);
+      border-radius: var(--radio-bordes);
+      padding: 16px 6px;
+      box-shadow: 0 10px 26px rgba(36, 42, 37, 0.06);
+    }
+    .countdown-num { font-family: var(--fuente-titulos); font-size: 2rem; font-weight: 700; color: var(--color-primario); line-height: 1; }
+    .countdown-label { font-size: 0.58rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-texto-suave); margin-top: 6px; }
+
+    /* Botones */
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 999px;
+      border: 1px solid var(--color-acento);
+      background: transparent;
+      color: var(--color-primario);
+      font-family: var(--fuente-texto);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 14px 20px;
+      border-radius: 999px;
+      border: none;
+      background: linear-gradient(135deg, var(--color-primario) 0%, var(--color-primario-oscuro) 100%);
+      color: #FFFFFF;
+      font-family: var(--fuente-texto);
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      text-decoration: none;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(37, 50, 39, 0.22);
+    }
+
+    /* La Novia y El Novio */
+    .couple-profiles {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 32px;
+      margin-top: 18px;
+    }
+    .profile-card {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(197, 164, 103, 0.35);
+      border-radius: var(--radio-bordes);
+      padding: 26px 20px;
+      text-align: center;
+    }
+    .arch-frame {
+      width: 210px;
+      height: 268px;
+      margin: 14px auto 18px;
+      border-radius: 180px 180px var(--radio-bordes) var(--radio-bordes);
+      padding: 7px;
+      border: 1.5px solid var(--color-acento);
+      background: rgba(255, 255, 255, 0.05);
+    }
+    .arch-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      border-radius: 172px 172px calc(var(--radio-bordes) - 5px) calc(var(--radio-bordes) - 5px);
+    }
+    .profile-fullname {
+      font-family: var(--fuente-titulos);
+      font-size: 1.65rem;
+      font-weight: 600;
+      color: #FFFFFF;
+      line-height: 1.2;
+    }
+    .profile-parents-label {
+      font-size: 0.62rem;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: #EFE0BC;
+      margin: 14px 0 6px;
+    }
+    .profile-parents {
+      font-size: 0.84rem;
+      color: rgba(250, 248, 244, 0.88);
+      line-height: 1.65;
+    }
+
+    /* Padrinos */
+    .family-card {
+      background: var(--color-fondo-tarjeta);
+      border: 1px solid rgba(197, 164, 103, 0.4);
+      border-radius: var(--radio-bordes);
+      padding: 32px 22px;
+      text-align: center;
+      box-shadow: 0 12px 30px rgba(36, 42, 37, 0.06);
+    }
+    .family-names { font-size: 0.98rem; font-weight: 500; color: var(--color-texto); line-height: 1.7; margin-top: 6px; }
+    .family-names .amp { display: block; font-family: var(--fuente-titulos); font-style: italic; font-size: 1.7rem; color: var(--color-acento); line-height: 1.1; }
+
+    /* Ubicaciones */
+    .venue-card {
+      background: var(--color-fondo-tarjeta);
+      border: 1px solid rgba(197, 164, 103, 0.4);
+      border-radius: var(--radio-bordes);
+      overflow: hidden;
+      box-shadow: 0 12px 30px rgba(36, 42, 37, 0.06);
+      margin-top: 22px;
+      text-align: center;
+    }
+    .venue-photo { width: 100%; height: 185px; object-fit: cover; display: block; }
+    .venue-body { padding: 24px 22px 26px; }
+    .venue-icon {
+      width: 44px;
+      height: 44px;
+      margin: -46px auto 12px;
+      border-radius: 50%;
+      background: var(--color-fondo-tarjeta);
+      border: 1px solid var(--color-acento);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      z-index: 2;
+    }
+    .venue-icon svg { width: 20px; height: 20px; stroke: var(--color-primario); fill: none; stroke-width: 1.8; }
+    .venue-type { font-family: var(--fuente-titulos); font-size: 2rem; font-weight: 600; color: var(--color-primario); line-height: 1.1; }
+    .venue-name { font-size: 0.98rem; font-weight: 700; color: var(--color-texto); margin-top: 6px; }
+    .venue-time {
+      display: inline-block;
+      margin: 12px 0;
+      padding: 5px 16px;
+      border-radius: 999px;
+      background: rgba(197, 164, 103, 0.16);
+      color: var(--color-primario);
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+    }
+    .venue-address { font-size: 0.8rem; color: var(--color-texto-suave); margin-bottom: 18px; line-height: 1.55; }
+
+    /* Itinerario vertical SVG */
+    .timeline { position: relative; margin: 28px auto 6px; padding: 8px 0; }
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 0;
+      bottom: 0;
+      width: 1.5px;
+      background: linear-gradient(to bottom, transparent, var(--color-acento) 8%, var(--color-acento) 92%, transparent);
+      transform: translateX(-50%);
+    }
+    .timeline-item { display: grid; grid-template-columns: 1fr 44px 1fr; align-items: center; margin-bottom: 24px; }
+    .timeline-item:last-child { margin-bottom: 0; }
+    .timeline-dot {
+      width: 38px;
+      height: 38px;
+      margin: 0 auto;
+      border-radius: 50%;
+      background: var(--color-fondo-tarjeta);
+      border: 1.5px solid var(--color-acento);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 2;
+    }
+    .timeline-dot svg { width: 17px; height: 17px; stroke: var(--color-primario); fill: none; stroke-width: 1.8; }
+    .timeline-time { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em; color: var(--color-acento); }
+    .timeline-title { font-size: 0.88rem; font-weight: 600; color: var(--color-texto); margin-top: 2px; }
+    .timeline-left { text-align: right; padding-right: 12px; }
+    .timeline-right { text-align: left; padding-left: 12px; }
+
+    /* Código de Vestimenta, Regalos, Hashtag y Niños (Tarjetas limpias) */
+    .info-card {
+      background: var(--color-fondo-tarjeta);
+      border: 1px solid rgba(197, 164, 103, 0.38);
+      border-radius: var(--radio-bordes);
+      padding: 28px 22px;
+      text-align: center;
+      box-shadow: 0 10px 26px rgba(36, 42, 37, 0.05);
+      margin-bottom: 20px;
+    }
+    .info-card:last-child { margin-bottom: 0; }
+
+    .dress-icons {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 28px;
+      margin: 18px 0 14px;
+    }
+    .dress-item { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+    .dress-circle {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: var(--color-fondo-arena);
+      border: 1px solid rgba(197, 164, 103, 0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .dress-circle svg { width: 30px; height: 30px; stroke: var(--color-primario); fill: none; stroke-width: 1.6; }
+    .dress-label { font-size: 0.7rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-texto-suave); }
+    .dress-note {
+      margin-top: 12px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: var(--color-fondo-arena);
+      font-size: 0.78rem;
+      color: var(--color-primario);
+      font-weight: 500;
+    }
+
+    .hashtag-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin: 14px 0 10px;
+      padding: 11px 22px;
+      border-radius: 999px;
+      background: var(--color-primario);
+      color: #F5E7C8;
+      font-family: var(--fuente-titulos);
+      font-size: 1.55rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      cursor: pointer;
+      border: 1px solid var(--color-acento);
+    }
+    .copy-hint { font-size: 0.72rem; color: var(--color-texto-suave); }
+
+    .gift-links { display: flex; flex-direction: column; gap: 10px; margin-top: 16px; }
+
+    /* Galería + Lightbox */
+    .carousel-container {
+      position: relative;
+      margin-top: 22px;
+      border-radius: var(--radio-bordes);
+      overflow: hidden;
+      border: 1.5px solid rgba(197, 164, 103, 0.5);
+    }
+    .carousel-track { display: flex; transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1); touch-action: pan-y; }
+    .carousel-slide { min-width: 100%; height: 340px; cursor: zoom-in; }
+    .carousel-slide img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .carousel-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid rgba(197, 164, 103, 0.6);
+      background: rgba(18, 26, 19, 0.62);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 5;
+    }
+    .carousel-btn.prev { left: 10px; }
+    .carousel-btn.next { right: 10px; }
+    .carousel-dots { display: flex; justify-content: center; gap: 8px; margin-top: 16px; }
+    .carousel-dot { width: 8px; height: 8px; border-radius: 999px; border: none; background: rgba(245, 231, 200, 0.35); cursor: pointer; transition: all 0.3s; }
+    .carousel-dot.active { width: 22px; background: #F5E7C8; }
+    .gallery-tip { text-align: center; font-size: 0.72rem; color: rgba(250, 248, 244, 0.72); margin-top: 10px; }
+
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 9998;
+      background: rgba(14, 20, 15, 0.94);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.3s ease, visibility 0.3s ease;
+    }
+    .lightbox.open { opacity: 1; visibility: visible; }
+    .lightbox img { max-width: 100%; max-height: 84vh; border-radius: 12px; border: 1px solid var(--color-acento); }
+    .lightbox-close {
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 1px solid var(--color-acento);
+      background: var(--color-primario);
+      color: #FFFFFF;
+      font-size: 1.4rem;
+      cursor: pointer;
+    }
+
+    /* Hospedaje */
+    .hotel-card {
+      background: var(--color-fondo-tarjeta);
+      border: 1px solid rgba(197, 164, 103, 0.4);
+      border-radius: var(--radio-bordes);
+      padding: 18px 20px;
+      margin-top: 14px;
+      text-align: left;
+      box-shadow: 0 8px 22px rgba(36, 42, 37, 0.05);
+    }
+    .hotel-name { font-size: 0.96rem; font-weight: 700; color: var(--color-primario); }
+    .hotel-meta { font-size: 0.78rem; color: var(--color-texto-suave); margin: 4px 0 10px; }
+    .hotel-link {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--color-primario);
+      text-decoration: none;
+      border-bottom: 1px solid var(--color-acento);
+      padding-bottom: 2px;
+    }
+
+    /* Pase VIP y RSVP (Con selector Novia / Novio) */
+    .vip-ticket {
+      position: relative;
+      background: linear-gradient(145deg, var(--color-primario) 0%, var(--color-primario-oscuro) 100%);
+      color: #FFFFFF;
+      border-radius: var(--radio-bordes);
+      padding: 26px 22px;
+      text-align: center;
+      border: 1.5px dashed var(--color-acento);
+      margin-bottom: 26px;
+    }
+    .vip-ticket::before,
+    .vip-ticket::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      width: 24px;
+      height: 24px;
+      background: var(--color-fondo-claro);
+      border-radius: 50%;
+      transform: translateY(-50%);
+    }
+    .vip-ticket::before { left: -13px; }
+    .vip-ticket::after { right: -13px; }
+    .ticket-label { font-size: 0.64rem; letter-spacing: 0.25em; text-transform: uppercase; color: #F5E7C8; }
+    .ticket-guest { font-family: var(--fuente-titulos); font-size: 1.6rem; font-weight: 600; margin: 4px 0 12px; }
+    .ticket-divider { height: 1px; width: 75%; margin: 0 auto 14px; background: linear-gradient(90deg, transparent, var(--color-acento), transparent); }
+    .ticket-number { font-family: var(--fuente-titulos); font-size: 3rem; font-weight: 700; color: #F5E7C8; line-height: 1; }
+    .ticket-word { font-size: 0.76rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; margin-left: 8px; }
+
+    .rsvp-card {
+      background: var(--color-fondo-tarjeta);
+      border: 1px solid rgba(197, 164, 103, 0.4);
+      border-radius: var(--radio-bordes);
+      padding: 26px 22px;
+      box-shadow: 0 12px 30px rgba(36, 42, 37, 0.06);
+    }
+    .rsvp-deadline { font-size: 0.8rem; color: var(--color-texto-suave); text-align: center; margin-bottom: 20px; }
+    .form-group { margin-bottom: 16px; text-align: left; }
+    .form-label { display: block; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-primario); margin-bottom: 6px; }
+    .form-input, .form-select, .form-textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(197, 164, 103, 0.5);
+      background: var(--color-fondo-claro);
+      font-family: var(--fuente-texto);
+      font-size: 0.86rem;
+      color: var(--color-texto);
+      outline: none;
+    }
+    .rsvp-toggle { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .rsvp-choice {
+      padding: 12px 10px;
+      border-radius: 12px;
+      border: 1px solid rgba(197, 164, 103, 0.5);
+      background: var(--color-fondo-claro);
+      color: var(--color-texto);
+      font-family: var(--fuente-texto);
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .rsvp-choice.active { background: var(--color-primario); border-color: var(--color-primario); color: #FFFFFF; }
+    .rsvp-feedback {
+      display: none;
+      margin-top: 14px;
+      padding: 12px;
+      border-radius: 12px;
+      background: rgba(197, 164, 103, 0.16);
+      border: 1px solid var(--color-acento);
+      color: var(--color-primario);
+      font-size: 0.8rem;
+      text-align: center;
+    }
+    .rsvp-feedback.show { display: block; }
+
+    /* Cierre y Footer E-Vite Studio */
+    .closing-title {
+      font-family: var(--fuente-titulos);
+      font-size: 2rem;
+      font-weight: 600;
+      color: #F5E7C8;
+      text-align: center;
+      line-height: 1.2;
+      margin-bottom: 10px;
+    }
+    .closing-quote { font-size: 0.9rem; line-height: 1.75; color: rgba(250, 248, 244, 0.85); text-align: center; max-width: 360px; margin: 0 auto 34px; }
+    .studio-footer { border-top: 1px solid rgba(197, 164, 103, 0.3); padding-top: 28px; text-align: center; }
+    .studio-brand { font-family: var(--fuente-titulos); font-size: 1.25rem; font-weight: 700; letter-spacing: 0.28em; color: #F5E7C8; text-transform: uppercase; }
+    .studio-tagline { font-size: 0.68rem; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(250, 248, 244, 0.68); margin: 6px 0 20px; }
+    .btn-studio {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 24px;
+      border-radius: 999px;
+      border: 1px solid #F5E7C8;
+      background: rgba(245, 231, 200, 0.12);
+      color: #FFFFFF;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      text-decoration: none;
+    }
+  </style>
+</head>
+
+<body class="no-scroll">
+  <!-- ZONA BLOQUEADA (NO TOCAR) — ESTRUCTURA HTML -->
+  <audio id="bgAudio" loop preload="none"></audio>
+
+  <div class="envelope-overlay" id="envelopeOverlay" role="dialog" aria-modal="true">
+    <div class="envelope-card">
+      <div class="wax-seal">
+        <div class="wax-seal-mono" id="sealMonogram">O &amp; M</div>
+        <div class="wax-seal-sub">Nuestra Boda</div>
+      </div>
+      <p class="envelope-sub" id="overlayEvent">Nuestra Boda</p>
+      <h1 class="envelope-name" id="overlayNames">Oswaldo <em>&amp;</em> Mérida</h1>
+      <div class="envelope-pill">Invitación para <strong id="overlayGuestName">Apreciable Familia</strong></div>
+      <button class="btn-open" id="openInviteBtn" type="button">Abrir Invitación &rarr;</button>
+      <p class="envelope-hint">Toca para abrir con música</p>
+    </div>
+  </div>
+
+  <button class="music-fab" id="musicFab" type="button" aria-label="Reproducir o pausar música">
+    <div class="music-bars"><span></span><span></span><span></span></div>
+  </button>
+
+  <main class="app-shell">
+    <!-- PORTADA -->
+    <header class="hero" id="inicio">
+      <img id="heroImg" class="hero-bg" alt="Portada Nuestra Boda" onerror="this.style.display='none'" />
+      <div class="hero-gradient"></div>
+      <div class="hero-frame"></div>
+      <div class="hero-content">
+        <p class="hero-tag" id="heroEvent">Nuestra Boda</p>
+        <h1 class="hero-couple" id="heroCouple"></h1>
+        <div class="ornament">
+          <svg viewBox="0 0 24 24"><path d="M12 21s-6-4.35-9-9a5.5 5.5 0 0 1 9-6.2A5.5 5.5 0 0 1 21 12c-3 4.65-9 9-9 9Z"/></svg>
+        </div>
+        <p class="hero-date" id="heroDate"></p>
+        <a href="#bienvenida" class="scroll-cue">
+          <span>Desliza</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+        </a>
+      </div>
+    </header>
+
+    <!-- BIENVENIDA + FRASE PABLO NERUDA -->
+    <section class="section-pad bg-claro" id="bienvenida">
+      <div class="reveal" style="text-align: center;">
+        <p class="eyebrow">El Gran Día</p>
+        <h2 class="lead-banner" id="welcomeText"></h2>
+        <img id="quotePhoto" class="quote-photo" alt="Los Novios" onerror="this.style.display='none'" />
+        <p class="poetic-text" id="poeticText"></p>
+        <p class="poetic-author" id="poeticAuthor"></p>
+      </div>
+    </section>
+
+    <!-- CUENTA REGRESIVA -->
+    <section class="section-pad bg-arena" style="text-align: center;" id="contador">
+      <div class="reveal">
+        <p class="eyebrow">Cuenta Regresiva</p>
+        <h2 class="section-title">Faltan <em>para el sí</em></h2>
+        <div class="countdown-grid">
+          <div class="countdown-box"><div class="countdown-num" id="cdDays">00</div><div class="countdown-label">Días</div></div>
+          <div class="countdown-box"><div class="countdown-num" id="cdHours">00</div><div class="countdown-label">Horas</div></div>
+          <div class="countdown-box"><div class="countdown-num" id="cdMins">00</div><div class="countdown-label">Min</div></div>
+          <div class="countdown-box"><div class="countdown-num" id="cdSecs">00</div><div class="countdown-label">Seg</div></div>
+        </div>
+        <button class="btn-outline" id="addCalendarBtn" type="button">Agregar al Calendario</button>
+      </div>
+    </section>
+
+    <!-- LA NOVIA, EL NOVIO Y SUS PADRES -->
+    <section class="section-pad bg-oscuro" id="novios">
+      <div class="reveal" style="text-align: center;">
+        <p class="eyebrow">Con la bendición de Dios y nuestros padres</p>
+        <h2 class="section-title light">Los Novios</h2>
+      </div>
+      <div class="couple-profiles" id="coupleProfiles"></div>
+    </section>
+
+    <!-- PADRINOS -->
+    <section class="section-pad bg-claro" id="padrinos">
+      <div class="family-card reveal">
+        <p class="eyebrow">Acompañados por</p>
+        <h2 class="section-title" style="font-size: 2.3rem;">Nuestros Padrinos</h2>
+        <div class="family-names" id="godparentsNames"></div>
+      </div>
+    </section>
+
+    <!-- UBICACIONES (CEREMONIA Y RECEPCIÓN) -->
+    <section class="section-pad bg-arena" id="ubicaciones">
+      <div class="reveal" style="text-align: center;">
+        <p class="eyebrow">Detalles del Evento</p>
+        <h2 class="section-title">¿Dónde y Cuándo?</h2>
+      </div>
+      <div id="venuesContainer"></div>
+    </section>
+
+    <!-- ITINERARIO -->
+    <section class="section-pad bg-claro" id="itinerario">
+      <div class="reveal" style="text-align: center;">
+        <p class="eyebrow">Programa del Día</p>
+        <h2 class="section-title">Itinerario</h2>
+      </div>
+      <div class="timeline reveal" id="timelineContainer"></div>
+    </section>
+
+    <!-- CÓDIGO DE VESTIMENTA, MESA DE REGALOS, HASHTAG Y NIÑOS -->
+    <section class="section-pad bg-arena" id="detalles">
+      <div class="info-card reveal">
+        <p class="eyebrow">Dress Code</p>
+        <h2 class="section-title" style="font-size: 2.2rem;">Código de Vestimenta</h2>
+        <p style="font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; font-size: 0.85rem; color: var(--color-primario);" id="dressTitle"></p>
+        <div class="dress-icons">
+          <div class="dress-item">
+            <div class="dress-circle">
+              <svg viewBox="0 0 24 24"><path d="M6 4l3-2h6l3 2 2 5-3 2v11H7V11L4 9l2-5z"/><path d="M12 4v6"/><path d="M10 10l2 3 2-3"/></svg>
+            </div>
+            <span class="dress-label" id="dressMen">Traje formal</span>
+          </div>
+          <div class="dress-item">
+            <div class="dress-circle">
+              <svg viewBox="0 0 24 24"><path d="M9 3l3 4 3-4 2 5-2 4 3 10H6l3-10-2-4 2-5z"/></svg>
+            </div>
+            <span class="dress-label" id="dressWomen">Vestido largo</span>
+          </div>
+        </div>
+        <div class="dress-note" id="dressNote"></div>
+      </div>
+
+      <div class="info-card reveal" id="giftsCard">
+        <p class="eyebrow">Sugerencia de Obsequio</p>
+        <h2 class="section-title" style="font-size: 2.2rem;">Mesa de Regalos</h2>
+        <p style="font-size: 0.85rem; color: var(--color-texto-suave); line-height: 1.7;" id="giftsText"></p>
+        <div class="gift-links" id="giftLinks"></div>
+      </div>
+
+      <div class="info-card reveal" id="hashtagCard">
+        <p class="eyebrow">Comparte tus fotos</p>
+        <h2 class="section-title" style="font-size: 2.2rem;">Nuestro Hashtag</h2>
+        <p style="font-size: 0.84rem; color: var(--color-texto-suave);" id="hashtagDesc"></p>
+        <button type="button" class="hashtag-pill" id="hashtagBtn"></button>
+        <p class="copy-hint" id="copyHint">Toca el hashtag para copiarlo</p>
+      </div>
+
+      <div class="info-card reveal" id="kidsCard">
+        <p class="eyebrow">Nota Especial</p>
+        <h2 class="section-title" style="font-size: 2.2rem;">Los Niños</h2>
+        <p style="font-size: 0.85rem; color: var(--color-texto-suave); line-height: 1.7;" id="kidsText"></p>
+      </div>
+    </section>
+
+    <!-- GALERÍA DE FOTOS -->
+    <section class="section-pad bg-oscuro" id="galeria">
+      <div class="reveal" style="text-align: center;">
+        <p class="eyebrow">Nuestra Historia</p>
+        <h2 class="section-title light">Galería de Fotos</h2>
+      </div>
+      <div class="carousel-container reveal">
+        <div class="carousel-track" id="carouselTrack"></div>
+        <button class="carousel-btn prev" id="prevSlide" type="button" aria-label="Anterior">&lsaquo;</button>
+        <button class="carousel-btn next" id="nextSlide" type="button" aria-label="Siguiente">&rsaquo;</button>
+      </div>
+      <div class="carousel-dots" id="carouselDots"></div>
+      <p class="gallery-tip">Toca una foto para ampliarla</p>
+    </section>
+
+    <!-- HOSPEDAJE -->
+    <section class="section-pad bg-arena" id="hospedaje">
+      <div class="reveal" style="text-align: center;">
+        <p class="eyebrow">Para Invitados Foráneos</p>
+        <h2 class="section-title">Hospedaje</h2>
+        <p style="font-size: 0.84rem; color: var(--color-texto-suave); max-width: 360px; margin: 0 auto 8px;">Para los familiares y amigos que nos acompañan de otras ciudades, les recomendamos:</p>
+      </div>
+      <div id="hotelsContainer" class="reveal"></div>
+    </section>
+
+    <!-- BOLETOS VIP + CONFIRMACIÓN (NOVIA O NOVIO) -->
+    <section class="section-pad bg-claro" id="confirmacion">
+      <div class="reveal" style="text-align: center; margin-bottom: 20px;">
+        <p class="eyebrow">Pase Personal</p>
+        <h2 class="section-title">Tus Boletos</h2>
+      </div>
+
+      <div class="vip-ticket reveal">
+        <p class="ticket-label">Reservamos para</p>
+        <h3 class="ticket-guest" id="ticketGuestName">Apreciable Familia</h3>
+        <div class="ticket-divider"></div>
+        <div>
+          <span class="ticket-number" id="ticketPassesCount">2</span>
+          <span class="ticket-word" id="ticketPassesWord">Boletos</span>
+        </div>
+      </div>
+
+      <div class="rsvp-card reveal">
+        <div style="text-align: center;">
+          <p class="eyebrow">Asistencia</p>
+          <h2 class="section-title" style="font-size: 2.2rem;">Confirma tu Asistencia</h2>
+          <p class="rsvp-deadline" id="rsvpDeadlineText"></p>
+        </div>
+
+        <form id="rsvpForm">
+          <div class="form-group">
+            <label class="form-label" for="guestNameInput">Nombre completo o Familia</label>
+            <input class="form-input" id="guestNameInput" type="text" placeholder="Ej. Familia Gómez" required />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">¿Con quién prefieres confirmar?</label>
+            <div class="rsvp-toggle">
+              <button type="button" class="rsvp-choice active" data-target="novia" id="btnTargetNovia">Con la Novia</button>
+              <button type="button" class="rsvp-choice" data-target="novio" id="btnTargetNovio">Con el Novio</button>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">¿Nos acompañarás?</label>
+            <div class="rsvp-toggle">
+              <button type="button" class="rsvp-choice active" data-attend="si">¡Sí asistiré!</button>
+              <button type="button" class="rsvp-choice" data-attend="no">No podré asistir</button>
+            </div>
+          </div>
+
+          <div class="form-group" id="passesSelectGroup">
+            <label class="form-label" for="passesSelect">Boletos que utilizarás</label>
+            <select class="form-select" id="passesSelect"></select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="guestMessageInput">Buenos deseos para los novios (opcional)</label>
+            <textarea class="form-textarea" id="guestMessageInput" rows="3" placeholder="¡Muchas felicidades en esta nueva etapa!"></textarea>
+          </div>
+
+          <button class="btn-primary" type="submit">Confirmar por WhatsApp</button>
+          <div class="rsvp-feedback" id="rsvpFeedback"></div>
+        </form>
+      </div>
+    </section>
+
+    <!-- CIERRE Y FIRMA E-VITE STUDIO -->
+    <footer class="section-pad bg-oscuro">
+      <div class="reveal">
+        <div class="ornament">
+          <svg viewBox="0 0 24 24"><path d="M12 21s-6-4.35-9-9a5.5 5.5 0 0 1 9-6.2A5.5 5.5 0 0 1 21 12c-3 4.65-9 9-9 9Z"/></svg>
+        </div>
+        <h2 class="closing-title" id="closingTitle"></h2>
+        <p class="closing-quote" id="closingQuote"></p>
+        <div class="studio-footer">
+          <div class="studio-brand" id="studioName"></div>
+          <p class="studio-tagline" id="studioTagline"></p>
+          <a class="btn-studio" id="studioCtaBtn" target="_blank" rel="noopener noreferrer"></a>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true">
+    <button class="lightbox-close" id="lightboxClose" type="button" aria-label="Cerrar">&times;</button>
+    <img id="lightboxImg" src="" alt="Foto ampliada" />
+  </div>
+
+  <script>
+    /* =========================================================================
+       ZONA 3: DATOS DE LA BODA, FOTOS Y MÚSICA EN GITHUB (EDITABLE)
+       Cuando te llegue una pareja nueva, duplica este archivo y edita SOLO
+       lo que está dentro de const CONFIG = { ... };
+       ========================================================================= */
+    const CONFIG = {
+      // QUÉ ES: Etiqueta superior de la portada y del sobre.
+      tituloEvento: "Nuestra Boda",
+
+      // QUÉ ES: Primer nombre del novio y de la novia (para portada, sobre y WhatsApp).
+      nombreNovioCorto: "Oswaldo",
+      nombreNoviaCorto: "Mérida",
+
+      // QUÉ ES: Datos completos de la novia y sus papás.
+      novia: {
+        nombreCompleto: "Mérida Fernández Beltrán",
+        foto: "https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=800&q=80",
+        padres: ["Linda Paola Beltrán Cruz", "Joaquín Fernández Osorio"]
+      },
+
+      // QUÉ ES: Datos completos del novio y sus papás.
+      novio: {
+        nombreCompleto: "Oswaldo Herrera Pérez",
+        foto: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=800&q=80",
+        padres: ["Martín Herrera López", "Alessandra Pérez Guerrero"]
+      },
+
+      // QUÉ ES: Nombres de los padrinos de velación / boda.
+      padrinos: ["José Luis Cabello", "Miriam Cabrera"],
+
+      // QUÉ ES: Fecha legible con letra (más elegante que "Marzo 17,27").
+      fechaTexto: "17 de Marzo de 2027",
+
+      // QUÉ ES: Fecha exacta para la cuenta regresiva (formato obligatorio AAAA-MM-DDTHH:MM:SS).
+      fechaCuentaRegresiva: "2027-03-17T17:00:00",
+
+      // QUÉ ES: Fecha límite para confirmar asistencia (con letra completa).
+      fechaLimiteConfirmacion: "17 de Febrero de 2027",
+
+      // QUÉ ES: Frases de bienvenida, cita romántica y cierre.
+      fraseBienvenida: "¡A ponerse guapos que nos vamos a casar!",
+      frasePoetica: "“Y desde entonces soy porque tú eres, y desde entonces eres, soy y somos, y por amor seré, serás, seremos.”",
+      autorPoema: "— Pablo Neruda",
+      tituloCierre: "Gracias por ser parte de nuestra historia",
+      fraseCierre: "Los momentos más hermosos merecen ser compartidos con las personas que amamos.",
+
+      // QUÉ ES: Canción de fondo en formato .mp3 desde GitHub (acepta ruta local "./musica/cancion.mp3" o enlace Raw de GitHub).
+      musicaUrl: "https://github.com/evitestudio/Canciones/raw/refs/heads/main/%E2%80%98%20Until%20I%20Found%20You%20%E2%80%99%20Stephen%20Sanchez%20%20slowed%20+%20reverb%20(piano%20version).mp3",
+
+      // QUÉ ES: Fotos principales (pega aquí tus links Raw de GitHub o rutas "./img/...").
+      fotoPortada: "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=960&q=80",
+      fotoCita: "https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=900&q=80",
+      fotoIglesia: "https://images.unsplash.com/photo-1548625149-fc4a29cf7092?auto=format&fit=crop&w=900&q=80",
+      fotoSalon: "https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=900&q=80",
+
+      // QUÉ ES: Lista de fotos para el carrusel (puedes agregar o quitar las que necesites).
+      galeria: [
+        "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=900&q=80",
+        "https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=900&q=80",
+        "https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=900&q=80",
+        "https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?auto=format&fit=crop&w=900&q=80"
+      ],
+
+      // QUÉ ES: Datos de la Ceremonia Religiosa.
+      ceremonia: {
+        nombre: "Catedral Metropolitana de la Ciudad de México",
+        hora: "17:00 HRS",
+        direccion: "Plaza de la Constitución S/N, Centro Histórico, Cuauhtémoc, 06000 Ciudad de México, CDMX",
+        mapaUrl: "https://maps.google.com/?q=Catedral+Metropolitana+de+la+Ciudad+de+Mexico"
+      },
+
+      // QUÉ ES: Datos de la Recepción.
+      recepcion: {
+        nombre: "Terrazas AMBI Zócalo",
+        hora: "18:30 HRS",
+        direccion: "Simón Bolívar 34, Centro Histórico, Cuauhtémoc, 06000 Ciudad de México, CDMX",
+        mapaUrl: "https://maps.google.com/?q=Terrazas+AMBI+Zocalo+Simon+Bolivar+34+CDMX"
+      },
+
+      // QUÉ ES: Itinerario del día (corregimos el empalme de Vals 21:00 y Brindis 21:30).
+      // ICONOS DISPONIBLES: "iglesia", "copas", "cena", "musica", "brindis", "estrella"
+      itinerario: [
+        { hora: "17:00 HRS", titulo: "Ceremonia", icono: "iglesia" },
+        { hora: "18:30 HRS", titulo: "Recepción", icono: "copas" },
+        { hora: "19:30 HRS", titulo: "Cena", icono: "cena" },
+        { hora: "21:00 HRS", titulo: "Vals de los Novios", icono: "musica" },
+        { hora: "21:30 HRS", titulo: "Brindis", icono: "brindis" },
+        { hora: "02:00 HRS", titulo: "Fin del evento", icono: "estrella" }
+      ],
+
+      // QUÉ ES: Código de vestimenta en formato limpio y vectorial.
+      vestimenta: {
+        nivel: "Etiqueta Formal",
+        hombres: "Traje oscuro",
+        mujeres: "Vestido largo",
+        nota: "Te pedimos amablemente reservar el color blanco y marfil exclusivamente para la novia."
+      },
+
+      // QUÉ ES: Mesa de regalos / Lluvia de sobres.
+      // TIP: Si no tienen enlaces a tiendas, deja enlaces: [] y solo aparecerá el texto elegante de buzón.
+      regalos: {
+        texto: "Contar con tu presencia es lo más importante para nosotros; si deseas tener un detalle adicional con nuestro nuevo hogar, contaremos con buzón de lluvia de sobres y mesa de regalos en la recepción.",
+        enlaces: [
+          // Ejemplo si el cliente quiere botones de tienda (quita las dos diagonales // para activarlos):
+          // { tienda: "Mesa de Regalos Liverpool", url: "https://mesaderegalos.liverpool.com.mx/" },
+          // { tienda: "Lista de Regalos Amazon", url: "https://www.amazon.com.mx/wedding" }
+        ]
+      },
+
+      // QUÉ ES: Hashtag para Instagram y TikTok.
+      // TIP: En redes sociales el símbolo "&" corta el hashtag, por eso recomendamos #BodaMyO (si prefieres #BODAM&O solo cámbialo aquí).
+      hashtag: {
+        etiqueta: "#BodaMyO",
+        descripcion: "No queremos perder ningún momento de este día tan especial; ayúdanos usando nuestro hashtag al subir tus fotos:"
+      },
+
+      // QUÉ ES: Nota de niños (si la dejas vacía "", la tarjeta se oculta sola).
+      notaNinos: "Los niños son bienvenidos a nuestra boda; sin embargo, te sugerimos estar pendiente de ellos durante el vals de los novios.",
+
+      // QUÉ ES: Hoteles recomendados (si la dejas vacía [], la sección se oculta sola).
+      hospedaje: [
+        {
+          nombre: "Gran Hotel Ciudad de México",
+          distancia: "Frente al Zócalo · A 3 minutos de la Catedral y la Recepción",
+          mapaUrl: "https://maps.google.com/?q=Gran+Hotel+Ciudad+de+Mexico+Zocalo"
+        },
+        {
+          nombre: "Casa de la Luz Hotel Boutique",
+          distancia: "Centro Histórico · A 5 minutos caminando del salón",
+          mapaUrl: "https://maps.google.com/?q=Casa+de+la+Luz+Hotel+Boutique+CDMX"
+        }
+      ],
+
+      // QUÉ ES: Boletos por defecto (se personaliza solo agregando ?invitado=Familia+Gomez&pases=4 al link).
+      pasesPorDefecto: 2,
+
+      // QUÉ ES: Números de WhatsApp para confirmar con la novia o con el novio (52 + 10 dígitos, sin + ni espacios).
+      whatsappNovia: "525500000000",
+      whatsappNovio: "525500000000",
+
+      // QUÉ ES: Tu firma de E-Vite Studio al final (publicidad orgánica gratis).
+      marcaEstudio: {
+        nombre: "E-Vite Studio",
+        eslogan: "Diseña, comparte, celebra.",
+        whatsappEstudio: "525566287099",
+        textoBoton: "¡Quiero una invitación así!"
+      }
+    };
+
+    /* =========================================================================
+       ZONA BLOQUEADA (NO TOCAR) — LÓGICA INTERACTIVA
+       ========================================================================= */
+    const ICONS = {
+      iglesia: '<svg viewBox="0 0 24 24"><path d="M12 2v5"/><path d="M10 4h4"/><path d="M4 21V11l8-5 8 5v10"/><path d="M9 21v-6h6v6"/></svg>',
+      copas: '<svg viewBox="0 0 24 24"><path d="M8 21h8"/><path d="M12 15v6"/><path d="M7 3h10l-1 7a4 4 0 0 1-8 0L7 3z"/></svg>',
+      cena: '<svg viewBox="0 0 24 24"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3v7"/></svg>',
+      musica: '<svg viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>',
+      brindis: '<svg viewBox="0 0 24 24"><path d="M8 22h8"/><path d="M12 15v7"/><path d="M17 2H7l1 8a4 4 0 0 0 8 0l1-8z"/><path d="M12 6h.01"/></svg>',
+      estrella: '<svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>'
+    };
+
+    function normalizeGitHubUrl(url) {
+      if (!url || typeof url !== "string") return "";
+      const clean = url.trim();
+      if (clean.includes("github.com/") && clean.includes("/blob/")) {
+        return clean
+          .replace("https://github.com/", "https://raw.githubusercontent.com/")
+          .replace("/blob/", "/");
+      }
+      return clean;
+    }
+
+    const params = new URLSearchParams(window.location.search);
+    const guestName = (params.get("invitado") || "Apreciable Familia").trim();
+    const rawPasses = parseInt(params.get("pases"), 10);
+    const assignedPasses = Number.isFinite(rawPasses) && rawPasses > 0 && rawPasses <= 20
+      ? rawPasses
+      : CONFIG.pasesPorDefecto;
+
+    function hydrateContent() {
+      const ini1 = CONFIG.nombreNovioCorto.charAt(0).toUpperCase();
+      const ini2 = CONFIG.nombreNoviaCorto.charAt(0).toUpperCase();
+
+      document.getElementById("sealMonogram").innerHTML = `${ini1} &amp; ${ini2}`;
+      document.getElementById("overlayEvent").textContent = CONFIG.tituloEvento;
+      document.getElementById("overlayNames").innerHTML = `${CONFIG.nombreNovioCorto} <em>&amp;</em> ${CONFIG.nombreNoviaCorto}`;
+      document.getElementById("overlayGuestName").textContent = guestName;
+
+      document.getElementById("heroImg").src = normalizeGitHubUrl(CONFIG.fotoPortada);
+      document.getElementById("heroEvent").textContent = CONFIG.tituloEvento;
+      document.getElementById("heroCouple").innerHTML = `${CONFIG.nombreNovioCorto}<span class="amp">&amp;</span>${CONFIG.nombreNoviaCorto}`;
+      document.getElementById("heroDate").textContent = CONFIG.fechaTexto;
+
+      document.getElementById("welcomeText").textContent = CONFIG.fraseBienvenida;
+      document.getElementById("quotePhoto").src = normalizeGitHubUrl(CONFIG.fotoCita);
+      document.getElementById("poeticText").textContent = CONFIG.frasePoetica;
+      document.getElementById("poeticAuthor").textContent = CONFIG.autorPoema;
+
+      const profiles = [
+        { rol: "La Novia", ...CONFIG.novia },
+        { rol: "El Novio", ...CONFIG.novio }
+      ];
+      document.getElementById("coupleProfiles").innerHTML = profiles.map(p => `
+        <article class="profile-card reveal">
+          <p class="eyebrow">${p.rol}</p>
+          <div class="arch-frame">
+            <img src="${normalizeGitHubUrl(p.foto)}" alt="${p.nombreCompleto}" onerror="this.src='https://placehold.co/420x540/3E5040/F5E7C8?text=${encodeURIComponent(p.rol)}'" />
+          </div>
+          <h3 class="profile-fullname">${p.nombreCompleto}</h3>
+          <p class="profile-parents-label">Mis Padres</p>
+          <p class="profile-parents">${p.padres[0]}<br/>${p.padres[1]}</p>
+        </article>
+      `).join("");
+
+      document.getElementById("godparentsNames").innerHTML =
+        `<span>${CONFIG.padrinos[0]}</span><span class="amp">&amp;</span><span>${CONFIG.padrinos[1]}</span>`;
+
+      const venues = [
+        { tipo: "Ceremonia Religiosa", icono: "iglesia", foto: CONFIG.fotoIglesia, ...CONFIG.ceremonia },
+        { tipo: "Recepción", icono: "copas", foto: CONFIG.fotoSalon, ...CONFIG.recepcion }
+      ];
+      document.getElementById("venuesContainer").innerHTML = venues.map(v => `
+        <article class="venue-card reveal">
+          <img class="venue-photo" src="${normalizeGitHubUrl(v.foto)}" alt="${v.nombre}" onerror="this.src='https://placehold.co/800x400/3E5040/F5E7C8?text=${encodeURIComponent(v.tipo)}'" />
+          <div class="venue-body">
+            <div class="venue-icon">${ICONS[v.icono]}</div>
+            <h3 class="venue-type">${v.tipo}</h3>
+            <p class="venue-name">${v.nombre}</p>
+            <span class="venue-time">${v.hora}</span>
+            <p class="venue-address">${v.direccion}</p>
+            <a class="btn-primary" href="${v.mapaUrl}" target="_blank" rel="noopener noreferrer">Ver en Google Maps</a>
+          </div>
+        </article>
+      `).join("");
+
+      document.getElementById("timelineContainer").innerHTML = CONFIG.itinerario.map((item, idx) => {
+        const isLeft = idx % 2 === 0;
+        const block = `<div class="timeline-time">${item.hora}</div><div class="timeline-title">${item.titulo}</div>`;
+        return `
+          <div class="timeline-item">
+            <div class="timeline-left">${isLeft ? block : ""}</div>
+            <div class="timeline-dot">${ICONS[item.icono] || ICONS.estrella}</div>
+            <div class="timeline-right">${!isLeft ? block : ""}</div>
+          </div>
+        `;
+      }).join("");
+
+      document.getElementById("dressTitle").textContent = CONFIG.vestimenta.nivel;
+      document.getElementById("dressMen").textContent = CONFIG.vestimenta.hombres;
+      document.getElementById("dressWomen").textContent = CONFIG.vestimenta.mujeres;
+      document.getElementById("dressNote").textContent = CONFIG.vestimenta.nota;
+
+      document.getElementById("giftsText").textContent = CONFIG.regalos.texto;
+      if (CONFIG.regalos.enlaces && CONFIG.regalos.enlaces.length > 0) {
+        document.getElementById("giftLinks").innerHTML = CONFIG.regalos.enlaces.map(g =>
+          `<a class="btn-outline" href="${g.url}" target="_blank" rel="noopener noreferrer">${g.tienda} &rarr;</a>`
+        ).join("");
+      }
+
+      document.getElementById("hashtagDesc").textContent = CONFIG.hashtag.descripcion;
+      const hashtagBtn = document.getElementById("hashtagBtn");
+      hashtagBtn.textContent = CONFIG.hashtag.etiqueta;
+      hashtagBtn.addEventListener("click", () => {
+        if (navigator.clipboard) {
+          navigator.clipboard.writeText(CONFIG.hashtag.etiqueta).catch(() => {});
+        }
+        document.getElementById("copyHint").textContent = "¡Hashtag copiado! Listo para tus fotos";
+      });
+
+      if (!CONFIG.notaNinos || CONFIG.notaNinos.trim() === "") {
+        document.getElementById("kidsCard").style.display = "none";
+      } else {
+        document.getElementById("kidsText").textContent = CONFIG.notaNinos;
+      }
+
+      const hospedajeSection = document.getElementById("hospedaje");
+      if (!CONFIG.hospedaje || CONFIG.hospedaje.length === 0) {
+        hospedajeSection.style.display = "none";
+      } else {
+        document.getElementById("hotelsContainer").innerHTML = CONFIG.hospedaje.map(h => `
+          <article class="hotel-card">
+            <h3 class="hotel-name">${h.nombre}</h3>
+            <p class="hotel-meta">${h.distancia}</p>
+            <a class="hotel-link" href="${h.mapaUrl}" target="_blank" rel="noopener noreferrer">Ver ubicación &rarr;</a>
+          </article>
+        `).join("");
+      }
+
+      document.getElementById("ticketGuestName").textContent = guestName;
+      document.getElementById("ticketPassesCount").textContent = assignedPasses;
+      document.getElementById("ticketPassesWord").textContent = assignedPasses === 1 ? "Boleto" : "Boletos";
+      document.getElementById("rsvpDeadlineText").textContent = `Favor de confirmar antes del ${CONFIG.fechaLimiteConfirmacion}`;
+      document.getElementById("btnTargetNovia").textContent = `Con ${CONFIG.nombreNoviaCorto}`;
+      document.getElementById("btnTargetNovio").textContent = `Con ${CONFIG.nombreNovioCorto}`;
+
+      if (params.get("invitado")) {
+        document.getElementById("guestNameInput").value = guestName;
+      }
+
+      const passesSelect = document.getElementById("passesSelect");
+      passesSelect.innerHTML = "";
+      for (let i = 1; i <= assignedPasses; i++) {
+        const opt = document.createElement("option");
+        opt.value = i;
+        opt.textContent = i === 1 ? "1 boleto" : `${i} boletos`;
+        if (i === assignedPasses) opt.selected = true;
+        passesSelect.appendChild(opt);
+      }
+
+      document.getElementById("closingTitle").textContent = CONFIG.tituloCierre;
+      document.getElementById("closingQuote").textContent = CONFIG.fraseCierre;
+      document.getElementById("studioName").textContent = CONFIG.marcaEstudio.nombre;
+      document.getElementById("studioTagline").textContent = CONFIG.marcaEstudio.eslogan;
+      const studioBtn = document.getElementById("studioCtaBtn");
+      studioBtn.textContent = CONFIG.marcaEstudio.textoBoton;
+      const msgEstudio = `¡Hola! Vi la invitación digital de boda de ${CONFIG.nombreNovioCorto} y ${CONFIG.nombreNoviaCorto} y me gustaría cotizar una invitación así.`;
+      studioBtn.href = `https://wa.me/${CONFIG.marcaEstudio.whatsappEstudio}?text=${encodeURIComponent(msgEstudio)}`;
+    }
+
+    // Música GitHub Raw + melodía suave de respaldo
+    const bgAudio = document.getElementById("bgAudio");
+    const musicFab = document.getElementById("musicFab");
+    let isPlaying = false;
+    let audioCtx = null;
+    let synthTimer = null;
+    let noteIndex = 0;
+    const harpNotes = [392.00, 493.88, 587.33, 739.99, 659.25, 587.33, 493.88, 440.00];
+
+    function playHarpStep() {
+      if (!audioCtx || !isPlaying) return;
+      try {
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(harpNotes[noteIndex % harpNotes.length], now);
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.exponentialRampToValueAtTime(0.05, now + 0.08);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 1.4);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + 1.45);
+        noteIndex++;
+      } catch (e) {}
+    }
+
+    function startFallbackMusic() {
+      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+      if (!AudioContextClass) return;
+      if (!audioCtx) audioCtx = new AudioContextClass();
+      if (audioCtx.state === "suspended") audioCtx.resume();
+      isPlaying = true;
+      musicFab.classList.add("playing");
+      playHarpStep();
+      clearInterval(synthTimer);
+      synthTimer = setInterval(playHarpStep, 950);
+    }
+
+    function startMusic() {
+      const musicSrc = normalizeGitHubUrl(CONFIG.musicaUrl);
+      if (musicSrc && !musicSrc.includes("TU-USUARIO")) {
+        if (!bgAudio.src || bgAudio.src !== musicSrc) bgAudio.src = musicSrc;
+        bgAudio.play()
+          .then(() => { isPlaying = true; musicFab.classList.add("playing"); })
+          .catch(() => startFallbackMusic());
+      } else {
+        startFallbackMusic();
+      }
+    }
+
+    function pauseMusic() {
+      isPlaying = false;
+      musicFab.classList.remove("playing");
+      bgAudio.pause();
+      clearInterval(synthTimer);
+    }
+
+    musicFab.addEventListener("click", () => (isPlaying ? pauseMusic() : startMusic()));
+
+    document.getElementById("openInviteBtn").addEventListener("click", () => {
+      document.getElementById("envelopeOverlay").classList.add("hidden");
+      document.body.classList.remove("no-scroll");
+      startMusic();
+    });
+
+    // Cuenta regresiva
+    function startCountdown() {
+      const target = new Date(CONFIG.fechaCuentaRegresiva).getTime();
+      const elD = document.getElementById("cdDays");
+      const elH = document.getElementById("cdHours");
+      const elM = document.getElementById("cdMins");
+      const elS = document.getElementById("cdSecs");
+      function update() {
+        const diff = Math.max(0, target - Date.now());
+        elD.textContent = String(Math.floor(diff / 86400000)).padStart(2, "0");
+        elH.textContent = String(Math.floor((diff / 3600000) % 24)).padStart(2, "0");
+        elM.textContent = String(Math.floor((diff / 60000) % 60)).padStart(2, "0");
+        elS.textContent = String(Math.floor((diff / 1000) % 60)).padStart(2, "0");
+      }
+      update();
+      setInterval(update, 1000);
+    }
+
+    // Calendario .ICS
+    document.getElementById("addCalendarBtn").addEventListener("click", () => {
+      const start = new Date(CONFIG.fechaCuentaRegresiva);
+      const end = new Date(start.getTime() + 9 * 3600000);
+      const fmt = (d) => d.toISOString().replace(/[-:]/g, "").split(".")[0] + "Z";
+      const ics = [
+        "BEGIN:VCALENDAR", "VERSION:2.0", "BEGIN:VEVENT",
+        `DTSTART:${fmt(start)}`, `DTEND:${fmt(end)}`,
+        `SUMMARY:${CONFIG.tituloEvento} - ${CONFIG.nombreNovioCorto} y ${CONFIG.nombreNoviaCorto}`,
+        `LOCATION:${CONFIG.ceremonia.nombre}, ${CONFIG.ceremonia.direccion}`,
+        "END:VEVENT", "END:VCALENDAR"
+      ].join("\r\n");
+      const blob = new Blob([ics], { type: "text/calendar;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `Boda-${CONFIG.nombreNovioCorto}-${CONFIG.nombreNoviaCorto}.ics`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    });
+
+    // Galería + Lightbox
+    function initGallery() {
+      const track = document.getElementById("carouselTrack");
+      const dotsWrap = document.getElementById("carouselDots");
+      const lightbox = document.getElementById("lightbox");
+      const lightboxImg = document.getElementById("lightboxImg");
+      let current = 0;
+
+      track.innerHTML = CONFIG.galeria.map((url, idx) => `
+        <div class="carousel-slide">
+          <img src="${normalizeGitHubUrl(url)}" alt="Foto ${idx + 1}" onerror="this.src='https://placehold.co/800x700/3E5040/F5E7C8?text=Foto+${idx + 1}'" />
+        </div>
+      `).join("");
+
+      dotsWrap.innerHTML = CONFIG.galeria.map((_, idx) =>
+        `<button class="carousel-dot ${idx === 0 ? "active" : ""}" type="button" data-idx="${idx}"></button>`
+      ).join("");
+
+      function goTo(idx) {
+        current = (idx + CONFIG.galeria.length) % CONFIG.galeria.length;
+        track.style.transform = `translateX(-${current * 100}%)`;
+        dotsWrap.querySelectorAll(".carousel-dot").forEach((d, i) => d.classList.toggle("active", i === current));
+      }
+
+      document.getElementById("prevSlide").addEventListener("click", () => goTo(current - 1));
+      document.getElementById("nextSlide").addEventListener("click", () => goTo(current + 1));
+      dotsWrap.addEventListener("click", (e) => { if (e.target.dataset.idx !== undefined) goTo(Number(e.target.dataset.idx)); });
+
+      let startX = 0;
+      track.addEventListener("touchstart", (e) => { startX = e.touches[0].clientX; }, { passive: true });
+      track.addEventListener("touchend", (e) => {
+        const diff = startX - e.changedTouches[0].clientX;
+        if (Math.abs(diff) > 40) goTo(diff > 0 ? current + 1 : current - 1);
+      }, { passive: true });
+
+      track.addEventListener("click", (e) => {
+        const img = e.target.closest("img");
+        if (!img) return;
+        lightboxImg.src = img.src;
+        lightbox.classList.add("open");
+      });
+      document.getElementById("lightboxClose").addEventListener("click", () => lightbox.classList.remove("open"));
+      lightbox.addEventListener("click", (e) => { if (e.target === lightbox) lightbox.classList.remove("open"); });
+    }
+
+    // RSVP WhatsApp (con selector Novia / Novio)
+    function initRSVP() {
+      let willAttend = "si";
+      let targetPerson = "novia";
+
+      const targetBtns = document.querySelectorAll("[data-target]");
+      const attendBtns = document.querySelectorAll("[data-attend]");
+      const passesGroup = document.getElementById("passesSelectGroup");
+      const feedback = document.getElementById("rsvpFeedback");
+
+      targetBtns.forEach(btn => {
+        btn.addEventListener("click", () => {
+          targetBtns.forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          targetPerson = btn.dataset.target;
+        });
+      });
+
+      attendBtns.forEach(btn => {
+        btn.addEventListener("click", () => {
+          attendBtns.forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          willAttend = btn.dataset.attend;
+          passesGroup.style.display = willAttend === "si" ? "block" : "none";
+        });
+      });
+
+      document.getElementById("rsvpForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const name = document.getElementById("guestNameInput").value.trim();
+        const passes = document.getElementById("passesSelect").value;
+        const msg = document.getElementById("guestMessageInput").value.trim();
+        const phone = targetPerson === "novia" ? CONFIG.whatsappNovia : CONFIG.whatsappNovio;
+        const recipient = targetPerson === "novia" ? CONFIG.nombreNoviaCorto : CONFIG.nombreNovioCorto;
+
+        let text = `¡Hola ${recipient}! Confirmo asistencia para la boda de ${CONFIG.nombreNovioCorto} y ${CONFIG.nombreNoviaCorto}:\n`;
+        text += `• Invitado: ${name}\n`;
+        text += willAttend === "si"
+          ? `• Respuesta: ¡Sí asistiré! (${passes} ${Number(passes) === 1 ? "boleto" : "boletos"})\n`
+          : `• Respuesta: No podré asistir.\n`;
+        if (msg) text += `• Mensaje: ${msg}`;
+
+        feedback.textContent = `¡Listo, ${name}! Abriendo WhatsApp para confirmar con ${recipient}...`;
+        feedback.classList.add("show");
+        window.open(`https://wa.me/${phone}?text=${encodeURIComponent(text)}`, "_blank", "noopener,noreferrer");
+      });
+    }
+
+    function initScrollReveal() {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+      document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
+    }
+
+    hydrateContent();
+    startCountdown();
+    initGallery();
+    initRSVP();
+    initScrollReveal();
+  </script>
+</body>
+</html>
