@@ -1,0 +1,1462 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+
+  <!-- =========================================================================
+       ZONA 1: METADATOS DE WHATSAPP Y TIPOGRAFÍAS (EDITABLE)
+       Aquí defines cómo se ve el enlace cuando el cliente lo manda por WhatsApp
+       y las 2 fuentes oficiales del diseño.
+       ========================================================================= -->
+
+  <!-- QUÉ ES: Título de la pestaña del navegador.
+       FORMATO: Texto corto ("Mis XV Años - Nombre").
+       POR QUÉ: Da profesionalismo cuando el invitado abre la página en su celular. -->
+  <title>Mis XV Años — Sofía | E-Vite Studio</title>
+
+  <!-- QUÉ ES: Título grande que aparece en la tarjeta de vista previa al compartir el link en WhatsApp/Facebook.
+       FORMATO: Texto corto y emotivo (máx. 60 caracteres).
+       POR QUÉ: Hace que la invitación se vea de lujo antes siquiera de que el invitado la abra. -->
+  <meta property="og:title" content="Mis XV Años — Sofía Mendoza Beltrán" />
+
+  <!-- QUÉ ES: Subtítulo breve debajo del título en la vista previa de WhatsApp.
+       FORMATO: Fecha + invitación corta (máx. 120 caracteres).
+       POR QUÉ: Informa la fecha al instante y motiva a abrir el enlace. -->
+  <meta property="og:description" content="Te invitamos a celebrar el día más especial de mi vida: 1 de Enero de 2027." />
+
+  <!-- QUÉ ES: Foto miniatura que aparece en WhatsApp al mandar el enlace.
+       FORMATO: URL pública completa (https://...) en JPG/PNG menor a 300 KB (ideal 1200x630 px o cuadrada).
+       POR QUÉ: WhatsApp NO lee rutas locales como "./img/foto.jpg"; necesita el enlace https:// completo (por ejemplo tu link Raw de GitHub). -->
+  <meta property="og:image" content="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1200&q=80" />
+
+  <!-- QUÉ ES: Tipo de contenido para redes sociales. FORMATO: Déjalo en "website". POR QUÉ: Estándar requerido por WhatsApp y Facebook. -->
+  <meta property="og:type" content="website" />
+
+  <!-- QUÉ ES: Enlace a Google Fonts para cargar las tipografías.
+       FORMATO: URL de Google Fonts con máximo 2 familias (1 cursiva para títulos cortos + 1 limpia para lectura).
+       POR QUÉ: Usar máximo 2 fuentes mantiene la armonía visual, evita que la página tarde en cargar y se lee perfecto en móvil.
+       CÓMO CAMBIARLAS: Entra a fonts.google.com, elige tus 2 fuentes, copia el <link> y actualiza --fuente-titulos y --fuente-texto en la ZONA 2. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =========================================================================
+       ZONA 2: PALETA DE COLORES, FUENTES Y ESTILO VISUAL (EDITABLE)
+       Cambia estos valores para transformar toda la invitación en 30 segundos
+       (ej. de Vino/Dorado a Rosa Palo/Oro o Azul Noche/Plata).
+       ========================================================================= */
+    :root {
+      /* QUÉ ES: Color principal de la fiesta (secciones oscuras, títulos, botones).
+         FORMATO: Código Hexadecimal (#RRGGBB).
+         POR QUÉ: Define la identidad del evento (vino tinto elegante combina con el vestido). */
+      --color-primario: #6B0F1A;
+
+      /* QUÉ ES: Versión más oscura del color principal (degradados, sobre inicial y efecto al presionar botones).
+         FORMATO: Código Hexadecimal más oscuro que --color-primario.
+         POR QUÉ: Da profundidad visual y aspecto premium en lugar de bloques planos. */
+      --color-primario-oscuro: #42070F;
+
+      /* QUÉ ES: Color metálico o de acento (bordes finos, divisores, íconos, sello de lacre).
+         FORMATO: Código Hexadecimal (ej. #C5A059 dorado champaña, #B8C4CC plata, #D49A9A oro rosa).
+         POR QUÉ: Eleva el valor percibido al instante sin recargar la pantalla. */
+      --color-acento: #C5A059;
+
+      /* QUÉ ES: Fondo claro principal de las secciones de lectura.
+         FORMATO: Código Hexadecimal muy claro (#FAF7F2 blanco hueso / marfil).
+         POR QUÉ: Reemplaza los fondos florales repetidos y saturados; garantiza 100% legibilidad en celular. */
+      --color-fondo-claro: #FAF7F2;
+
+      /* QUÉ ES: Fondo interno de tarjetas (cuenta regresiva, ubicaciones, hoteles, formulario).
+         FORMATO: #FFFFFF (blanco puro).
+         POR QUÉ: Crea un contraste sutil y elegante sobre el fondo marfil. */
+      --color-fondo-tarjeta: #FFFFFF;
+
+      /* QUÉ ES: Color principal del texto sobre fondos claros.
+         FORMATO: #2B2324 (carbón suave).
+         POR QUÉ: Es mucho más elegante y descansa más la vista que el negro puro (#000000). */
+      --color-texto: #2B2324;
+
+      /* QUÉ ES: Color secundario para direcciones, notas y subtítulos.
+         FORMATO: Gris cálido medio (#6E6163).
+         POR QUÉ: Crea jerarquía visual para que el ojo distinga lo más importante al instante. */
+      --color-texto-suave: #6E6163;
+
+      /* QUÉ ES: Tipografía cursiva reservada SOLO para títulos cortos y nombres.
+         FORMATO: 'Nombre de Google Font', cursive;
+         POR QUÉ: Nunca se usa en párrafos largos porque cansa la vista en pantallas pequeñas. */
+      --fuente-titulos: 'Great Vibes', cursive;
+
+      /* QUÉ ES: Tipografía limpia para textos, fechas, horarios, direcciones y botones.
+         FORMATO: 'Nombre de Google Font', sans-serif;
+         POR QUÉ: Asegura lectura nítida y moderna en cualquier celular. */
+      --fuente-texto: 'Montserrat', sans-serif;
+
+      /* QUÉ ES: Redondeo de esquinas en tarjetas, fotos y contenedores.
+         FORMATO: Valor en píxeles (ej. 16px moderno, 6px más clásico, 24px más juvenil).
+         POR QUÉ: Suaviza el diseño y elimina los cortes rectangulares rígidos de Google Sites. */
+      --radio-bordes: 16px;
+
+      /* QUÉ ES: Oscuridad del degradado inferior sobre la foto de portada (de 0.0 a 1.0).
+         FORMATO: Número decimal (0.55 recomendado; sube a 0.70 si la foto es muy clara).
+         POR QUÉ: Garantiza que el nombre y la fecha en blanco siempre se lean con contraste perfecto. */
+      --opacidad-portada: 0.55;
+    }
+
+    /* =========================================================================
+       ZONA BLOQUEADA (NO TOCAR) — ESTRUCTURA Y DISEÑO PROFESIONAL
+       De aquí hacia abajo no necesitas mover nada para cambiar de cliente.
+       ========================================================================= */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--fuente-texto);
+      background-color: #EFEAE2;
+      background-image: radial-gradient(circle at top center, #F7F3EC 0%, #E5DDD2 100%);
+      color: var(--color-texto);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    body.no-scroll { overflow: hidden; }
+
+    .app-shell {
+      width: 100%;
+      max-width: 480px;
+      background-color: var(--color-fondo-claro);
+      position: relative;
+      box-shadow: 0 20px 60px rgba(43, 35, 36, 0.18);
+      overflow-x: hidden;
+    }
+
+    .eyebrow {
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--color-acento);
+    }
+
+    .section-title {
+      font-family: var(--fuente-titulos);
+      font-size: 3.1rem;
+      font-weight: 400;
+      line-height: 1.12;
+      color: var(--color-primario);
+      margin: 6px 0 12px;
+    }
+
+    .section-title.light { color: #F2DFB8; }
+
+    .section-pad {
+      padding: 60px 24px;
+      position: relative;
+    }
+
+    .bg-claro { background-color: var(--color-fondo-claro); color: var(--color-texto); }
+    .bg-oscuro {
+      background: linear-gradient(160deg, var(--color-primario) 0%, var(--color-primario-oscuro) 100%);
+      color: var(--color-fondo-claro);
+    }
+
+    /* Animaciones suaves al hacer scroll */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* Divisor ornamental dorado */
+    .ornament {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin: 18px auto;
+      max-width: 220px;
+    }
+    .ornament::before,
+    .ornament::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--color-acento), transparent);
+    }
+    .ornament svg { width: 16px; height: 16px; fill: var(--color-acento); flex-shrink: 0; }
+
+    /* Pantalla de bienvenida (Sobre / Sello de lacre) */
+    .envelope-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: radial-gradient(circle at 50% 35%, var(--color-primario) 0%, var(--color-primario-oscuro) 75%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      transition: opacity 0.75s ease, visibility 0.75s ease, transform 0.75s ease;
+    }
+    .envelope-overlay.hidden {
+      opacity: 0;
+      visibility: hidden;
+      transform: scale(1.04);
+      pointer-events: none;
+    }
+
+    .envelope-card {
+      width: 100%;
+      max-width: 370px;
+      border: 1px solid rgba(197, 160, 89, 0.5);
+      border-radius: var(--radio-bordes);
+      padding: 42px 26px 36px;
+      text-align: center;
+      background: rgba(20, 4, 7, 0.35);
+      backdrop-filter: blur(8px);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+
+    .wax-seal {
+      width: 100px;
+      height: 100px;
+      margin: 0 auto 20px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #E7CE99 0%, var(--color-acento) 55%, #8E6D32 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: var(--color-primario-oscuro);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.4), inset 0 0 0 3px rgba(255, 255, 255, 0.3);
+      animation: sealPulse 2.8s ease-in-out infinite;
+    }
+    @keyframes sealPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.04); }
+    }
+    .wax-seal-letter { font-family: var(--fuente-titulos); font-size: 2.8rem; line-height: 0.9; margin-top: 4px; }
+    .wax-seal-sub { font-size: 0.6rem; font-weight: 700; letter-spacing: 0.25em; }
+
+    .envelope-sub { font-size: 0.68rem; letter-spacing: 0.28em; text-transform: uppercase; color: #E7CE99; }
+    .envelope-name { font-family: var(--fuente-titulos); font-size: 3.3rem; color: #FFFFFF; line-height: 1.05; margin: 6px 0 14px; }
+    .envelope-pill {
+      display: inline-block;
+      padding: 8px 18px;
+      border-radius: 999px;
+      border: 1px solid rgba(197, 160, 89, 0.45);
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--color-fondo-claro);
+      font-size: 0.82rem;
+      margin-bottom: 24px;
+    }
+    .envelope-pill strong { color: #F2DFB8; font-weight: 600; }
+
+    .btn-open {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      padding: 15px 22px;
+      border: none;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #E7CE99 0%, var(--color-acento) 100%);
+      color: var(--color-primario-oscuro);
+      font-family: var(--fuente-texto);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+    }
+    .envelope-hint { margin-top: 12px; font-size: 0.68rem; color: rgba(250, 247, 242, 0.7); }
+
+    /* Botón flotante de música */
+    .music-fab {
+      position: fixed;
+      bottom: 20px;
+      right: max(18px, calc(50% - 222px));
+      z-index: 900;
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      border: 1.5px solid var(--color-acento);
+      background: var(--color-primario);
+      color: #F2DFB8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+    }
+    .music-fab.playing::after {
+      content: "";
+      position: absolute;
+      inset: -6px;
+      border-radius: 50%;
+      border: 1.5px solid var(--color-acento);
+      animation: musicRipple 1.8s ease-out infinite;
+    }
+    @keyframes musicRipple {
+      0% { transform: scale(0.92); opacity: 0.85; }
+      100% { transform: scale(1.38); opacity: 0; }
+    }
+    .music-bars { display: flex; align-items: flex-end; gap: 3px; height: 16px; }
+    .music-bars span { width: 3px; height: 5px; background: #F2DFB8; border-radius: 2px; }
+    .music-fab.playing .music-bars span:nth-child(1) { animation: barWave 0.9s infinite 0s; }
+    .music-fab.playing .music-bars span:nth-child(2) { animation: barWave 0.9s infinite 0.2s; }
+    .music-fab.playing .music-bars span:nth-child(3) { animation: barWave 0.9s infinite 0.4s; }
+    @keyframes barWave { 0%, 100% { height: 5px; } 50% { height: 16px; } }
+
+    /* Portada Hero */
+    .hero {
+      position: relative;
+      height: 100svh;
+      min-height: 600px;
+      max-height: 840px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      align-items: center;
+      text-align: center;
+      padding: 40px 24px 44px;
+      overflow: hidden;
+      background-color: var(--color-primario-oscuro);
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 22%;
+      z-index: 1;
+    }
+    .hero-gradient {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      background: linear-gradient(
+        to bottom,
+        rgba(0, 0, 0, 0.15) 0%,
+        rgba(0, 0, 0, 0.08) 42%,
+        rgba(20, 4, 7, var(--opacidad-portada)) 75%,
+        rgba(20, 4, 7, 0.92) 100%
+      );
+    }
+    .hero-frame {
+      position: absolute;
+      inset: 16px;
+      border: 1px solid rgba(197, 160, 89, 0.45);
+      border-radius: calc(var(--radio-bordes) - 2px);
+      z-index: 3;
+      pointer-events: none;
+    }
+    .hero-content { position: relative; z-index: 4; color: #FFFFFF; width: 100%; }
+    .hero-tag { font-size: 0.74rem; font-weight: 600; letter-spacing: 0.34em; text-transform: uppercase; color: #F2DFB8; }
+    .hero-name {
+      font-family: var(--fuente-titulos);
+      font-size: 5rem;
+      line-height: 1;
+      color: #FFFFFF;
+      text-shadow: 0 6px 24px rgba(0, 0, 0, 0.45);
+      margin: 6px 0;
+    }
+    .hero-date { font-size: 0.9rem; font-weight: 500; letter-spacing: 0.22em; text-transform: uppercase; margin: 10px 0 24px; }
+    .scroll-cue {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      color: #F2DFB8;
+      text-decoration: none;
+      font-size: 0.64rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+    }
+    .scroll-cue svg { width: 18px; height: 18px; stroke: #F2DFB8; animation: bounceDown 2s infinite; }
+    @keyframes bounceDown { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(6px); } }
+
+    /* Textos de bienvenida y poéticos */
+    .lead-text {
+      font-size: 0.96rem;
+      font-weight: 500;
+      color: var(--color-primario);
+      text-align: center;
+      max-width: 370px;
+      margin: 0 auto 14px;
+    }
+    .poetic-text {
+      font-size: 0.88rem;
+      color: var(--color-texto-suave);
+      text-align: center;
+      max-width: 380px;
+      margin: 0 auto;
+      line-height: 1.75;
+    }
+
+    /* Cuenta regresiva */
+    .countdown-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin: 22px 0 18px;
+    }
+    .countdown-box {
+      background: var(--color-fondo-tarjeta);
+      border: 1px solid rgba(197, 160, 89, 0.4);
+      border-radius: var(--radio-bordes);
+      padding: 16px 6px;
+      box-shadow: 0 10px 26px rgba(43, 35, 36, 0.06);
+    }
+    .countdown-num { font-size: 1.75rem; font-weight: 700; color: var(--color-primario); line-height: 1.1; }
+    .countdown-label { font-size: 0.6rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-texto-suave); margin-top: 6px; }
+
+    /* Botones */
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 999px;
+      border: 1px solid var(--color-acento);
+      background: transparent;
+      color: var(--color-primario);
+      font-family: var(--fuente-texto);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 14px 20px;
+      border-radius: 999px;
+      border: none;
+      background: linear-gradient(135deg, var(--color-primario) 0%, var(--color-primario-oscuro) 100%);
+      color: #FFFFFF;
+      font-family: var(--fuente-texto);
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      text-decoration: none;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(107, 15, 26, 0.24);
+    }
+
+    /* La Quinceañera */
+    .arch-frame {
+      width: 250px;
+      height: 325px;
+      margin: 20px auto 22px;
+      border-radius: 200px 200px var(--radio-bordes) var(--radio-bordes);
+      padding: 8px;
+      border: 1.5px solid var(--color-acento);
+      background: rgba(255, 255, 255, 0.06);
+    }
+    .arch-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      border-radius: 192px 192px calc(var(--radio-bordes) - 6px) calc(var(--radio-bordes) - 6px);
+      display: block;
+    }
+    .quince-fullname { font-size: 1.15rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #FFFFFF; }
+
+    /* Familia */
+    .family-card {
+      background: var(--color-fondo-tarjeta);
+      border: 1px solid rgba(197, 160, 89, 0.4);
+      border-radius: var(--radio-bordes);
+      padding: 34px 22px;
+      text-align: center;
+      box-shadow: 0 12px 30px rgba(43, 35, 36, 0.06);
+    }
+    .family-group + .family-group {
+      margin-top: 28px;
+      padding-top: 26px;
+      border-top: 1px solid rgba(197, 160, 89, 0.25);
+    }
+    .family-names { font-size: 0.98rem; font-weight: 500; color: var(--color-texto); line-height: 1.7; margin-top: 6px; }
+    .family-names .amp { display: block; font-family: var(--fuente-titulos); font-size: 1.8rem; color: var(--color-acento); line-height: 1.1; }
+
+    /* Ubicaciones */
+    .venue-card {
+      background: var(--color-fondo-tarjeta);
+      border: 1px solid rgba(197, 160, 89, 0.4);
+      border-radius: var(--radio-bordes);
+      overflow: hidden;
+      box-shadow: 0 12px 30px rgba(43, 35, 36, 0.06);
+      margin-top: 22px;
+      text-align: center;
+    }
+    .venue-photo { width: 100%; height: 180px; object-fit: cover; display: block; }
+    .venue-body { padding: 24px 22px 26px; }
+    .venue-icon {
+      width: 44px;
+      height: 44px;
+      margin: -46px auto 12px;
+      border-radius: 50%;
+      background: var(--color-fondo-tarjeta);
+      border: 1px solid var(--color-acento);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      z-index: 2;
+    }
+    .venue-icon svg { width: 20px; height: 20px; stroke: var(--color-primario); fill: none; stroke-width: 1.8; }
+    .venue-type { font-family: var(--fuente-titulos); font-size: 2.3rem; color: var(--color-primario); line-height: 1.1; }
+    .venue-name { font-size: 1rem; font-weight: 700; color: var(--color-texto); margin-top: 6px; }
+    .venue-time {
+      display: inline-block;
+      margin: 12px 0;
+      padding: 5px 16px;
+      border-radius: 999px;
+      background: rgba(197, 160, 89, 0.16);
+      color: var(--color-primario);
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+    }
+    .venue-address { font-size: 0.8rem; color: var(--color-texto-suave); margin-bottom: 18px; line-height: 1.55; }
+
+    /* Itinerario vertical SVG */
+    .timeline { position: relative; margin: 30px auto 6px; padding: 8px 0; }
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 0;
+      bottom: 0;
+      width: 1.5px;
+      background: linear-gradient(to bottom, transparent, var(--color-acento) 8%, var(--color-acento) 92%, transparent);
+      transform: translateX(-50%);
+    }
+    .timeline-item { display: grid; grid-template-columns: 1fr 44px 1fr; align-items: center; margin-bottom: 24px; }
+    .timeline-item:last-child { margin-bottom: 0; }
+    .timeline-dot {
+      width: 38px;
+      height: 38px;
+      margin: 0 auto;
+      border-radius: 50%;
+      background: var(--color-fondo-tarjeta);
+      border: 1.5px solid var(--color-acento);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 2;
+    }
+    .timeline-dot svg { width: 17px; height: 17px; stroke: var(--color-primario); fill: none; stroke-width: 1.8; }
+    .timeline-time { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em; color: var(--color-acento); }
+    .timeline-title { font-size: 0.88rem; font-weight: 600; color: var(--color-texto); margin-top: 2px; }
+    .timeline-left { text-align: right; padding-right: 12px; }
+    .timeline-right { text-align: left; padding-left: 12px; }
+
+    /* Galería + Lightbox */
+    .carousel-container {
+      position: relative;
+      margin-top: 22px;
+      border-radius: var(--radio-bordes);
+      overflow: hidden;
+      border: 1.5px solid rgba(197, 160, 89, 0.5);
+    }
+    .carousel-track { display: flex; transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1); touch-action: pan-y; }
+    .carousel-slide { min-width: 100%; height: 380px; cursor: zoom-in; }
+    .carousel-slide img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .carousel-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid rgba(197, 160, 89, 0.6);
+      background: rgba(20, 4, 7, 0.6);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 5;
+    }
+    .carousel-btn.prev { left: 10px; }
+    .carousel-btn.next { right: 10px; }
+    .carousel-dots { display: flex; justify-content: center; gap: 8px; margin-top: 16px; }
+    .carousel-dot { width: 8px; height: 8px; border-radius: 999px; border: none; background: rgba(242, 223, 184, 0.35); cursor: pointer; transition: all 0.3s; }
+    .carousel-dot.active { width: 22px; background: #F2DFB8; }
+    .gallery-tip { text-align: center; font-size: 0.72rem; color: rgba(250, 247, 242, 0.7); margin-top: 10px; }
+
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 9998;
+      background: rgba(15, 4, 6, 0.94);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.3s ease, visibility 0.3s ease;
+    }
+    .lightbox.open { opacity: 1; visibility: visible; }
+    .lightbox img { max-width: 100%; max-height: 84vh; border-radius: 12px; border: 1px solid var(--color-acento); }
+    .lightbox-close {
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 1px solid var(--color-acento);
+      background: var(--color-primario);
+      color: #FFFFFF;
+      font-size: 1.4rem;
+      cursor: pointer;
+    }
+
+    /* Hospedaje */
+    .hotel-card {
+      background: var(--color-fondo-tarjeta);
+      border: 1px solid rgba(197, 160, 89, 0.4);
+      border-radius: var(--radio-bordes);
+      padding: 18px 20px;
+      margin-top: 14px;
+      text-align: left;
+      box-shadow: 0 8px 22px rgba(43, 35, 36, 0.05);
+    }
+    .hotel-name { font-size: 0.96rem; font-weight: 700; color: var(--color-primario); }
+    .hotel-meta { font-size: 0.78rem; color: var(--color-texto-suave); margin: 4px 0 10px; }
+    .hotel-link {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--color-primario);
+      text-decoration: none;
+      border-bottom: 1px solid var(--color-acento);
+      padding-bottom: 2px;
+    }
+
+    /* Pase VIP y RSVP */
+    .vip-ticket {
+      position: relative;
+      background: linear-gradient(145deg, var(--color-primario) 0%, var(--color-primario-oscuro) 100%);
+      color: #FFFFFF;
+      border-radius: var(--radio-bordes);
+      padding: 26px 22px;
+      text-align: center;
+      border: 1.5px dashed var(--color-acento);
+      margin-bottom: 26px;
+    }
+    .vip-ticket::before,
+    .vip-ticket::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      width: 24px;
+      height: 24px;
+      background: var(--color-fondo-claro);
+      border-radius: 50%;
+      transform: translateY(-50%);
+    }
+    .vip-ticket::before { left: -13px; }
+    .vip-ticket::after { right: -13px; }
+    .ticket-label { font-size: 0.65rem; letter-spacing: 0.25em; text-transform: uppercase; color: #F2DFB8; }
+    .ticket-guest { font-size: 1.2rem; font-weight: 600; margin: 6px 0 14px; }
+    .ticket-divider { height: 1px; width: 75%; margin: 0 auto 14px; background: linear-gradient(90deg, transparent, var(--color-acento), transparent); }
+    .ticket-number { font-size: 2.6rem; font-weight: 700; color: #F2DFB8; line-height: 1; }
+    .ticket-word { font-size: 0.76rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; margin-left: 8px; }
+
+    .rsvp-card {
+      background: var(--color-fondo-tarjeta);
+      border: 1px solid rgba(197, 160, 89, 0.4);
+      border-radius: var(--radio-bordes);
+      padding: 26px 22px;
+      box-shadow: 0 12px 30px rgba(43, 35, 36, 0.06);
+    }
+    .rsvp-deadline { font-size: 0.78rem; color: var(--color-texto-suave); text-align: center; margin-bottom: 20px; }
+    .form-group { margin-bottom: 16px; text-align: left; }
+    .form-label { display: block; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-primario); margin-bottom: 6px; }
+    .form-input, .form-select, .form-textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(197, 160, 89, 0.5);
+      background: var(--color-fondo-claro);
+      font-family: var(--fuente-texto);
+      font-size: 0.86rem;
+      color: var(--color-texto);
+      outline: none;
+    }
+    .rsvp-toggle { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .rsvp-choice {
+      padding: 12px 10px;
+      border-radius: 12px;
+      border: 1px solid rgba(197, 160, 89, 0.5);
+      background: var(--color-fondo-claro);
+      color: var(--color-texto);
+      font-family: var(--fuente-texto);
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .rsvp-choice.active { background: var(--color-primario); border-color: var(--color-primario); color: #FFFFFF; }
+    .rsvp-feedback {
+      display: none;
+      margin-top: 14px;
+      padding: 12px;
+      border-radius: 12px;
+      background: rgba(197, 160, 89, 0.15);
+      border: 1px solid var(--color-acento);
+      color: var(--color-primario);
+      font-size: 0.8rem;
+      text-align: center;
+    }
+    .rsvp-feedback.show { display: block; }
+
+    /* Cierre y Footer E-Vite Studio */
+    .closing-quote { font-size: 0.94rem; line-height: 1.75; color: var(--color-fondo-claro); text-align: center; max-width: 380px; margin: 0 auto 36px; }
+    .studio-footer { border-top: 1px solid rgba(197, 160, 89, 0.3); padding-top: 28px; text-align: center; }
+    .studio-brand { font-size: 0.92rem; font-weight: 700; letter-spacing: 0.32em; color: #F2DFB8; text-transform: uppercase; }
+    .studio-tagline { font-size: 0.7rem; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(250, 247, 242, 0.68); margin: 6px 0 20px; }
+    .btn-studio {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 24px;
+      border-radius: 999px;
+      border: 1px solid #F2DFB8;
+      background: rgba(242, 223, 184, 0.12);
+      color: #FFFFFF;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      text-decoration: none;
+    }
+  </style>
+</head>
+
+<body class="no-scroll">
+  <!-- ZONA BLOQUEADA (NO TOCAR) — ESTRUCTURA HTML -->
+  <audio id="bgAudio" loop preload="none"></audio>
+
+  <div class="envelope-overlay" id="envelopeOverlay" role="dialog" aria-modal="true">
+    <div class="envelope-card">
+      <div class="wax-seal">
+        <div class="wax-seal-letter" id="sealInitial">S</div>
+        <div class="wax-seal-sub">· XV ·</div>
+      </div>
+      <p class="envelope-sub" id="overlayEvent">Mis XV Años</p>
+      <h1 class="envelope-name" id="overlayName">Sofía</h1>
+      <div class="envelope-pill">Invitación para <strong id="overlayGuestName">Apreciable Familia</strong></div>
+      <button class="btn-open" id="openInviteBtn" type="button">Abrir Invitación &rarr;</button>
+      <p class="envelope-hint">Toca para abrir con música</p>
+    </div>
+  </div>
+
+  <button class="music-fab" id="musicFab" type="button" aria-label="Reproducir o pausar música">
+    <div class="music-bars"><span></span><span></span><span></span></div>
+  </button>
+
+  <main class="app-shell">
+    <header class="hero" id="inicio">
+      <img id="heroImg" class="hero-bg" alt="Portada XV Años" onerror="this.style.display='none'" />
+      <div class="hero-gradient"></div>
+      <div class="hero-frame"></div>
+      <div class="hero-content">
+        <p class="hero-tag" id="heroEvent">Mis XV Años</p>
+        <h1 class="hero-name" id="heroName">Sofía</h1>
+        <div class="ornament"><svg viewBox="0 0 24 24"><path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z"/></svg></div>
+        <p class="hero-date" id="heroDate"></p>
+        <a href="#bienvenida" class="scroll-cue">
+          <span>Desliza</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+        </a>
+      </div>
+    </header>
+
+    <section class="section-pad bg-claro" id="bienvenida">
+      <div class="reveal" style="text-align: center;">
+        <p class="lead-text" id="welcomeText"></p>
+        <div class="ornament"><svg viewBox="0 0 24 24"><path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z"/></svg></div>
+        <p class="poetic-text" id="poeticText"></p>
+      </div>
+    </section>
+
+    <section class="section-pad bg-claro" style="padding-top: 8px; text-align: center;" id="contador">
+      <div class="reveal">
+        <p class="eyebrow">Cuenta Regresiva</p>
+        <h2 class="section-title">Faltan</h2>
+        <div class="countdown-grid">
+          <div class="countdown-box"><div class="countdown-num" id="cdDays">00</div><div class="countdown-label">Días</div></div>
+          <div class="countdown-box"><div class="countdown-num" id="cdHours">00</div><div class="countdown-label">Horas</div></div>
+          <div class="countdown-box"><div class="countdown-num" id="cdMins">00</div><div class="countdown-label">Min</div></div>
+          <div class="countdown-box"><div class="countdown-num" id="cdSecs">00</div><div class="countdown-label">Seg</div></div>
+        </div>
+        <button class="btn-outline" id="addCalendarBtn" type="button">Agregar al Calendario</button>
+      </div>
+    </section>
+
+    <section class="section-pad bg-oscuro" id="quinceanera">
+      <div class="reveal" style="text-align: center;">
+        <p class="eyebrow">Con gran alegría</p>
+        <h2 class="section-title light">La Quinceañera</h2>
+        <div class="arch-frame">
+          <img id="quincePhoto" alt="La Quinceañera" onerror="this.src='https://placehold.co/500x650/6B0F1A/F2DFB8?text=XV+Anos'" />
+        </div>
+        <h3 class="quince-fullname" id="quinceFullName"></h3>
+      </div>
+    </section>
+
+    <section class="section-pad bg-claro" id="familia">
+      <div class="family-card reveal">
+        <div class="family-group">
+          <p class="eyebrow">Con la bendición de</p>
+          <h2 class="section-title" style="font-size: 2.6rem;">Mis Padres</h2>
+          <div class="family-names" id="parentsNames"></div>
+        </div>
+        <div class="family-group">
+          <p class="eyebrow">Acompañada por</p>
+          <h2 class="section-title" style="font-size: 2.6rem;">Mis Padrinos</h2>
+          <div class="family-names" id="godparentsNames"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-pad bg-claro" style="padding-top: 8px;" id="ubicaciones">
+      <div class="reveal" style="text-align: center;">
+        <p class="eyebrow">Detalles del Evento</p>
+        <h2 class="section-title">¿Dónde y Cuándo?</h2>
+      </div>
+      <div id="venuesContainer"></div>
+    </section>
+
+    <section class="section-pad bg-claro" style="padding-top: 12px;" id="itinerario">
+      <div class="reveal" style="text-align: center;">
+        <p class="eyebrow">Programa del Día</p>
+        <h2 class="section-title">Itinerario</h2>
+      </div>
+      <div class="timeline reveal" id="timelineContainer"></div>
+    </section>
+
+    <section class="section-pad bg-oscuro" id="galeria">
+      <div class="reveal" style="text-align: center;">
+        <p class="eyebrow">Recuerdos</p>
+        <h2 class="section-title light">Galería</h2>
+      </div>
+      <div class="carousel-container reveal">
+        <div class="carousel-track" id="carouselTrack"></div>
+        <button class="carousel-btn prev" id="prevSlide" type="button" aria-label="Anterior">&lsaquo;</button>
+        <button class="carousel-btn next" id="nextSlide" type="button" aria-label="Siguiente">&rsaquo;</button>
+      </div>
+      <div class="carousel-dots" id="carouselDots"></div>
+      <p class="gallery-tip">Toca una foto para ampliarla</p>
+    </section>
+
+    <section class="section-pad bg-claro" id="hospedaje">
+      <div class="reveal" style="text-align: center;">
+        <p class="eyebrow">Para Invitados Foráneos</p>
+        <h2 class="section-title">Hospedaje</h2>
+      </div>
+      <div id="hotelsContainer" class="reveal"></div>
+    </section>
+
+    <section class="section-pad bg-claro" style="padding-top: 8px;" id="confirmacion">
+      <div class="reveal" style="text-align: center; margin-bottom: 20px;">
+        <p class="eyebrow">Pase Personal</p>
+        <h2 class="section-title">Tus Boletos</h2>
+      </div>
+
+      <div class="vip-ticket reveal">
+        <p class="ticket-label">Pase Reservado Para</p>
+        <h3 class="ticket-guest" id="ticketGuestName">Apreciable Familia</h3>
+        <div class="ticket-divider"></div>
+        <div>
+          <span class="ticket-number" id="ticketPassesCount">2</span>
+          <span class="ticket-word" id="ticketPassesWord">Pases</span>
+        </div>
+      </div>
+
+      <div class="rsvp-card reveal">
+        <div style="text-align: center;">
+          <p class="eyebrow">Asistencia</p>
+          <h2 class="section-title" style="font-size: 2.5rem;">Confirma tu Asistencia</h2>
+          <p class="rsvp-deadline" id="rsvpDeadlineText"></p>
+        </div>
+
+        <form id="rsvpForm">
+          <div class="form-group">
+            <label class="form-label" for="guestNameInput">Nombre completo o Familia</label>
+            <input class="form-input" id="guestNameInput" type="text" placeholder="Ej. Familia Gómez" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label">¿Nos acompañarás?</label>
+            <div class="rsvp-toggle">
+              <button type="button" class="rsvp-choice active" data-attend="si">¡Sí asistiré!</button>
+              <button type="button" class="rsvp-choice" data-attend="no">No podré asistir</button>
+            </div>
+          </div>
+          <div class="form-group" id="passesSelectGroup">
+            <label class="form-label" for="passesSelect">Pases que utilizarás</label>
+            <select class="form-select" id="passesSelect"></select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="guestMessageInput">Mensaje para la quinceañera (opcional)</label>
+            <textarea class="form-textarea" id="guestMessageInput" rows="3" placeholder="¡Muchas felicidades!"></textarea>
+          </div>
+          <button class="btn-primary" type="submit">Confirmar por WhatsApp</button>
+          <div class="rsvp-feedback" id="rsvpFeedback"></div>
+        </form>
+      </div>
+    </section>
+
+    <footer class="section-pad bg-oscuro">
+      <div class="reveal">
+        <div class="ornament"><svg viewBox="0 0 24 24"><path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z"/></svg></div>
+        <p class="closing-quote" id="closingQuote"></p>
+        <div class="studio-footer">
+          <div class="studio-brand" id="studioName"></div>
+          <p class="studio-tagline" id="studioTagline"></p>
+          <a class="btn-studio" id="studioCtaBtn" target="_blank" rel="noopener noreferrer"></a>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true">
+    <button class="lightbox-close" id="lightboxClose" type="button" aria-label="Cerrar">&times;</button>
+    <img id="lightboxImg" src="" alt="Foto ampliada" />
+  </div>
+
+  <script>
+    /* =========================================================================
+       ZONA 3: DATOS DEL CLIENTE, FOTOS Y MÚSICA EN GITHUB (EDITABLE)
+       Cuando te llegue un cliente nuevo, SOLO duplica este archivo y edita
+       los textos/enlaces dentro de const CONFIG = { ... };
+       ========================================================================= */
+    const CONFIG = {
+      // QUÉ ES: Nombre corto que aparece en el sello, el sobre y la portada gigante.
+      // FORMATO: Una palabra o primer nombre entre comillas.
+      // POR QUÉ: En letra cursiva grande, un solo nombre se ve más limpio y elegante.
+      nombreCorto: "Sofía",
+
+      // QUÉ ES: Nombre completo en la sección "La Quinceañera" y en el evento del calendario.
+      // FORMATO: Nombre y apellidos SIN punto final.
+      // POR QUÉ: En papelería formal nunca se pone punto final a los nombres propios.
+      nombreCompleto: "Sofía Mendoza Beltrán",
+
+      // QUÉ ES: Etiqueta superior de la portada y del sobre.
+      // FORMATO: Texto corto ("Mis XV Años", "Nuestra Boda", "Mi Bautizo").
+      // POR QUÉ: Te permite reutilizar esta misma plantilla para otros tipos de evento.
+      tituloEvento: "Mis XV Años",
+
+      // QUÉ ES: Fecha legible que se muestra en la portada.
+      // FORMATO: Fecha con letra ("1 de Enero de 2027"), nunca "01/01/2027".
+      // POR QUÉ: Escribir el mes con letra eleva la elegancia percibida del diseño.
+      fechaTexto: "1 de Enero de 2028",
+
+      // QUÉ ES: Fecha y hora exacta para la cuenta regresiva en tiempo real.
+      // FORMATO: Obligatorio "AAAA-MM-DDTHH:MM:SS" (formato 24 horas).
+      // POR QUÉ: Si cambias el formato (ej. con diagonales), el contador marcará error en iPhone/Safari.
+      fechaCuentaRegresiva: "2028-01-01T17:00:00",
+
+      // QUÉ ES: Fecha límite para que los invitados confirmen asistencia.
+      // FORMATO: Fecha con letra ("8 de Diciembre de 2026").
+      // POR QUÉ: Da claridad a los invitados y ayuda a los papás a cerrar su lista a tiempo.
+      fechaLimiteConfirmacion: "8 de Diciembre de 2027",
+
+      // QUÉ ES: Frase corta de bienvenida justo debajo de la portada.
+      // FORMATO: 1 a 2 renglones.
+      // POR QUÉ: Recibe al invitado con calidez y buena redacción.
+      fraseBienvenida: "Te invitamos a celebrar con nosotros el día más especial de mi vida: mis XV años.",
+
+      // QUÉ ES: Frase emotiva o poema de la quinceañera.
+      // FORMATO: 3 a 4 renglones en texto normal (el diseño la muestra en fuente limpia, no cursiva).
+      // POR QUÉ: Evita fatiga visual al leer en pantalla de celular.
+      frasePoetica: "Son mis quince años una ilusión sin igual, fábrica de lindos momentos que nunca voy a olvidar. Por eso quiero celebrarlos con mi familia y amigos en esta noche tan especial.",
+
+      // QUÉ ES: Mensaje de despedida de los padres en el bloque final.
+      // FORMATO: 2 a 3 renglones.
+      // POR QUÉ: Cierra la experiencia emocional antes del botón de tu estudio.
+      fraseCierre: "Hace 15 años nuestra princesa vino a alegrar nuestras vidas; por eso te invitamos a acompañarnos a celebrar su día con amor y alegría.",
+
+      // QUÉ ES: Canción de fondo en formato .mp3 alojada en GitHub.
+      // FORMATO (2 FORMAS CORRECTAS DE USAR GITHUB):
+      //   (A) RUTA RELATIVA (Recomendada si subes el HTML y el MP3 al mismo repo de GitHub Pages):
+      //       "./musica/cancion.mp3"
+      //   (B) ENLACE DIRECTO RAW (Si guardas tus canciones en un repositorio aparte de GitHub):
+      //       "https://raw.githubusercontent.com/TU-USUARIO/TU-REPO/main/cancion.mp3"
+      // POR QUÉ: Los enlaces normales "github.com/.../blob/..." abren una página web, NO el audio.
+      //          (Igual incluí un convertidor automático abajo por si pegas un link "blob" por accidente).
+      //          NOTA: Si queda vacío o el link falla, sonará una melodía suave de respaldo.
+      musicaUrl: "https://github.com/evitestudio/Canciones/raw/refs/heads/main/Ed%20Sheeran%20-%20photograph%20%20sub%20espa%C3%B1ol.mp3",
+
+      // QUÉ ES: Foto principal de la portada (pantalla completa).
+      // FORMATO: Ruta local "./img/portada.jpg" o URL Raw de GitHub (ideal vertical, peso < 300 KB en JPG/WebP).
+      // POR QUÉ: Fotos mayores a 1 MB hacen lenta la invitación en datos móviles.
+      fotoPortada: "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=960&q=80",
+
+      // QUÉ ES: Foto dentro del marco en arco de "La Quinceañera".
+      // FORMATO: Ruta local "./img/quinceanera.jpg" o URL Raw de GitHub (vertical, < 300 KB).
+      // POR QUÉ: El formato vertical centra mejor el rostro dentro del arco dorado.
+      fotoQuinceanera: "https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=800&q=80",
+
+      // QUÉ ES: Foto de la iglesia o templo en la tarjeta de Ceremonia.
+      // FORMATO: Horizontal (16:9), "./img/iglesia.jpg" o URL Raw (< 300 KB).
+      // POR QUÉ: Ayuda a los invitados a reconocer el lugar al llegar.
+      fotoIglesia: "https://images.unsplash.com/photo-1548625149-fc4a29cf7092?auto=format&fit=crop&w=900&q=80",
+
+      // QUÉ ES: Foto del salón o jardín en la tarjeta de Recepción.
+      // FORMATO: Horizontal (16:9), "./img/salon.jpg" o URL Raw (< 300 KB).
+      // POR QUÉ: Da un aspecto visual más completo que solo poner texto.
+      fotoSalon: "https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=900&q=80",
+
+      // QUÉ ES: Lista de fotos para el carrusel deslizable (puedes poner 3, 4, 5 o más).
+      // FORMATO: Cada foto entre comillas separada por coma (ej. "./img/foto1.jpg", "./img/foto2.jpg").
+      // POR QUÉ: El carrusel y los puntitos indicadores se ajustan solos a la cantidad de fotos que pongas.
+      galeria: [
+        "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=900&q=80",
+        "https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=900&q=80",
+        "https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=900&q=80",
+        "https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?auto=format&fit=crop&w=900&q=80"
+      ],
+
+      // QUÉ ES: Nombres de mamá y papá.
+      // FORMATO: Lista de 2 nombres entre comillas.
+      // POR QUÉ: El diseño coloca automáticamente el símbolo "&" dorado entre ambos.
+      padres: ["Ana Luisa Beltrán Reyes", "Oswaldo Mendoza Pereira"],
+
+      // QUÉ ES: Nombres de los padrinos.
+      // FORMATO: Lista de 2 nombres entre comillas.
+      // POR QUÉ: Mantiene la misma simetría elegante que el bloque de padres.
+      padrinos: ["Carmen Beltrán Reyes", "Juan Ramón del Lago Pérez"],
+
+      // QUÉ ES: Datos de la Ceremonia Religiosa.
+      // FORMATO: Edita solo lo que está entre comillas en nombre, hora, direccion y mapaUrl.
+      // POR QUÉ: El botón "Ver en Google Maps" abre directamente la ruta GPS en el celular del invitado.
+      ceremonia: {
+        nombre: "Basílica de Santa María de Guadalupe",
+        hora: "17:00 HRS",
+        direccion: "Fray Juan de Zumárraga No. 2, Villa Gustavo A. Madero, 07050 Ciudad de México, CDMX",
+        mapaUrl: "https://maps.google.com/?q=Basilica+de+Santa+Maria+de+Guadalupe+CDMX"
+      },
+
+      // QUÉ ES: Datos de la Recepción / Fiesta.
+      // FORMATO: Edita solo lo que está entre comillas.
+      // POR QUÉ: Se renderiza con el mismo diseño limpio y consistente que la ceremonia.
+      recepcion: {
+        nombre: "Salón Royal Rizzo Lindavista",
+        hora: "18:30 HRS",
+        direccion: "Av. Insurgentes Nte. 1970, Lindavista, Gustavo A. Madero, 07300 Ciudad de México, CDMX",
+        mapaUrl: "https://maps.google.com/?q=Salon+Royal+Rizzo+Lindavista+CDMX"
+      },
+
+      // QUÉ ES: Línea del tiempo del evento (siempre nítida en SVG, nunca pixelada).
+      // FORMATO: { hora: "HH:MM HRS", titulo: "Actividad", icono: "iglesia|copas|cena|musica|brindis|estrella" }
+      // POR QUÉ: Ya corregimos el empalme de Vals (21:00) y Brindis (21:30); puedes agregar o quitar filas libremente.
+      itinerario: [
+        { hora: "17:00 HRS", titulo: "Ceremonia", icono: "iglesia" },
+        { hora: "18:30 HRS", titulo: "Recepción", icono: "copas" },
+        { hora: "19:30 HRS", titulo: "Cena", icono: "cena" },
+        { hora: "21:00 HRS", titulo: "Vals", icono: "musica" },
+        { hora: "21:30 HRS", titulo: "Brindis", icono: "brindis" },
+        { hora: "02:00 HRS", titulo: "Fin del evento", icono: "estrella" }
+      ],
+
+      // QUÉ ES: Hoteles sugeridos para invitados que vienen de fuera.
+      // FORMATO: { nombre, distancia, mapaUrl }. Si el cliente no quiere hospedaje, deja la lista vacía: [].
+      // POR QUÉ: Si la dejas vacía [], la sección entera de Hospedaje se oculta sola.
+      hospedaje: [
+        {
+          nombre: "City Express by Marriott La Raza",
+          distancia: "A 10 min del salón · Av. Insurgentes Norte 1812, Lindavista",
+          mapaUrl: "https://maps.google.com/?q=City+Express+by+Marriott+La+Raza+CDMX"
+        },
+        {
+          nombre: "Hotel Courtyard / Zona Lindavista",
+          distancia: "A 8 min del salón · Zona Lindavista, Gustavo A. Madero, CDMX",
+          mapaUrl: "https://maps.google.com/?q=Hoteles+en+Lindavista+Gustavo+A+Madero+CDMX"
+        }
+      ],
+
+      // QUÉ ES: Número de boletos que aparece por defecto si mandas el enlace sin personalizar.
+      // FORMATO: Número entero (sin comillas).
+      // POR QUÉ: Para personalizar por familia SIN editar código, solo agrega esto al final de tu link:
+      //          ?invitado=Familia+Gomez&pases=4
+      pasesPorDefecto: 2,
+
+      // QUÉ ES: WhatsApp de los papás o la quinceañera donde llegarán las confirmaciones (RSVP).
+      // FORMATO: Código de país (52 en México) + 10 dígitos, SIN signo +, SIN espacios ni guiones.
+      // POR QUÉ: WhatsApp requiere el número limpio para abrir el chat directo.
+      whatsappConfirmacion: "525500000000",
+
+      // QUÉ ES: Tu firma comercial al final de cada invitación (publicidad orgánica gratis).
+      // FORMATO: Tus datos de E-Vite Studio y tu número de WhatsApp de ventas (52 + 10 dígitos).
+      // POR QUÉ: Cada invitado de la fiesta es un cliente potencial para ti.
+      marcaEstudio: {
+        nombre: "E-Vite Studio",
+        eslogan: "Diseña, comparte, celebra.",
+        whatsappEstudio: "525566287099",
+        textoBoton: "¡Quiero una invitación así!"
+      }
+    };
+
+    /* =========================================================================
+       ZONA BLOQUEADA (NO TOCAR) — LÓGICA INTERACTIVA
+       ========================================================================= */
+    const ICONS = {
+      iglesia: '<svg viewBox="0 0 24 24"><path d="M12 2v5"/><path d="M10 4h4"/><path d="M4 21V11l8-5 8 5v10"/><path d="M9 21v-6h6v6"/></svg>',
+      copas: '<svg viewBox="0 0 24 24"><path d="M8 21h8"/><path d="M12 15v6"/><path d="M7 3h10l-1 7a4 4 0 0 1-8 0L7 3z"/></svg>',
+      cena: '<svg viewBox="0 0 24 24"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3v7"/></svg>',
+      musica: '<svg viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>',
+      brindis: '<svg viewBox="0 0 24 24"><path d="M8 22h8"/><path d="M12 15v7"/><path d="M17 2H7l1 8a4 4 0 0 0 8 0l1-8z"/><path d="M12 6h.01"/></svg>',
+      estrella: '<svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>'
+    };
+
+    // Convertidor automático de enlaces github.com/.../blob/... a raw.githubusercontent.com
+    function normalizeGitHubUrl(url) {
+      if (!url || typeof url !== "string") return "";
+      const clean = url.trim();
+      if (clean.includes("github.com/") && clean.includes("/blob/")) {
+        return clean
+          .replace("https://github.com/", "https://raw.githubusercontent.com/")
+          .replace("/blob/", "/");
+      }
+      return clean;
+    }
+
+    // Lectura de parámetros URL (?invitado=Familia+Gomez&pases=4)
+    const params = new URLSearchParams(window.location.search);
+    const guestName = (params.get("invitado") || "Apreciable Familia").trim();
+    const rawPasses = parseInt(params.get("pases"), 10);
+    const assignedPasses = Number.isFinite(rawPasses) && rawPasses > 0 && rawPasses <= 20
+      ? rawPasses
+      : CONFIG.pasesPorDefecto;
+
+    function hydrateContent() {
+      document.getElementById("sealInitial").textContent = CONFIG.nombreCorto.charAt(0).toUpperCase();
+      document.getElementById("overlayEvent").textContent = CONFIG.tituloEvento;
+      document.getElementById("overlayName").textContent = CONFIG.nombreCorto;
+      document.getElementById("overlayGuestName").textContent = guestName;
+
+      document.getElementById("heroImg").src = normalizeGitHubUrl(CONFIG.fotoPortada);
+      document.getElementById("heroEvent").textContent = CONFIG.tituloEvento;
+      document.getElementById("heroName").textContent = CONFIG.nombreCorto;
+      document.getElementById("heroDate").textContent = CONFIG.fechaTexto;
+
+      document.getElementById("welcomeText").textContent = CONFIG.fraseBienvenida;
+      document.getElementById("poeticText").textContent = CONFIG.frasePoetica;
+
+      document.getElementById("quincePhoto").src = normalizeGitHubUrl(CONFIG.fotoQuinceanera);
+      document.getElementById("quinceFullName").textContent = CONFIG.nombreCompleto;
+
+      document.getElementById("parentsNames").innerHTML =
+        `<span>${CONFIG.padres[0]}</span><span class="amp">&amp;</span><span>${CONFIG.padres[1]}</span>`;
+      document.getElementById("godparentsNames").innerHTML =
+        `<span>${CONFIG.padrinos[0]}</span><span class="amp">&amp;</span><span>${CONFIG.padrinos[1]}</span>`;
+
+      const venues = [
+        { tipo: "Ceremonia Religiosa", icono: "iglesia", foto: CONFIG.fotoIglesia, ...CONFIG.ceremonia },
+        { tipo: "Recepción", icono: "copas", foto: CONFIG.fotoSalon, ...CONFIG.recepcion }
+      ];
+      document.getElementById("venuesContainer").innerHTML = venues.map(v => `
+        <article class="venue-card reveal">
+          <img class="venue-photo" src="${normalizeGitHubUrl(v.foto)}" alt="${v.nombre}" onerror="this.src='https://placehold.co/800x400/6B0F1A/F2DFB8?text=${encodeURIComponent(v.tipo)}'" />
+          <div class="venue-body">
+            <div class="venue-icon">${ICONS[v.icono]}</div>
+            <h3 class="venue-type">${v.tipo}</h3>
+            <p class="venue-name">${v.nombre}</p>
+            <span class="venue-time">${v.hora}</span>
+            <p class="venue-address">${v.direccion}</p>
+            <a class="btn-primary" href="${v.mapaUrl}" target="_blank" rel="noopener noreferrer">Ver en Google Maps</a>
+          </div>
+        </article>
+      `).join("");
+
+      document.getElementById("timelineContainer").innerHTML = CONFIG.itinerario.map((item, idx) => {
+        const isLeft = idx % 2 === 0;
+        const block = `<div class="timeline-time">${item.hora}</div><div class="timeline-title">${item.titulo}</div>`;
+        return `
+          <div class="timeline-item">
+            <div class="timeline-left">${isLeft ? block : ""}</div>
+            <div class="timeline-dot">${ICONS[item.icono] || ICONS.estrella}</div>
+            <div class="timeline-right">${!isLeft ? block : ""}</div>
+          </div>
+        `;
+      }).join("");
+
+      const hospedajeSection = document.getElementById("hospedaje");
+      if (!CONFIG.hospedaje || CONFIG.hospedaje.length === 0) {
+        hospedajeSection.style.display = "none";
+      } else {
+        document.getElementById("hotelsContainer").innerHTML = CONFIG.hospedaje.map(h => `
+          <article class="hotel-card">
+            <h3 class="hotel-name">${h.nombre}</h3>
+            <p class="hotel-meta">${h.distancia}</p>
+            <a class="hotel-link" href="${h.mapaUrl}" target="_blank" rel="noopener noreferrer">Ver ubicación &rarr;</a>
+          </article>
+        `).join("");
+      }
+
+      document.getElementById("ticketGuestName").textContent = guestName;
+      document.getElementById("ticketPassesCount").textContent = assignedPasses;
+      document.getElementById("ticketPassesWord").textContent = assignedPasses === 1 ? "Pase" : "Pases";
+      document.getElementById("rsvpDeadlineText").textContent = `Favor de confirmar antes del ${CONFIG.fechaLimiteConfirmacion}`;
+
+      if (params.get("invitado")) {
+        document.getElementById("guestNameInput").value = guestName;
+      }
+
+      const passesSelect = document.getElementById("passesSelect");
+      passesSelect.innerHTML = "";
+      for (let i = 1; i <= assignedPasses; i++) {
+        const opt = document.createElement("option");
+        opt.value = i;
+        opt.textContent = i === 1 ? "1 pase" : `${i} pases`;
+        if (i === assignedPasses) opt.selected = true;
+        passesSelect.appendChild(opt);
+      }
+
+      document.getElementById("closingQuote").textContent = CONFIG.fraseCierre;
+      document.getElementById("studioName").textContent = CONFIG.marcaEstudio.nombre;
+      document.getElementById("studioTagline").textContent = CONFIG.marcaEstudio.eslogan;
+      const studioBtn = document.getElementById("studioCtaBtn");
+      studioBtn.textContent = CONFIG.marcaEstudio.textoBoton;
+      const msgEstudio = `¡Hola! Vi la invitación digital de ${CONFIG.nombreCorto} y me gustaría cotizar una invitación así.`;
+      studioBtn.href = `https://wa.me/${CONFIG.marcaEstudio.whatsappEstudio}?text=${encodeURIComponent(msgEstudio)}`;
+    }
+
+    // Audio con soporte GitHub Raw + respaldo melódico suave si el enlace aún es de ejemplo
+    const bgAudio = document.getElementById("bgAudio");
+    const musicFab = document.getElementById("musicFab");
+    let isPlaying = false;
+    let audioCtx = null;
+    let synthTimer = null;
+    let noteIndex = 0;
+    const harpNotes = [392.00, 493.88, 587.33, 739.99, 659.25, 587.33, 493.88, 440.00];
+
+    function playHarpStep() {
+      if (!audioCtx || !isPlaying) return;
+      try {
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(harpNotes[noteIndex % harpNotes.length], now);
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.exponentialRampToValueAtTime(0.05, now + 0.08);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 1.4);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + 1.45);
+        noteIndex++;
+      } catch (e) {}
+    }
+
+    function startFallbackMusic() {
+      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+      if (!AudioContextClass) return;
+      if (!audioCtx) audioCtx = new AudioContextClass();
+      if (audioCtx.state === "suspended") audioCtx.resume();
+      isPlaying = true;
+      musicFab.classList.add("playing");
+      playHarpStep();
+      clearInterval(synthTimer);
+      synthTimer = setInterval(playHarpStep, 950);
+    }
+
+    function startMusic() {
+      const musicSrc = normalizeGitHubUrl(CONFIG.musicaUrl);
+      if (musicSrc && !musicSrc.includes("TU-USUARIO")) {
+        if (!bgAudio.src || bgAudio.src !== musicSrc) bgAudio.src = musicSrc;
+        bgAudio.play()
+          .then(() => { isPlaying = true; musicFab.classList.add("playing"); })
+          .catch(() => startFallbackMusic());
+      } else {
+        startFallbackMusic();
+      }
+    }
+
+    function pauseMusic() {
+      isPlaying = false;
+      musicFab.classList.remove("playing");
+      bgAudio.pause();
+      clearInterval(synthTimer);
+    }
+
+    musicFab.addEventListener("click", () => (isPlaying ? pauseMusic() : startMusic()));
+
+    document.getElementById("openInviteBtn").addEventListener("click", () => {
+      document.getElementById("envelopeOverlay").classList.add("hidden");
+      document.body.classList.remove("no-scroll");
+      startMusic();
+    });
+
+    // Cuenta regresiva
+    function startCountdown() {
+      const target = new Date(CONFIG.fechaCuentaRegresiva).getTime();
+      const elD = document.getElementById("cdDays");
+      const elH = document.getElementById("cdHours");
+      const elM = document.getElementById("cdMins");
+      const elS = document.getElementById("cdSecs");
+      function update() {
+        const diff = Math.max(0, target - Date.now());
+        elD.textContent = String(Math.floor(diff / 86400000)).padStart(2, "0");
+        elH.textContent = String(Math.floor((diff / 3600000) % 24)).padStart(2, "0");
+        elM.textContent = String(Math.floor((diff / 60000) % 60)).padStart(2, "0");
+        elS.textContent = String(Math.floor((diff / 1000) % 60)).padStart(2, "0");
+      }
+      update();
+      setInterval(update, 1000);
+    }
+
+    // Calendario .ICS
+    document.getElementById("addCalendarBtn").addEventListener("click", () => {
+      const start = new Date(CONFIG.fechaCuentaRegresiva);
+      const end = new Date(start.getTime() + 9 * 3600000);
+      const fmt = (d) => d.toISOString().replace(/[-:]/g, "").split(".")[0] + "Z";
+      const ics = [
+        "BEGIN:VCALENDAR", "VERSION:2.0", "BEGIN:VEVENT",
+        `DTSTART:${fmt(start)}`, `DTEND:${fmt(end)}`,
+        `SUMMARY:${CONFIG.tituloEvento} - ${CONFIG.nombreCompleto}`,
+        `LOCATION:${CONFIG.ceremonia.nombre}, ${CONFIG.ceremonia.direccion}`,
+        "END:VEVENT", "END:VCALENDAR"
+      ].join("\r\n");
+      const blob = new Blob([ics], { type: "text/calendar;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `XV-${CONFIG.nombreCorto}.ics`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    });
+
+    // Galería + Lightbox
+    function initGallery() {
+      const track = document.getElementById("carouselTrack");
+      const dotsWrap = document.getElementById("carouselDots");
+      const lightbox = document.getElementById("lightbox");
+      const lightboxImg = document.getElementById("lightboxImg");
+      let current = 0;
+
+      track.innerHTML = CONFIG.galeria.map((url, idx) => `
+        <div class="carousel-slide">
+          <img src="${normalizeGitHubUrl(url)}" alt="Foto ${idx + 1}" onerror="this.src='https://placehold.co/800x900/6B0F1A/F2DFB8?text=Foto+${idx + 1}'" />
+        </div>
+      `).join("");
+
+      dotsWrap.innerHTML = CONFIG.galeria.map((_, idx) =>
+        `<button class="carousel-dot ${idx === 0 ? "active" : ""}" type="button" data-idx="${idx}"></button>`
+      ).join("");
+
+      function goTo(idx) {
+        current = (idx + CONFIG.galeria.length) % CONFIG.galeria.length;
+        track.style.transform = `translateX(-${current * 100}%)`;
+        dotsWrap.querySelectorAll(".carousel-dot").forEach((d, i) => d.classList.toggle("active", i === current));
+      }
+
+      document.getElementById("prevSlide").addEventListener("click", () => goTo(current - 1));
+      document.getElementById("nextSlide").addEventListener("click", () => goTo(current + 1));
+      dotsWrap.addEventListener("click", (e) => { if (e.target.dataset.idx !== undefined) goTo(Number(e.target.dataset.idx)); });
+
+      let startX = 0;
+      track.addEventListener("touchstart", (e) => { startX = e.touches[0].clientX; }, { passive: true });
+      track.addEventListener("touchend", (e) => {
+        const diff = startX - e.changedTouches[0].clientX;
+        if (Math.abs(diff) > 40) goTo(diff > 0 ? current + 1 : current - 1);
+      }, { passive: true });
+
+      track.addEventListener("click", (e) => {
+        const img = e.target.closest("img");
+        if (!img) return;
+        lightboxImg.src = img.src;
+        lightbox.classList.add("open");
+      });
+      document.getElementById("lightboxClose").addEventListener("click", () => lightbox.classList.remove("open"));
+      lightbox.addEventListener("click", (e) => { if (e.target === lightbox) lightbox.classList.remove("open"); });
+    }
+
+    // RSVP WhatsApp
+    function initRSVP() {
+      let willAttend = "si";
+      const choices = document.querySelectorAll(".rsvp-choice");
+      const passesGroup = document.getElementById("passesSelectGroup");
+      const feedback = document.getElementById("rsvpFeedback");
+
+      choices.forEach(btn => {
+        btn.addEventListener("click", () => {
+          choices.forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          willAttend = btn.dataset.attend;
+          passesGroup.style.display = willAttend === "si" ? "block" : "none";
+        });
+      });
+
+      document.getElementById("rsvpForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const name = document.getElementById("guestNameInput").value.trim();
+        const passes = document.getElementById("passesSelect").value;
+        const msg = document.getElementById("guestMessageInput").value.trim();
+
+        let text = `¡Hola! Confirmo asistencia para ${CONFIG.tituloEvento} de ${CONFIG.nombreCorto}:\n`;
+        text += `• Invitado: ${name}\n`;
+        text += willAttend === "si"
+          ? `• Respuesta: ¡Sí asistiré! (${passes} ${Number(passes) === 1 ? "pase" : "pases"})\n`
+          : `• Respuesta: No podré asistir.\n`;
+        if (msg) text += `• Mensaje: ${msg}`;
+
+        feedback.textContent = `¡Listo, ${name}! Abriendo WhatsApp para enviar tu confirmación...`;
+        feedback.classList.add("show");
+        window.open(`https://wa.me/${CONFIG.whatsappConfirmacion}?text=${encodeURIComponent(text)}`, "_blank", "noopener,noreferrer");
+      });
+    }
+
+    // Animaciones de scroll
+    function initScrollReveal() {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+      document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
+    }
+
+    hydrateContent();
+    startCountdown();
+    initGallery();
+    initRSVP();
+    initScrollReveal();
+  </script>
+</body>
+</html>
