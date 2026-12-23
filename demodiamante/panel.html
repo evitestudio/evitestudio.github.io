@@ -1,0 +1,1757 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Panel de Anfitriones · E-Vite Studio</title>
+  <link id="favicon-link" rel="icon" type="image/png" href="">
+
+  
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  
+  <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg-page: #F6F2EC;
+      --bg-shell: #FBF9F6;
+      --bg-card: #FFFFFF;
+      --ink: #231F1D;
+      --muted: #726860;
+      --accent: #9C7D4C;
+      --accent-soft: #F3ECE0;
+      --border: #E8E0D4;
+      --ok: #2D6A4F;
+      --ok-bg: #EBF5F0;
+      --warn: #A66E29;
+      --warn-bg: #FDF5E8;
+      --danger: #9B3636;
+      --danger-bg: #FCEEEE;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--ink);
+      margin: 0;
+      padding: 0;
+      min-height: 100svh;
+    }
+
+    .font-editorial {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+    }
+
+    .app-frame {
+      max-width: 480px;
+      margin: 0 auto;
+      min-height: 100svh;
+      background-color: var(--bg-shell);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 0 50px rgba(35, 31, 29, 0.08);
+    }
+
+    .stat-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      background-color: var(--bg-card);
+    }
+
+    .stat-cell {
+      padding: 18px 16px;
+      border-right: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 112px;
+    }
+    .stat-cell:nth-child(2n) { border-right: none; }
+    .stat-cell:nth-last-child(-n+2) { border-bottom: none; }
+
+    .nav-btn {
+      color: var(--muted);
+      transition: color 0.2s ease;
+    }
+    .nav-btn.active {
+      color: var(--ink);
+    }
+    .nav-btn.active .nav-indicator {
+      opacity: 1;
+      transform: scaleX(1);
+    }
+    .nav-indicator {
+      opacity: 0;
+      transform: scaleX(0.4);
+      transition: all 0.2s ease;
+      background-color: var(--accent);
+    }
+
+    .chip-active {
+      background-color: var(--ink) !important;
+      color: #FFFFFF !important;
+      border-color: var(--ink) !important;
+    }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    @media print {
+      body { background: #FFFFFF; }
+      .no-print { display: none !important; }
+      #report-modal { position: static !important; background: #FFFFFF !important; padding: 0 !important; }
+      #report-card { box-shadow: none !important; border: none !important; max-height: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+  
+  <div id="toast"
+    class="fixed top-5 left-1/2 -translate-x-1/2 z-[120] hidden max-w-[92vw] px-4 py-2.5 rounded-full bg-[#231F1D] text-[#FAF8F5] text-xs font-medium shadow-xl border border-[#9C7D4C]/40 whitespace-nowrap">
+  </div>
+
+  
+  <div id="pin-screen" class="app-frame items-center justify-center px-7 py-10 text-center">
+    <div class="w-full max-w-xs">
+      <!-- Logo o monograma personalizable desde CONFIG -->
+      <div id="pin-logo-box" class="w-16 h-16 rounded-2xl mx-auto mb-5 flex items-center justify-center border border-[#E8E0D4] bg-white shadow-sm overflow-hidden">
+        <img id="pin-logo-img" src="" alt="Logo del evento" class="hidden w-full h-full object-contain">
+        <span id="pin-logo-monogram" class="font-editorial text-2xl font-semibold text-[#9C7D4C]">✦</span>
+      </div>
+
+      <p class="text-[10px] uppercase tracking-[0.28em] font-semibold text-[#9C7D4C] mb-1.5">Panel de Anfitriones</p>
+      <h1 id="pin-event-title" class="font-editorial text-3xl font-semibold text-[#231F1D] leading-tight mb-1"></h1>
+      <p id="pin-event-date" class="text-xs text-[#726860] mb-7"></p>
+
+      <form id="pin-form" class="bg-white rounded-2xl border border-[#E8E0D4] p-5 shadow-sm space-y-4">
+        <div class="text-left">
+          <label for="pin-input" class="block text-[11px] font-semibold uppercase tracking-[0.14em] text-[#726860] mb-1.5">
+            Ingresa tu PIN de acceso
+          </label>
+          <input id="pin-input" type="password" inputmode="numeric" maxlength="10" autocomplete="off"
+            placeholder="••••"
+            class="w-full px-4 py-3 text-center text-xl tracking-[0.45em] font-semibold rounded-xl border border-[#E8E0D4] bg-[#FBF9F6] focus:outline-none focus:border-[#9C7D4C]">
+        </div>
+
+        <p id="pin-error" class="hidden text-xs text-[#9B3636] font-medium"></p>
+
+        <button id="pin-submit" type="submit"
+          class="w-full py-3 rounded-xl bg-[#231F1D] text-[#FAF8F5] text-xs uppercase tracking-[0.18em] font-semibold hover:bg-[#38322E] transition">
+          Entrar al Panel
+        </button>
+
+        <p id="pin-demo-hint" class="text-[11px] text-[#726860] pt-1">
+          PIN de prueba: <span class="font-mono font-semibold text-[#9C7D4C]">1234</span>
+        </p>
+      </form>
+
+      <p class="mt-6 text-[10px] uppercase tracking-[0.22em] text-[#9A8F85]">
+        E-Vite Studio · Gestión en Tiempo Real
+      </p>
+    </div>
+  </div>
+
+  
+  <div id="app-shell" class="app-frame hidden">
+
+    
+    <header class="sticky top-0 z-30 bg-[#FBF9F6]/95 backdrop-blur-md border-b border-[#E8E0D4] px-5 pt-4 pb-3.5 no-print">
+      <div class="flex items-start justify-between gap-3">
+        <div class="min-w-0">
+          <h1 id="header-event-title" class="font-editorial text-[24px] font-semibold leading-tight text-[#231F1D] truncate"></h1>
+          <p id="header-event-date" class="text-[12px] text-[#726860] mt-0.5"></p>
+          <p id="header-org-line" class="text-[11px] text-[#726860] mt-0.5 truncate"></p>
+        </div>
+
+        <div class="flex items-center gap-1.5 shrink-0 pt-0.5">
+          <button id="btn-sync" type="button" title="Actualizar datos ahora"
+            class="w-9 h-9 rounded-xl border border-[#E8E0D4] bg-white text-[#231F1D] hover:bg-[#F3ECE0] flex items-center justify-center transition">
+            <svg id="sync-icon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+            </svg>
+          </button>
+          <button id="btn-logout" type="button"
+            class="px-3 h-9 rounded-xl border border-[#E8E0D4] bg-white text-xs font-medium text-[#231F1D] hover:bg-[#F3ECE0] transition">
+            Salir
+          </button>
+        </div>
+      </div>
+
+      
+      <div id="mode-banner" class="mt-2.5 flex items-center justify-between gap-2 px-3 py-1.5 rounded-lg text-[11px] border">
+        <span id="mode-banner-text" class="truncate font-medium"></span>
+        <span id="mode-banner-dot" class="w-2 h-2 rounded-full shrink-0"></span>
+      </div>
+    </header>
+
+    
+    <main class="flex-1 px-5 pt-5 pb-24 overflow-y-auto no-print">
+
+      
+      <section id="view-resumen" class="panel-view space-y-5">
+        <div>
+          <div class="flex items-center gap-2 text-[10px] uppercase tracking-[0.24em] font-semibold text-[#726860] mb-1">
+            <span class="w-3.5 h-[1px] bg-[#9C7D4C]"></span>
+            Tu evento de un vistazo
+          </div>
+          <h2 class="font-editorial text-[34px] font-semibold leading-none text-[#231F1D] mb-1.5">Resumen</h2>
+          <p class="text-xs text-[#726860]">Se actualiza automáticamente cada vez que un invitado confirma.</p>
+        </div>
+
+        
+        <div class="flex flex-wrap items-center gap-4 text-xs font-medium text-[#231F1D] pt-1">
+          <button id="btn-backup-day" type="button" class="inline-flex items-center gap-1.5 hover:text-[#9C7D4C] transition">
+            <svg class="w-4 h-4 text-[#726860]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5 5-5M12 15V3"/>
+            </svg>
+            Respaldo del día
+          </button>
+          <button id="btn-report-event" type="button" class="inline-flex items-center gap-1.5 hover:text-[#9C7D4C] transition">
+            <svg class="w-4 h-4 text-[#726860]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+            </svg>
+            Reporte del evento
+          </button>
+        </div>
+
+        
+        <div class="stat-grid shadow-sm">
+          
+          <div class="stat-cell">
+            <span class="text-[10px] uppercase tracking-[0.16em] font-semibold text-[#726860]">Confirmados</span>
+            <div>
+              <div id="stat-confirmed-passes" class="text-3xl font-light tracking-tight text-[#231F1D]">0</div>
+              <div id="stat-total-passes" class="text-[11px] text-[#726860] mt-0.5">de 0 pases</div>
+            </div>
+          </div>
+
+          
+          <div class="stat-cell">
+            <span class="text-[10px] uppercase tracking-[0.16em] font-semibold text-[#726860]">Sin responder</span>
+            <div>
+              <div id="stat-pending-inv" class="text-3xl font-light tracking-tight text-[#A66E29]">0</div>
+              <div class="text-[11px] text-[#726860] mt-0.5">invitaciones</div>
+            </div>
+          </div>
+
+          
+          <div class="stat-cell">
+            <span class="text-[10px] uppercase tracking-[0.16em] font-semibold text-[#726860]">No asisten</span>
+            <div>
+              <div id="stat-declined-inv" class="text-3xl font-light tracking-tight text-[#231F1D]">0</div>
+              <div class="text-[11px] text-[#726860] mt-0.5">invitaciones</div>
+            </div>
+          </div>
+
+          
+          <div class="stat-cell">
+            <span class="text-[10px] uppercase tracking-[0.16em] font-semibold text-[#726860]">Respondió</span>
+            <div>
+              <div id="stat-response-pct" class="text-3xl font-light tracking-tight text-[#231F1D]">0 %</div>
+              <div id="stat-responded-ratio" class="text-[11px] text-[#726860] mt-0.5">0 de 0 invitaciones</div>
+            </div>
+          </div>
+
+          
+          <div class="stat-cell">
+            <span class="text-[10px] uppercase tracking-[0.16em] font-semibold text-[#726860]">Enviadas</span>
+            <div>
+              <div id="stat-sent-inv" class="text-3xl font-light tracking-tight text-[#231F1D]">0</div>
+              <div id="stat-sent-total" class="text-[11px] text-[#726860] mt-0.5">de 0 por WhatsApp</div>
+            </div>
+          </div>
+
+          
+          <div class="stat-cell">
+            <span class="text-[10px] uppercase tracking-[0.16em] font-semibold text-[#726860]">Faltan</span>
+            <div>
+              <div id="stat-days-left" class="text-3xl font-light tracking-tight text-[#231F1D]">0</div>
+              <div id="stat-days-label" class="text-[11px] text-[#726860] mt-0.5">días</div>
+            </div>
+          </div>
+        </div>
+
+        
+        <div class="bg-white rounded-2xl border border-[#E8E0D4] p-4 shadow-sm">
+          <div class="flex items-center justify-between text-xs mb-2">
+            <span class="font-medium text-[#231F1D]">Avance de pases confirmados</span>
+            <span id="progress-passes-label" class="font-semibold text-[#9C7D4C]">0%</span>
+          </div>
+          <div class="w-full h-2 rounded-full bg-[#F3ECE0] overflow-hidden">
+            <div id="progress-passes-bar" class="h-full rounded-full bg-[#9C7D4C] transition-all duration-500" style="width: 0%;"></div>
+          </div>
+          <div class="flex items-center justify-between text-[11px] text-[#726860] mt-2.5">
+            <span id="stat-checked-in-summary">Check-in en puerta: 0 ingresos</span>
+            <button id="btn-quick-checkin" type="button" class="font-semibold text-[#9C7D4C] hover:underline">
+              Abrir Escáner QR →
+            </button>
+          </div>
+        </div>
+
+        
+        <div class="space-y-2.5">
+          <div class="flex items-center justify-between">
+            <h3 class="text-xs font-semibold uppercase tracking-[0.16em] text-[#726860]">Actividad reciente</h3>
+            <button type="button" data-jump-view="invitados" class="text-xs font-medium text-[#9C7D4C] hover:underline">Ver todos</button>
+          </div>
+          <div id="recent-activity-list" class="space-y-2"></div>
+        </div>
+      </section>
+
+      
+      <section id="view-invitados" class="panel-view hidden space-y-4">
+        <div class="flex items-end justify-between gap-2">
+          <div>
+            <p class="text-[10px] uppercase tracking-[0.22em] font-semibold text-[#726860]">Control de pases</p>
+            <h2 class="font-editorial text-3xl font-semibold leading-tight text-[#231F1D]">Invitados</h2>
+          </div>
+          <button id="btn-open-add-guest" type="button"
+            class="px-3.5 py-2 rounded-xl bg-[#231F1D] text-white text-xs font-semibold hover:bg-[#3A3430] transition inline-flex items-center gap-1.5 shadow-sm">
+            <span>＋</span> Agregar
+          </button>
+        </div>
+
+        
+        <div class="relative">
+          <svg class="w-4 h-4 text-[#8D8279] absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="11" cy="11" r="8"/><path stroke-linecap="round" d="M21 21l-4.35-4.35"/>
+          </svg>
+          <input id="guest-search" type="search" placeholder="Buscar por nombre, código o mesa..."
+            class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white border border-[#E8E0D4] text-sm focus:outline-none focus:border-[#9C7D4C]">
+        </div>
+
+        
+        <div class="flex gap-1.5 overflow-x-auto no-scrollbar pb-1">
+          <button type="button" data-filter="todos" class="filter-chip chip-active shrink-0 px-3 py-1.5 rounded-full text-xs font-medium border border-[#E8E0D4] bg-white text-[#726860]">Todos</button>
+          <button type="button" data-filter="Confirmado" class="filter-chip shrink-0 px-3 py-1.5 rounded-full text-xs font-medium border border-[#E8E0D4] bg-white text-[#726860]">Confirmados</button>
+          <button type="button" data-filter="Pendiente" class="filter-chip shrink-0 px-3 py-1.5 rounded-full text-xs font-medium border border-[#E8E0D4] bg-white text-[#726860]">Pendientes</button>
+          <button type="button" data-filter="No asiste" class="filter-chip shrink-0 px-3 py-1.5 rounded-full text-xs font-medium border border-[#E8E0D4] bg-white text-[#726860]">No asisten</button>
+          <button type="button" data-filter="sin-enviar" class="filter-chip shrink-0 px-3 py-1.5 rounded-full text-xs font-medium border border-[#E8E0D4] bg-white text-[#726860]">Sin enviar</button>
+        </div>
+
+        
+        <div id="guests-list" class="space-y-3"></div>
+      </section>
+
+      
+      <section id="view-mensajes" class="panel-view hidden space-y-4">
+        <div>
+          <p class="text-[10px] uppercase tracking-[0.22em] font-semibold text-[#726860]">Buzón del evento</p>
+          <h2 class="font-editorial text-3xl font-semibold leading-tight text-[#231F1D]">Mensajes y Música</h2>
+        </div>
+
+        <div class="flex gap-1.5 overflow-x-auto no-scrollbar">
+          <button type="button" data-msg-filter="todos" class="msg-chip chip-active shrink-0 px-3 py-1.5 rounded-full text-xs font-medium border border-[#E8E0D4] bg-white text-[#726860]">Todo</button>
+          <button type="button" data-msg-filter="mensajes" class="msg-chip shrink-0 px-3 py-1.5 rounded-full text-xs font-medium border border-[#E8E0D4] bg-white text-[#726860]">Buenos deseos</button>
+          <button type="button" data-msg-filter="canciones" class="msg-chip shrink-0 px-3 py-1.5 rounded-full text-xs font-medium border border-[#E8E0D4] bg-white text-[#726860]">♪ Canciones</button>
+          <button type="button" data-msg-filter="alergias" class="msg-chip shrink-0 px-3 py-1.5 rounded-full text-xs font-medium border border-[#E8E0D4] bg-white text-[#726860]">Alergias / Dietas</button>
+        </div>
+
+        <div id="messages-list" class="space-y-3"></div>
+      </section>
+
+      
+      <section id="view-mesas" class="panel-view hidden space-y-5">
+        <div class="flex items-end justify-between gap-2">
+          <div>
+            <p class="text-[10px] uppercase tracking-[0.22em] font-semibold text-[#726860]">Acomodo de invitados</p>
+            <h2 class="font-editorial text-3xl font-semibold leading-tight text-[#231F1D]">Mesas</h2>
+          </div>
+          <span id="tables-summary" class="text-xs font-medium text-[#9C7D4C] bg-[#F3ECE0] px-3 py-1 rounded-full"></span>
+        </div>
+
+        
+        <div class="bg-white rounded-2xl border border-[#E8E0D4] p-4 shadow-sm space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="text-xs font-semibold uppercase tracking-[0.14em] text-[#A66E29]">Confirmados sin mesa</h3>
+            <span id="unassigned-count" class="text-xs font-semibold text-[#726860]">0</span>
+          </div>
+          <div id="unassigned-list" class="space-y-2"></div>
+        </div>
+
+        
+        <div id="tables-grid" class="space-y-3"></div>
+      </section>
+
+      
+      <section id="view-mas" class="panel-view hidden space-y-4">
+        <div>
+          <p class="text-[10px] uppercase tracking-[0.22em] font-semibold text-[#726860]">Herramientas PRO</p>
+          <h2 class="font-editorial text-3xl font-semibold leading-tight text-[#231F1D]">Más opciones</h2>
+        </div>
+
+        
+        <button id="btn-open-scanner" type="button"
+          class="w-full text-left bg-[#231F1D] text-white rounded-2xl p-4 shadow-sm flex items-center justify-between gap-3 hover:bg-[#352F2C] transition">
+          <div class="flex items-center gap-3.5">
+            <div class="w-11 h-11 rounded-xl bg-[#9C7D4C]/25 border border-[#9C7D4C]/50 flex items-center justify-center text-[#E7CFA2] shrink-0">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 7V5a2 2 0 012-2h2M17 3h2a2 2 0 012 2v2M21 17v2a2 2 0 01-2 2h-2M7 21H5a2 2 0 01-2-2v-2M7 12h10"/>
+              </svg>
+            </div>
+            <div>
+              <p class="text-sm font-semibold">Escáner QR de Recepción</p>
+              <p class="text-[11px] text-stone-300">Valida pases y mesa en la entrada del evento</p>
+            </div>
+          </div>
+          <span class="text-stone-400 text-lg">›</span>
+        </button>
+
+        
+        <div class="bg-white rounded-2xl border border-[#E8E0D4] divide-y divide-[#E8E0D4] overflow-hidden shadow-sm">
+          <button id="btn-export-csv" type="button" class="w-full px-4 py-3.5 flex items-center justify-between hover:bg-[#FBF9F6] transition text-left">
+            <div>
+              <p class="text-sm font-medium text-[#231F1D]">Exportar lista a Excel (.CSV)</p>
+              <p class="text-[11px] text-[#726860]">Descarga todos los invitados, pases, mesas y dietas</p>
+            </div>
+            <span class="text-xs font-semibold text-[#9C7D4C]">Descargar</span>
+          </button>
+
+          <button id="btn-open-report-more" type="button" class="w-full px-4 py-3.5 flex items-center justify-between hover:bg-[#FBF9F6] transition text-left">
+            <div>
+              <p class="text-sm font-medium text-[#231F1D]">Reporte ejecutivo imprimible</p>
+              <p class="text-[11px] text-[#726860]">Resumen listo para entregar al salón o banquete</p>
+            </div>
+            <span class="text-xs font-semibold text-[#9C7D4C]">Abrir</span>
+          </button>
+
+          <button id="btn-export-json" type="button" class="w-full px-4 py-3.5 flex items-center justify-between hover:bg-[#FBF9F6] transition text-left">
+            <div>
+              <p class="text-sm font-medium text-[#231F1D]">Respaldo del día (.JSON)</p>
+              <p class="text-[11px] text-[#726860]">Copia de seguridad completa de la base actual</p>
+            </div>
+            <span class="text-xs font-semibold text-[#9C7D4C]">Guardar</span>
+          </button>
+
+          <button id="btn-reset-demo" type="button" class="w-full px-4 py-3.5 flex items-center justify-between hover:bg-[#FCEEEE]/50 transition text-left">
+            <div>
+              <p class="text-sm font-medium text-[#9B3636]">Restablecer datos de prueba</p>
+              <p class="text-[11px] text-[#726860]">Solo aplica cuando estás probando en Modo Demo</p>
+            </div>
+            <span class="text-xs font-semibold text-[#9B3636]">Reiniciar</span>
+          </button>
+        </div>
+
+        
+        <div class="bg-white rounded-2xl border border-[#E8E0D4] p-4 shadow-sm space-y-2">
+          <p class="text-xs font-semibold uppercase tracking-[0.14em] text-[#726860]">Estado de conexión</p>
+          <p id="connection-status-box" class="text-xs leading-relaxed text-[#231F1D]"></p>
+          <p class="text-[11px] text-[#726860]">
+            Para conectar tu Hoja de Google real, pega tu URL <code class="bg-[#F3ECE0] px-1.5 py-0.5 rounded text-[#231F1D]">/exec</code> en <code class="bg-[#F3ECE0] px-1.5 py-0.5 rounded text-[#231F1D]">CONFIG.apiUrl</code> al principio del script.
+          </p>
+        </div>
+      </section>
+
+    </main>
+
+    
+    <nav class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[480px] z-30 bg-white/95 backdrop-blur-md border-t border-[#E8E0D4] px-2 pt-1.5 pb-2.5 grid grid-cols-5 no-print">
+      <button type="button" data-view="resumen" class="nav-btn active flex flex-col items-center gap-0.5 py-1 relative">
+        <span class="nav-indicator absolute -top-1.5 w-8 h-[2px] rounded-full"></span>
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>
+        </svg>
+        <span class="text-[10px] font-medium">Resumen</span>
+      </button>
+
+      <button type="button" data-view="invitados" class="nav-btn flex flex-col items-center gap-0.5 py-1 relative">
+        <span class="nav-indicator absolute -top-1.5 w-8 h-[2px] rounded-full"></span>
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/>
+        </svg>
+        <span class="text-[10px] font-medium">Invitados</span>
+      </button>
+
+      <button type="button" data-view="mensajes" class="nav-btn flex flex-col items-center gap-0.5 py-1 relative">
+        <span class="nav-indicator absolute -top-1.5 w-8 h-[2px] rounded-full"></span>
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/>
+        </svg>
+        <span class="text-[10px] font-medium">Mensajes</span>
+      </button>
+
+      <button type="button" data-view="mesas" class="nav-btn flex flex-col items-center gap-0.5 py-1 relative">
+        <span class="nav-indicator absolute -top-1.5 w-8 h-[2px] rounded-full"></span>
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 10h16M6 10v8M18 10v8M8 10V7a2 2 0 012-2h4a2 2 0 012 2v3"/>
+        </svg>
+        <span class="text-[10px] font-medium">Mesas</span>
+      </button>
+
+      <button type="button" data-view="mas" class="nav-btn flex flex-col items-center gap-0.5 py-1 relative">
+        <span class="nav-indicator absolute -top-1.5 w-8 h-[2px] rounded-full"></span>
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <circle cx="5" cy="12" r="1.5" fill="currentColor"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/><circle cx="19" cy="12" r="1.5" fill="currentColor"/>
+        </svg>
+        <span class="text-[10px] font-medium">Más</span>
+      </button>
+    </nav>
+  </div>
+
+  
+  <div id="guest-modal" class="fixed inset-0 z-50 hidden bg-black/50 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4 no-print">
+    <div class="bg-white w-full max-w-md rounded-t-3xl sm:rounded-3xl border border-[#E8E0D4] shadow-2xl overflow-hidden">
+      <div class="px-5 py-4 border-b border-[#E8E0D4] flex items-center justify-between">
+        <h3 id="gm-title" class="font-editorial text-2xl font-semibold text-[#231F1D]">Nuevo Invitado</h3>
+        <button id="gm-close-x" type="button" class="w-8 h-8 rounded-full hover:bg-[#F3ECE0] flex items-center justify-center text-[#726860]">✕</button>
+      </div>
+
+      <form id="guest-form" class="p-5 space-y-3.5 max-h-[80svh] overflow-y-auto">
+        <input id="gm-id" type="hidden">
+
+        <div>
+          <label for="gm-name" class="block text-[11px] font-semibold uppercase tracking-[0.12em] text-[#726860] mb-1">Nombre o Familia *</label>
+          <input id="gm-name" type="text" required placeholder="Ej. Familia Pérez López"
+            class="w-full px-3.5 py-2.5 rounded-xl border border-[#E8E0D4] text-sm focus:outline-none focus:border-[#9C7D4C]">
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label for="gm-phone" class="block text-[11px] font-semibold uppercase tracking-[0.12em] text-[#726860] mb-1">WhatsApp (10 o 13 díg.)</label>
+            <input id="gm-phone" type="tel" placeholder="5215512345678"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-[#E8E0D4] text-sm focus:outline-none focus:border-[#9C7D4C]">
+          </div>
+          <div>
+            <label for="gm-passes" class="block text-[11px] font-semibold uppercase tracking-[0.12em] text-[#726860] mb-1">Pases asignados *</label>
+            <input id="gm-passes" type="number" min="1" max="20" value="2" required
+              class="w-full px-3.5 py-2.5 rounded-xl border border-[#E8E0D4] text-sm focus:outline-none focus:border-[#9C7D4C]">
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label for="gm-status" class="block text-[11px] font-semibold uppercase tracking-[0.12em] text-[#726860] mb-1">Estatus</label>
+            <select id="gm-status" class="w-full px-3 py-2.5 rounded-xl border border-[#E8E0D4] bg-white text-sm focus:outline-none focus:border-[#9C7D4C]">
+              <option value="Pendiente">Pendiente</option>
+              <option value="Confirmado">Confirmado</option>
+              <option value="No asiste">No asiste</option>
+            </select>
+          </div>
+          <div>
+            <label for="gm-confirmed" class="block text-[11px] font-semibold uppercase tracking-[0.12em] text-[#726860] mb-1">Pases confirmados</label>
+            <input id="gm-confirmed" type="number" min="0" max="20" value="0"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-[#E8E0D4] text-sm focus:outline-none focus:border-[#9C7D4C]">
+          </div>
+        </div>
+
+        <div>
+          <label for="gm-table" class="block text-[11px] font-semibold uppercase tracking-[0.12em] text-[#726860] mb-1">Mesa asignada (opcional)</label>
+          <input id="gm-table" type="text" placeholder="Ej. Mesa 1, Mesa Novios, Mesa VIP"
+            class="w-full px-3.5 py-2.5 rounded-xl border border-[#E8E0D4] text-sm focus:outline-none focus:border-[#9C7D4C]">
+        </div>
+
+        <div class="pt-2 flex items-center justify-between gap-2">
+          <button id="gm-delete-btn" type="button" class="hidden px-3.5 py-2.5 rounded-xl text-xs font-semibold text-[#9B3636] bg-[#FCEEEE] hover:bg-red-100 transition">
+            Eliminar
+          </button>
+          <div class="flex items-center gap-2 ml-auto">
+            <button id="gm-cancel-btn" type="button" class="px-4 py-2.5 rounded-xl text-xs font-semibold text-[#726860] border border-[#E8E0D4] hover:bg-[#FBF9F6]">
+              Cancelar
+            </button>
+            <button id="gm-save-btn" type="submit" class="px-5 py-2.5 rounded-xl text-xs font-semibold text-white bg-[#231F1D] hover:bg-[#3A3430] transition">
+              Guardar
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  
+  <div id="scanner-modal" class="fixed inset-0 z-50 hidden bg-black/65 backdrop-blur-xs flex items-center justify-center p-4 no-print">
+    <div class="bg-white w-full max-w-md rounded-3xl border border-[#E8E0D4] shadow-2xl overflow-hidden">
+      <div class="px-5 py-4 border-b border-[#E8E0D4] flex items-center justify-between">
+        <div>
+          <h3 class="font-editorial text-2xl font-semibold text-[#231F1D]">Control de Acceso QR</h3>
+          <p class="text-[11px] text-[#726860]">Escanea el pase del invitado o escribe su código</p>
+        </div>
+        <button id="btn-close-scanner" type="button" class="w-8 h-8 rounded-full hover:bg-[#F3ECE0] flex items-center justify-center text-[#726860]">✕</button>
+      </div>
+
+      <div class="p-5 space-y-4">
+        <div id="qr-reader" class="w-full rounded-2xl overflow-hidden bg-[#1D1A18] min-h-[180px] flex items-center justify-center text-stone-400 text-xs">
+          Toca "Activar cámara" para escanear un Pase QR
+        </div>
+
+        <div class="flex gap-2">
+          <button id="btn-start-cam" type="button" class="flex-1 py-2.5 rounded-xl bg-[#231F1D] text-white text-xs font-semibold hover:bg-[#3A3430] transition">
+            Activar cámara
+          </button>
+          <button id="btn-stop-cam" type="button" class="hidden flex-1 py-2.5 rounded-xl border border-[#E8E0D4] text-xs font-semibold text-[#726860] hover:bg-[#FBF9F6]">
+            Detener cámara
+          </button>
+        </div>
+
+        <div class="border-t border-[#E8E0D4] pt-3.5">
+          <label for="manual-qr-input" class="block text-[11px] font-semibold uppercase tracking-[0.12em] text-[#726860] mb-1.5">
+            O valida por código manual (ej. VAL01)
+          </label>
+          <div class="flex gap-2">
+            <input id="manual-qr-input" type="text" placeholder="Ej. VAL01"
+              class="flex-1 px-3.5 py-2.5 rounded-xl border border-[#E8E0D4] text-sm uppercase focus:outline-none focus:border-[#9C7D4C]">
+            <button id="btn-manual-checkin" type="button"
+              class="px-4 py-2.5 rounded-xl bg-[#9C7D4C] text-white text-xs font-semibold hover:bg-[#82663B] transition">
+              Validar
+            </button>
+          </div>
+        </div>
+
+        
+        <div id="checkin-result" class="hidden rounded-2xl p-4 border text-sm"></div>
+      </div>
+    </div>
+  </div>
+
+  
+  <div id="report-modal" class="fixed inset-0 z-50 hidden bg-black/55 backdrop-blur-xs flex items-center justify-center p-4">
+    <div id="report-card" class="bg-white w-full max-w-lg rounded-3xl border border-[#E8E0D4] shadow-2xl overflow-hidden flex flex-col max-h-[86svh]">
+      <div class="px-5 py-4 border-b border-[#E8E0D4] flex items-center justify-between no-print">
+        <h3 class="font-editorial text-2xl font-semibold text-[#231F1D]">Reporte del Evento</h3>
+        <button id="btn-close-report" type="button" class="w-8 h-8 rounded-full hover:bg-[#F3ECE0] flex items-center justify-center text-[#726860]">✕</button>
+      </div>
+      <div id="report-content" class="p-5 overflow-y-auto space-y-4 text-sm"></div>
+      <div class="px-5 py-3.5 border-t border-[#E8E0D4] bg-[#FBF9F6] flex justify-end gap-2 no-print">
+        <button id="btn-report-csv" type="button" class="px-4 py-2 rounded-xl border border-[#E8E0D4] bg-white text-xs font-semibold text-[#231F1D] hover:bg-[#F3ECE0]">
+          Descargar Excel (.CSV)
+        </button>
+        <button id="btn-print-report" type="button" class="px-4 py-2 rounded-xl bg-[#231F1D] text-white text-xs font-semibold hover:bg-[#3A3430]">
+          Imprimir / Guardar PDF
+        </button>
+      </div>
+    </div>
+  </div>
+
+  
+  <script>
+    const CONFIG = {
+      
+      apiUrl: "https://script.google.com/macros/s/AKfycby0Ze8GeMzY519fFn84Vsn1o5w5TH52M_Iglf1nBbOsURJG2xRg6U1anxMzpbRxtp9L/exec",
+
+      
+      pinAcceso: "1234",
+
+      
+      tituloEvento: "Boda de Sofía y Alejandro",
+      fechaTexto: "Sábado, 1 de Enero de 2028",
+      fechaEventoISO: "2028-01-01T17:00:00",
+      organizadoPor: "E-Vite Studio", 
+
+      
+      logoUrl: "",
+      logoMonograma: "S&A",
+      logoEstilo: "recuadro",
+      logoFondo: "#FFFFFF",
+
+      
+      urlInvitacionPublica: "https://evitestudio.github.io/demodiamante/",
+
+      
+      plantillaWhatsApp: "¡Hola {nombre}! ✨ Con mucha alegría te compartimos nuestra invitación digital para la Boda de Sofía y Alejandro. Hemos reservado {pases} para ti.\n\nPor favor abre tu invitación aquí y confirma tu asistencia:\n{link}"
+    };
+
+    
+    const DEMO_STORAGE_KEY = "evite_panel_demo_guests_v1";
+    const INITIAL_DEMO_GUESTS = [
+      { id: "VAL01", nombre: "Valeria Paz", telefono: "5215511112222", pasesAsignados: 2, enviada: "Sí", estatus: "Confirmado", pasesConfirmados: 2, mesa: "Mesa 1", alergias: "Ninguna", cancion: "Perfect - Ed Sheeran", mensaje: "¡Qué alegría celebrar con ustedes!", fechaRespuesta: "2026-12-18T18:20:00Z", checkIn: "No", horaCheckIn: "" },
+      { id: "MEN02", nombre: "Familia Mendoza Ruiz", telefono: "5215533334444", pasesAsignados: 4, enviada: "Sí", estatus: "Confirmado", pasesConfirmados: 4, mesa: "Mesa 1", alergias: "1 menú vegetariano", cancion: "Suavemente - Elvis Crespo", mensaje: "Ahí estaremos con todo el cariño.", fechaRespuesta: "2026-12-19T14:05:00Z", checkIn: "No", horaCheckIn: "" },
+      { id: "GAR03", nombre: "Andrés y Lucía García", telefono: "5215544445555", pasesAsignados: 2, enviada: "Sí", estatus: "Confirmado", pasesConfirmados: 2, mesa: "Mesa 2", alergias: "Sin mariscos", cancion: "La Bikina - Luis Miguel", mensaje: "¡No nos lo perderíamos por nada!", fechaRespuesta: "2026-12-20T09:40:00Z", checkIn: "No", horaCheckIn: "" },
+      { id: "TOR04", nombre: "Familia Torres León", telefono: "5215566667777", pasesAsignados: 3, enviada: "Sí", estatus: "Confirmado", pasesConfirmados: 3, mesa: "", alergias: "", cancion: "Nunca Es Suficiente", mensaje: "Listos para la fiesta 🎉", fechaRespuesta: "2026-12-21T11:15:00Z", checkIn: "No", horaCheckIn: "" },
+      { id: "CAR05", nombre: "Carlos y Daniela Vega", telefono: "5215555556666", pasesAsignados: 2, enviada: "Sí", estatus: "Pendiente", pasesConfirmados: 0, mesa: "", alergias: "", cancion: "", mensaje: "", fechaRespuesta: "", checkIn: "No", horaCheckIn: "" },
+      { id: "SOF06", nombre: "Sofía Morales", telefono: "5215577778888", pasesAsignados: 1, enviada: "No", estatus: "Pendiente", pasesConfirmados: 0, mesa: "", alergias: "", cancion: "", mensaje: "", fechaRespuesta: "", checkIn: "No", horaCheckIn: "" },
+      { id: "FER07", nombre: "Ing. Fernando Castillo", telefono: "5215588889999", pasesAsignados: 2, enviada: "No", estatus: "Pendiente", pasesConfirmados: 0, mesa: "", alergias: "", cancion: "", mensaje: "", fechaRespuesta: "", checkIn: "No", horaCheckIn: "" },
+      { id: "ROB08", nombre: "Roberto Herrera", telefono: "5215599990000", pasesAsignados: 2, enviada: "Sí", estatus: "No asiste", pasesConfirmados: 0, mesa: "", alergias: "", cancion: "", mensaje: "Estaré fuera del país, les deseo lo mejor siempre.", fechaRespuesta: "2026-12-20T20:10:00Z", checkIn: "No", horaCheckIn: "" }
+    ];
+
+    
+    const $ = (id) => document.getElementById(id);
+    const isLiveMode = () => Boolean((CONFIG.apiUrl || "").trim());
+
+    let state = {
+      pin: "",
+      guests: [],
+      currentView: "resumen",
+      guestFilter: "todos",
+      guestSearch: "",
+      msgFilter: "todos",
+      loading: false,
+      qrScanner: null
+    };
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const t = $("toast");
+      t.textContent = msg;
+      t.classList.remove("hidden");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.classList.add("hidden"), 3000);
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    
+    function loadDemoGuests() {
+      try {
+        const raw = localStorage.getItem(DEMO_STORAGE_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (_) {}
+      return JSON.parse(JSON.stringify(INITIAL_DEMO_GUESTS));
+    }
+
+    function saveDemoGuests(list) {
+      try {
+        localStorage.setItem(DEMO_STORAGE_KEY, JSON.stringify(list));
+      } catch (_) {}
+    }
+
+    async function apiGetDashboard(pin) {
+      if (!isLiveMode()) {
+        if (pin !== CONFIG.pinAcceso) throw new Error("PIN incorrecto");
+        return loadDemoGuests();
+      }
+      const url = `${CONFIG.apiUrl}?action=getDashboard&pin=${encodeURIComponent(pin)}&_t=${Date.now()}`;
+      const res = await fetch(url, { redirect: "follow" });
+      const data = await res.json();
+      if (!data.ok) throw new Error(data.error || "No se pudo cargar el panel");
+      return data.guests || [];
+    }
+
+    async function apiPost(payload) {
+      if (!isLiveMode()) {
+        return handleDemoMutation(payload);
+      }
+      const res = await fetch(CONFIG.apiUrl, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({ ...payload, pin: state.pin }),
+        redirect: "follow"
+      });
+      const data = await res.json();
+      if (!data.ok) throw new Error(data.error || "Error al guardar cambios");
+      return data;
+    }
+
+    function handleDemoMutation(payload) {
+      const list = [...state.guests];
+      const findIdx = (id) => list.findIndex(g => g.id.toUpperCase() === String(id || "").trim().toUpperCase());
+
+      if (payload.action === "markSent") {
+        const idx = findIdx(payload.id);
+        if (idx !== -1) list[idx].enviada = "Sí";
+        saveDemoGuests(list);
+        return { ok: true, guests: list };
+      }
+
+      if (payload.action === "addGuest") {
+        const prefix = String(payload.nombre || "INV")
+          .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+          .replace(/[^a-zA-Z]/g, "").toUpperCase().slice(0, 3).padEnd(3, "X");
+        const id = prefix + Math.floor(10 + Math.random() * 89);
+        const pasesAsig = Math.max(1, Number(payload.pasesAsignados) || 1);
+        const estatus = payload.estatus || "Pendiente";
+        const pasesConf = estatus === "Confirmado" ? Math.min(pasesAsig, Number(payload.pasesConfirmados) || pasesAsig) : 0;
+        list.push({
+          id,
+          nombre: String(payload.nombre || "").trim(),
+          telefono: String(payload.telefono || "").trim(),
+          pasesAsignados: pasesAsig,
+          enviada: "No",
+          estatus,
+          pasesConfirmados: pasesConf,
+          mesa: String(payload.mesa || "").trim(),
+          alergias: "",
+          cancion: "",
+          mensaje: "",
+          fechaRespuesta: estatus !== "Pendiente" ? new Date().toISOString() : "",
+          checkIn: "No",
+          horaCheckIn: ""
+        });
+        saveDemoGuests(list);
+        return { ok: true, id, guests: list };
+      }
+
+      if (payload.action === "updateGuest") {
+        const idx = findIdx(payload.id);
+        if (idx === -1) throw new Error("Invitado no encontrado");
+        const g = { ...list[idx] };
+        if (payload.nombre !== undefined) g.nombre = payload.nombre.trim();
+        if (payload.telefono !== undefined) g.telefono = payload.telefono.trim();
+        if (payload.pasesAsignados !== undefined) g.pasesAsignados = Math.max(1, Number(payload.pasesAsignados) || 1);
+        if (payload.estatus !== undefined) {
+          g.estatus = payload.estatus;
+          if (g.estatus !== "Confirmado") g.pasesConfirmados = 0;
+        }
+        if (payload.pasesConfirmados !== undefined && g.estatus === "Confirmado") {
+          g.pasesConfirmados = Math.min(g.pasesAsignados, Math.max(0, Number(payload.pasesConfirmados) || 0));
+        }
+        if (payload.mesa !== undefined) g.mesa = payload.mesa.trim();
+        list[idx] = g;
+        saveDemoGuests(list);
+        return { ok: true, guests: list };
+      }
+
+      if (payload.action === "deleteGuest") {
+        const idx = findIdx(payload.id);
+        if (idx !== -1) list.splice(idx, 1);
+        saveDemoGuests(list);
+        return { ok: true, guests: list };
+      }
+
+      if (payload.action === "checkIn") {
+        const idx = findIdx(payload.id);
+        if (idx === -1) throw new Error("Código QR no registrado en este evento");
+        const g = { ...list[idx] };
+        const alreadyChecked = g.checkIn === "Sí";
+        if (!alreadyChecked) {
+          g.checkIn = "Sí";
+          g.horaCheckIn = new Date().toLocaleTimeString("es-MX", { hour: "2-digit", minute: "2-digit" });
+          list[idx] = g;
+          saveDemoGuests(list);
+        }
+        return { ok: true, alreadyChecked, guest: g, guests: list };
+      }
+
+      return { ok: true, guests: list };
+    }
+
+    
+    function computeStats() {
+      const totalInv = state.guests.length;
+      const totalPasses = state.guests.reduce((s, g) => s + (Number(g.pasesAsignados) || 0), 0);
+      const confirmedGuests = state.guests.filter(g => g.estatus === "Confirmado");
+      const confirmedPasses = confirmedGuests.reduce((s, g) => s + (Number(g.pasesConfirmados) || 0), 0);
+      const pendingInv = state.guests.filter(g => g.estatus === "Pendiente").length;
+      const declinedInv = state.guests.filter(g => g.estatus === "No asiste").length;
+      const respondedInv = confirmedGuests.length + declinedInv;
+      const responsePct = totalInv > 0 ? Math.round((respondedInv / totalInv) * 100) : 0;
+      const sentInv = state.guests.filter(g => g.enviada === "Sí").length;
+      const checkedInCount = state.guests.filter(g => g.checkIn === "Sí").length;
+
+      const eventTime = new Date(CONFIG.fechaEventoISO).getTime();
+      const daysLeft = Number.isNaN(eventTime)
+        ? 0
+        : Math.max(0, Math.ceil((eventTime - Date.now()) / (1000 * 60 * 60 * 24)));
+
+      return {
+        totalInv, totalPasses, confirmedPasses, pendingInv, declinedInv,
+        respondedInv, responsePct, sentInv, daysLeft, checkedInCount,
+        passesPct: totalPasses > 0 ? Math.round((confirmedPasses / totalPasses) * 100) : 0
+      };
+    }
+
+    function buildGuestInviteLink(guestId) {
+      const base = (CONFIG.urlInvitacionPublica || window.location.origin).replace(/\/$/, "");
+      return `${base}/?id=${encodeURIComponent(guestId)}`;
+    }
+
+    function buildWhatsAppInviteUrl(guest) {
+      const pasesTxt = guest.pasesAsignados === 1 ? "1 lugar" : `${guest.pasesAsignados} lugares`;
+      const link = buildGuestInviteLink(guest.id);
+      const msg = CONFIG.plantillaWhatsApp
+        .replace(/\{nombre\}/g, guest.nombre)
+        .replace(/\{pases\}/g, pasesTxt)
+        .replace(/\{link\}/g, link);
+
+      const cleanPhone = String(guest.telefono || "").replace(/\D/g, "");
+      const phone = cleanPhone.length === 10 ? "521" + cleanPhone : cleanPhone;
+      return phone
+        ? `https://wa.me/${phone}?text=${encodeURIComponent(msg)}`
+        : `https://wa.me/?text=${encodeURIComponent(msg)}`;
+    }
+
+    function renderResumen() {
+      const st = computeStats();
+      $("stat-confirmed-passes").textContent = st.confirmedPasses;
+      $("stat-total-passes").textContent = `de ${st.totalPasses} pases`;
+      $("stat-pending-inv").textContent = st.pendingInv;
+      $("stat-declined-inv").textContent = st.declinedInv;
+      $("stat-response-pct").textContent = `${st.responsePct} %`;
+      $("stat-responded-ratio").textContent = `${st.respondedInv} de ${st.totalInv} invitaciones`;
+      $("stat-sent-inv").textContent = st.sentInv;
+      $("stat-sent-total").textContent = `de ${st.totalInv} por WhatsApp`;
+      $("stat-days-left").textContent = st.daysLeft;
+      $("stat-days-label").textContent = st.daysLeft === 1 ? "día" : "días";
+
+      $("progress-passes-label").textContent = `${st.passesPct}%`;
+      $("progress-passes-bar").style.width = `${st.passesPct}%`;
+      $("stat-checked-in-summary").textContent = `Check-in en puerta: ${st.checkedInCount} ${st.checkedInCount === 1 ? "familia" : "familias"}`;
+
+      
+      const recent = state.guests
+        .filter(g => g.estatus !== "Pendiente")
+        .sort((a, b) => String(b.fechaRespuesta || "").localeCompare(String(a.fechaRespuesta || "")))
+        .slice(0, 4);
+
+      const container = $("recent-activity-list");
+      if (!recent.length) {
+        container.innerHTML = `<div class="bg-white rounded-2xl border border-[#E8E0D4] p-4 text-xs text-[#726860] text-center">Aún no hay confirmaciones registradas.</div>`;
+        return;
+      }
+
+      container.innerHTML = recent.map(g => {
+        const isOk = g.estatus === "Confirmado";
+        const badgeStyle = isOk
+          ? "bg-[#EBF5F0] text-[#2D6A4F]"
+          : "bg-[#FCEEEE] text-[#9B3636]";
+        return `
+          <div class="bg-white rounded-2xl border border-[#E8E0D4] px-4 py-3 flex items-center justify-between gap-3">
+            <div class="min-w-0">
+              <p class="text-sm font-medium text-[#231F1D] truncate">${escapeHtml(g.nombre)}</p>
+              <p class="text-[11px] text-[#726860] truncate">
+                ${isOk ? `${g.pasesConfirmados} de ${g.pasesAsignados} pases` : "Declinó asistencia"}${g.mesa ? ` · ${escapeHtml(g.mesa)}` : ""}
+              </p>
+            </div>
+            <span class="shrink-0 px-2.5 py-1 rounded-full text-[10px] font-semibold ${badgeStyle}">
+              ${escapeHtml(g.estatus)}
+            </span>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderGuests() {
+      const q = state.guestSearch.trim().toLowerCase();
+      const filtered = state.guests.filter(g => {
+        if (state.guestFilter === "sin-enviar" && g.enviada === "Sí") return false;
+        if (["Confirmado", "Pendiente", "No asiste"].includes(state.guestFilter) && g.estatus !== state.guestFilter) return false;
+        if (q) {
+          const hay = `${g.nombre} ${g.id} ${g.mesa} ${g.telefono}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      const listEl = $("guests-list");
+      if (!filtered.length) {
+        listEl.innerHTML = `<div class="bg-white rounded-2xl border border-[#E8E0D4] p-6 text-center text-xs text-[#726860]">No hay invitados que coincidan con este filtro.</div>`;
+        return;
+      }
+
+      listEl.innerHTML = filtered.map(g => {
+        const statusClass = g.estatus === "Confirmado"
+          ? "bg-[#EBF5F0] text-[#2D6A4F]"
+          : g.estatus === "No asiste"
+            ? "bg-[#FCEEEE] text-[#9B3636]"
+            : "bg-[#FDF5E8] text-[#A66E29]";
+        const sentBadge = g.enviada === "Sí"
+          ? `<span class="text-[10px] font-medium text-[#2D6A4F]">✓ Enviada</span>`
+          : `<span class="text-[10px] font-medium text-[#A66E29]">• Sin enviar</span>`;
+
+        return `
+          <article class="bg-white rounded-2xl border border-[#E8E0D4] p-4 shadow-xs space-y-3">
+            <div class="flex items-start justify-between gap-2">
+              <div class="min-w-0">
+                <div class="flex items-center gap-2 flex-wrap">
+                  <h3 class="text-sm font-semibold text-[#231F1D]">${escapeHtml(g.nombre)}</h3>
+                  <span class="font-mono text-[10px] px-1.5 py-0.5 rounded bg-[#F3ECE0] text-[#726860]">${escapeHtml(g.id)}</span>
+                </div>
+                <div class="flex items-center gap-2.5 flex-wrap text-[11px] text-[#726860] mt-1">
+                  <span>${g.estatus === "Confirmado" ? `${g.pasesConfirmados}/${g.pasesAsignados} pases` : `${g.pasesAsignados} ${g.pasesAsignados === 1 ? "pase" : "pases"}`}</span>
+                  ${g.mesa ? `<span>· <strong>${escapeHtml(g.mesa)}</strong></span>` : ""}
+                  <span>· ${sentBadge}</span>
+                  ${g.checkIn === "Sí" ? `<span class="text-[#2D6A4F] font-semibold">· En evento (${escapeHtml(g.horaCheckIn)})</span>` : ""}
+                </div>
+              </div>
+              <span class="shrink-0 px-2.5 py-1 rounded-full text-[10px] font-semibold ${statusClass}">
+                ${escapeHtml(g.estatus)}
+              </span>
+            </div>
+
+            <div class="flex items-center gap-2 pt-2 border-t border-[#F0EAE0]">
+              <button type="button" data-action="send-wa" data-id="${escapeHtml(g.id)}"
+                class="flex-1 py-2 px-3 rounded-xl text-[11px] font-semibold transition inline-flex items-center justify-center gap-1.5 ${g.enviada === "Sí" ? "bg-[#FBF9F6] border border-[#E8E0D4] text-[#231F1D] hover:bg-[#F3ECE0]" : "bg-[#231F1D] text-white hover:bg-[#3A3430]"}">
+                <span>${g.enviada === "Sí" ? "Reenviar WhatsApp" : "Enviar WhatsApp"}</span>
+              </button>
+              <button type="button" data-action="copy-link" data-id="${escapeHtml(g.id)}" title="Copiar link único"
+                class="py-2 px-3 rounded-xl border border-[#E8E0D4] text-[11px] font-medium text-[#231F1D] hover:bg-[#F3ECE0] transition">
+                Link
+              </button>
+              <button type="button" data-action="edit-guest" data-id="${escapeHtml(g.id)}" title="Editar invitado"
+                class="py-2 px-3 rounded-xl border border-[#E8E0D4] text-[11px] font-medium text-[#726860] hover:bg-[#F3ECE0] transition">
+                Editar
+              </button>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function renderMessages() {
+      const items = state.guests.filter(g => {
+        if (state.msgFilter === "mensajes") return Boolean(g.mensaje);
+        if (state.msgFilter === "canciones") return Boolean(g.cancion);
+        if (state.msgFilter === "alergias") return Boolean(g.alergias && g.alergias.toLowerCase() !== "ninguna");
+        return Boolean(g.mensaje || g.cancion || (g.alergias && g.alergias.toLowerCase() !== "ninguna"));
+      });
+
+      const box = $("messages-list");
+      if (!items.length) {
+        box.innerHTML = `<div class="bg-white rounded-2xl border border-[#E8E0D4] p-6 text-center text-xs text-[#726860]">Aún no hay registros en esta categoría.</div>`;
+        return;
+      }
+
+      box.innerHTML = items.map(g => `
+        <article class="bg-white rounded-2xl border border-[#E8E0D4] p-4 shadow-xs space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="text-sm font-semibold text-[#231F1D]">${escapeHtml(g.nombre)}</h3>
+            <span class="text-[10px] px-2 py-0.5 rounded-full bg-[#F3ECE0] text-[#726860] font-medium">${escapeHtml(g.estatus)}</span>
+          </div>
+          ${g.mensaje ? `<p class="font-editorial italic text-lg leading-snug text-[#231F1D]">“${escapeHtml(g.mensaje)}”</p>` : ""}
+          <div class="flex flex-wrap gap-2 pt-1">
+            ${g.cancion ? `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] bg-[#FBF9F6] border border-[#E8E0D4] text-[#231F1D]">♪ ${escapeHtml(g.cancion)}</span>` : ""}
+            ${g.alergias && g.alergias.toLowerCase() !== "ninguna" ? `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] bg-[#FDF5E8] text-[#A66E29] font-medium">🍽 ${escapeHtml(g.alergias)}</span>` : ""}
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function renderMesas() {
+      const confirmed = state.guests.filter(g => g.estatus === "Confirmado");
+      const unassigned = confirmed.filter(g => !g.mesa);
+      const tableMap = {};
+
+      confirmed.forEach(g => {
+        if (!g.mesa) return;
+        if (!tableMap[g.mesa]) tableMap[g.mesa] = [];
+        tableMap[g.mesa].push(g);
+      });
+
+      const tableNames = Object.keys(tableMap).sort((a, b) => a.localeCompare(b, "es", { numeric: true }));
+      const assignedPasses = confirmed.filter(g => g.mesa).reduce((s, g) => s + (Number(g.pasesConfirmados) || 0), 0);
+      const totalConfirmedPasses = confirmed.reduce((s, g) => s + (Number(g.pasesConfirmados) || 0), 0);
+
+      $("tables-summary").textContent = `${assignedPasses} / ${totalConfirmedPasses} ubicados`;
+      $("unassigned-count").textContent = `${unassigned.length} ${unassigned.length === 1 ? "grupo" : "grupos"}`;
+
+      const unassignedEl = $("unassigned-list");
+      if (!unassigned.length) {
+        unassignedEl.innerHTML = `<p class="text-xs text-[#2D6A4F]">¡Excelente! Todos los invitados confirmados ya tienen mesa.</p>`;
+      } else {
+        unassignedEl.innerHTML = unassigned.map(g => `
+          <div class="flex items-center justify-between gap-2 py-2 border-t border-[#F0EAE0] first:border-t-0">
+            <div class="min-w-0">
+              <p class="text-xs font-semibold text-[#231F1D] truncate">${escapeHtml(g.nombre)}</p>
+              <p class="text-[11px] text-[#726860]">${g.pasesConfirmados} lugares confirmados</p>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <input type="text" data-table-input="${escapeHtml(g.id)}" placeholder="Mesa 2"
+                class="w-24 px-2.5 py-1.5 rounded-lg border border-[#E8E0D4] text-xs focus:outline-none focus:border-[#9C7D4C]">
+              <button type="button" data-assign-table="${escapeHtml(g.id)}"
+                class="px-2.5 py-1.5 rounded-lg bg-[#231F1D] text-white text-[11px] font-semibold hover:bg-[#3A3430]">
+                Asignar
+              </button>
+            </div>
+          </div>
+        `).join("");
+      }
+
+      const gridEl = $("tables-grid");
+      if (!tableNames.length) {
+        gridEl.innerHTML = `<div class="bg-white rounded-2xl border border-[#E8E0D4] p-5 text-center text-xs text-[#726860]">Asigna una mesa arriba para empezar a organizar tu croquis.</div>`;
+        return;
+      }
+
+      gridEl.innerHTML = tableNames.map(tName => {
+        const members = tableMap[tName];
+        const seats = members.reduce((s, g) => s + (Number(g.pasesConfirmados) || 0), 0);
+        return `
+          <div class="bg-white rounded-2xl border border-[#E8E0D4] p-4 shadow-xs space-y-2.5">
+            <div class="flex items-center justify-between border-b border-[#F0EAE0] pb-2">
+              <h3 class="font-editorial text-2xl font-semibold text-[#231F1D]">${escapeHtml(tName)}</h3>
+              <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-[#F3ECE0] text-[#9C7D4C]">
+                ${seats} ${seats === 1 ? "lugar" : "lugares"}
+              </span>
+            </div>
+            <div class="space-y-1.5">
+              ${members.map(m => `
+                <div class="flex items-center justify-between text-xs py-1">
+                  <span class="text-[#231F1D]">${escapeHtml(m.nombre)} <span class="text-[#726860]">(${m.pasesConfirmados})</span></span>
+                  <button type="button" data-action="edit-guest" data-id="${escapeHtml(m.id)}" class="text-[11px] text-[#9C7D4C] hover:underline">Cambiar</button>
+                </div>
+              `).join("")}
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderConnectionInfo() {
+      const banner = $("mode-banner");
+      const text = $("mode-banner-text");
+      const dot = $("mode-banner-dot");
+      const statusBox = $("connection-status-box");
+
+      if (isLiveMode()) {
+        banner.className = "mt-2.5 flex items-center justify-between gap-2 px-3 py-1.5 rounded-lg text-[11px] border bg-[#EBF5F0] border-[#B7DEC9] text-[#2D6A4F]";
+        text.textContent = "Conectado en vivo con Google Sheets";
+        dot.className = "w-2 h-2 rounded-full bg-[#2D6A4F] shrink-0";
+        statusBox.textContent = "Modo En Vivo activo: cada confirmación, mesa o envío por WhatsApp se guarda directamente en tu Hoja de Google.";
+      } else {
+        banner.className = "mt-2.5 flex items-center justify-between gap-2 px-3 py-1.5 rounded-lg text-[11px] border bg-[#FDF5E8] border-[#EED7B4] text-[#A66E29]";
+        text.textContent = "Modo Demo local (datos de prueba editables)";
+        dot.className = "w-2 h-2 rounded-full bg-[#A66E29] shrink-0";
+        statusBox.textContent = "Actualmente estás en Modo Demo: puedes agregar invitados, probar el envío por WhatsApp, asignar mesas y escanear códigos (ej. VAL01).";
+      }
+    }
+
+    function renderAll() {
+      renderResumen();
+      renderGuests();
+      renderMessages();
+      renderMesas();
+      renderConnectionInfo();
+    }
+
+    
+    function downloadFile(content, filename, mimeType) {
+      const blob = new Blob([content], { type: mimeType });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    function exportCSV() {
+      const cols = ["ID", "Nombre", "Telefono", "Pases_Asignados", "Enviada", "Estatus", "Pases_Confirmados", "Mesa", "Alergias", "Cancion", "Mensaje", "CheckIn"];
+      const esc = (v) => `"${String(v ?? "").replace(/"/g, '""')}"`;
+      const rows = [
+        cols.join(","),
+        ...state.guests.map(g => [
+          g.id, g.nombre, g.telefono, g.pasesAsignados, g.enviada, g.estatus,
+          g.pasesConfirmados, g.mesa, g.alergias, g.cancion, g.mensaje, g.checkIn
+        ].map(esc).join(","))
+      ];
+      
+      downloadFile("\uFEFF" + rows.join("\r\n"), "lista-invitados-evento.csv", "text/csv;charset=utf-8;");
+      showToast("Archivo Excel (.CSV) descargado.");
+    }
+
+    function exportJSONBackup() {
+      const payload = {
+        evento: CONFIG.tituloEvento,
+        fechaRespaldo: new Date().toISOString(),
+        resumen: computeStats(),
+        invitados: state.guests
+      };
+      downloadFile(JSON.stringify(payload, null, 2), "respaldo-evento.json", "application/json;charset=utf-8;");
+      showToast("Respaldo del día descargado.");
+    }
+
+    function openReportModal() {
+      const st = computeStats();
+      const confirmed = state.guests.filter(g => g.estatus === "Confirmado");
+      const diets = confirmed.filter(g => g.alergias && g.alergias.toLowerCase() !== "ninguna");
+
+      $("report-content").innerHTML = `
+        <div class="border-b border-[#E8E0D4] pb-3">
+          <p class="text-[10px] uppercase tracking-[0.22em] text-[#9C7D4C] font-semibold">Reporte Ejecutivo</p>
+          <h4 class="font-editorial text-2xl font-semibold text-[#231F1D]">${escapeHtml(CONFIG.tituloEvento)}</h4>
+          <p class="text-xs text-[#726860]">${escapeHtml(CONFIG.fechaTexto)} · Generado el ${new Date().toLocaleDateString("es-MX")}</p>
+        </div>
+
+        <div class="grid grid-cols-3 gap-2 text-center">
+          <div class="rounded-xl bg-[#FBF9F6] border border-[#E8E0D4] p-2.5">
+            <p class="text-xl font-semibold text-[#2D6A4F]">${st.confirmedPasses}</p>
+            <p class="text-[10px] uppercase text-[#726860]">Pases confirmados</p>
+          </div>
+          <div class="rounded-xl bg-[#FBF9F6] border border-[#E8E0D4] p-2.5">
+            <p class="text-xl font-semibold text-[#A66E29]">${st.pendingInv}</p>
+            <p class="text-[10px] uppercase text-[#726860]">Pendientes</p>
+          </div>
+          <div class="rounded-xl bg-[#FBF9F6] border border-[#E8E0D4] p-2.5">
+            <p class="text-xl font-semibold text-[#9B3636]">${st.declinedInv}</p>
+            <p class="text-[10px] uppercase text-[#726860]">No asisten</p>
+          </div>
+        </div>
+
+        <div>
+          <h5 class="text-xs font-semibold uppercase tracking-[0.14em] text-[#726860] mb-2">Confirmados (${confirmed.length} familias)</h5>
+          <div class="border border-[#E8E0D4] rounded-xl divide-y divide-[#F0EAE0]">
+            ${confirmed.length ? confirmed.map(g => `
+              <div class="px-3 py-2 flex items-center justify-between text-xs">
+                <span><strong>${escapeHtml(g.nombre)}</strong> (${g.pasesConfirmados} pases)</span>
+                <span class="text-[#726860]">${escapeHtml(g.mesa || "Sin mesa")}</span>
+              </div>
+            `).join("") : `<p class="p-3 text-xs text-[#726860]">Sin confirmados aún.</p>`}
+          </div>
+        </div>
+
+        ${diets.length ? `
+          <div>
+            <h5 class="text-xs font-semibold uppercase tracking-[0.14em] text-[#A66E29] mb-2">Alergias / Menús especiales</h5>
+            <ul class="space-y-1 text-xs text-[#231F1D]">
+              ${diets.map(g => `<li>• <strong>${escapeHtml(g.nombre)}:</strong> ${escapeHtml(g.alergias)}</li>`).join("")}
+            </ul>
+          </div>
+        ` : ""}
+      `;
+      $("report-modal").classList.remove("hidden");
+    }
+
+    
+    async function stopQrCamera() {
+      if (state.qrScanner) {
+        try {
+          await state.qrScanner.stop();
+          state.qrScanner.clear();
+        } catch (_) {}
+        state.qrScanner = null;
+      }
+      $("btn-start-cam").classList.remove("hidden");
+      $("btn-stop-cam").classList.add("hidden");
+    }
+
+    async function processCheckIn(rawValue) {
+      let code = String(rawValue || "").trim();
+      if (!code) return;
+      
+      try {
+        if (code.includes("id=")) {
+          const u = new URL(code);
+          code = u.searchParams.get("id") || code;
+        }
+      } catch (_) {}
+
+      const resultBox = $("checkin-result");
+      resultBox.classList.remove("hidden");
+      resultBox.className = "rounded-2xl p-4 border text-sm bg-[#FBF9F6] border-[#E8E0D4] text-[#726860]";
+      resultBox.textContent = "Validando pase...";
+
+      try {
+        const res = await apiPost({ action: "checkIn", id: code });
+        state.guests = res.guests || state.guests;
+        renderAll();
+
+        const g = res.guest;
+        if (res.alreadyChecked) {
+          resultBox.className = "rounded-2xl p-4 border text-sm bg-[#FDF5E8] border-[#EED7B4] text-[#8B5A1B]";
+          resultBox.innerHTML = `
+            <p class="font-semibold mb-1">⚠ Pase ya registrado anteriormente</p>
+            <p class="text-xs"><strong>${escapeHtml(g.nombre)}</strong> (${escapeHtml(g.id)}) ingresó a las <strong>${escapeHtml(g.horaCheckIn || "—")}</strong>.</p>
+            <p class="text-xs mt-1">Pases confirmados: ${g.pasesConfirmados || g.pasesAsignados}${g.mesa ? ` · ${escapeHtml(g.mesa)}` : ""}</p>
+          `;
+        } else {
+          const okPasses = g.estatus === "Confirmado" ? g.pasesConfirmados : g.pasesAsignados;
+          resultBox.className = "rounded-2xl p-4 border text-sm bg-[#EBF5F0] border-[#B7DEC9] text-[#2D6A4F]";
+          resultBox.innerHTML = `
+            <p class="font-semibold mb-1">✓ Acceso autorizado</p>
+            <p class="text-xs"><strong>${escapeHtml(g.nombre)}</strong> (${escapeHtml(g.id)})</p>
+            <p class="text-xs mt-1">Pases: <strong>${okPasses}</strong> · Mesa: <strong>${escapeHtml(g.mesa || "Sin asignar")}</strong></p>
+            ${g.estatus !== "Confirmado" ? `<p class="text-[11px] mt-1 text-[#8B5A1B]">Nota: su estatus previo era "${escapeHtml(g.estatus)}".</p>` : ""}
+          `;
+        }
+      } catch (err) {
+        resultBox.className = "rounded-2xl p-4 border text-sm bg-[#FCEEEE] border-[#F2C6C6] text-[#9B3636]";
+        resultBox.innerHTML = `<p class="font-semibold">✕ Pase no válido</p><p class="text-xs mt-0.5">${escapeHtml(err.message || "Código no encontrado.")}</p>`;
+      }
+    }
+
+    
+    
+    function switchView(viewName) {
+      state.currentView = viewName;
+      document.querySelectorAll(".panel-view").forEach(sec => {
+        sec.classList.toggle("hidden", sec.id !== `view-${viewName}`);
+      });
+      document.querySelectorAll(".nav-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.view === viewName);
+      });
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    async function refreshData(silent = false) {
+      if (state.loading || !state.pin) return;
+      state.loading = true;
+      const syncIcon = $("sync-icon");
+      if (syncIcon) syncIcon.classList.add("animate-spin");
+      try {
+        const guests = await apiGetDashboard(state.pin);
+        state.guests = guests;
+        renderAll();
+        if (!silent) showToast("Datos actualizados.");
+      } catch (err) {
+        if (!silent) showToast(err.message || "Error al sincronizar.");
+      } finally {
+        state.loading = false;
+        if (syncIcon) syncIcon.classList.remove("animate-spin");
+      }
+    }
+
+    function openGuestModal(guest) {
+      const isEdit = Boolean(guest);
+      $("gm-title").textContent = isEdit ? "Editar Invitado" : "Nuevo Invitado";
+      $("gm-id").value = isEdit ? guest.id : "";
+      $("gm-name").value = isEdit ? guest.nombre : "";
+      $("gm-phone").value = isEdit ? guest.telefono : "";
+      $("gm-passes").value = isEdit ? (guest.pasesAsignados || 1) : 2;
+      $("gm-status").value = isEdit ? (guest.estatus || "Pendiente") : "Pendiente";
+      $("gm-confirmed").value = isEdit ? (guest.pasesConfirmados || 0) : 0;
+      $("gm-table").value = isEdit ? (guest.mesa || "") : "";
+      $("gm-delete-btn").classList.toggle("hidden", !isEdit);
+      $("guest-modal").classList.remove("hidden");
+    }
+
+    function closeGuestModal() {
+      $("guest-modal").classList.add("hidden");
+    }
+
+    
+    function applyPinLogo() {
+      const box = $("pin-logo-box");
+      const img = $("pin-logo-img");
+      const mono = $("pin-logo-monogram");
+      const favicon = $("favicon-link");
+
+      const logoUrl = String(CONFIG.logoUrl || "").trim();
+      const monogram = String(CONFIG.logoMonograma || "✦").trim() || "✦";
+      const estilo = CONFIG.logoEstilo || "recuadro";
+      const fondo = CONFIG.logoFondo || "#FFFFFF";
+
+      mono.textContent = monogram;
+      if (favicon && logoUrl) {
+        favicon.href = logoUrl;
+      }
+
+      const applyFallbackStyle = () => {
+        img.classList.add("hidden");
+        mono.classList.remove("hidden");
+        box.className = "w-16 h-16 rounded-2xl mx-auto mb-5 flex items-center justify-center border border-[#E8E0D4] bg-white shadow-sm overflow-hidden";
+        box.style.backgroundColor = "#FFFFFF";
+      };
+
+      if (!logoUrl) {
+        applyFallbackStyle();
+        return;
+      }
+
+      if (estilo === "foto") {
+        box.className = "w-20 h-20 rounded-full mx-auto mb-5 flex items-center justify-center border-2 border-[#9C7D4C] shadow-md overflow-hidden";
+        box.style.backgroundColor = fondo;
+        img.className = "w-full h-full object-cover";
+      } else if (estilo === "circulo") {
+        box.className = "w-20 h-20 rounded-full mx-auto mb-5 flex items-center justify-center border border-[#E8E0D4] shadow-sm overflow-hidden p-2.5";
+        box.style.backgroundColor = fondo;
+        img.className = "w-full h-full object-contain";
+      } else if (estilo === "libre") {
+        box.className = "max-w-[200px] h-16 mx-auto mb-5 flex items-center justify-center overflow-hidden";
+        box.style.backgroundColor = "transparent";
+        img.className = "max-h-full max-w-full object-contain";
+      } else {
+        box.className = "w-16 h-16 rounded-2xl mx-auto mb-5 flex items-center justify-center border border-[#E8E0D4] shadow-sm overflow-hidden p-1.5";
+        box.style.backgroundColor = fondo;
+        img.className = "w-full h-full object-contain";
+      }
+
+      img.onload = () => {
+        img.classList.remove("hidden");
+        mono.classList.add("hidden");
+      };
+      img.onerror = () => {
+        applyFallbackStyle();
+      };
+      img.src = logoUrl;
+    }
+
+    
+    function openScannerModal() {
+      $("checkin-result").classList.add("hidden");
+      $("manual-qr-input").value = "";
+      $("scanner-modal").classList.remove("hidden");
+    }
+
+    async function closeScannerModal() {
+      await stopQrCamera();
+      $("scanner-modal").classList.add("hidden");
+    }
+
+    function bindEvents() {
+      
+      $("pin-form").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const pin = $("pin-input").value.trim();
+        const errEl = $("pin-error");
+        const submitBtn = $("pin-submit");
+        errEl.classList.add("hidden");
+
+        if (!pin) {
+          errEl.textContent = "Ingresa tu PIN de acceso.";
+          errEl.classList.remove("hidden");
+          return;
+        }
+
+        submitBtn.disabled = true;
+        submitBtn.textContent = "Verificando...";
+        try {
+          const guests = await apiGetDashboard(pin);
+          state.pin = pin;
+          state.guests = guests;
+          $("pin-screen").classList.add("hidden");
+          $("app-shell").classList.remove("hidden");
+          renderAll();
+          switchView("resumen");
+          showToast(isLiveMode() ? "Conectado en vivo con Google Sheets." : "Sesión iniciada en Modo Demo.");
+        } catch (err) {
+          errEl.textContent = err.message || "PIN incorrecto.";
+          errEl.classList.remove("hidden");
+        } finally {
+          submitBtn.disabled = false;
+          submitBtn.textContent = "Entrar al Panel";
+        }
+      });
+
+      
+      $("btn-sync").addEventListener("click", () => refreshData(false));
+      $("btn-logout").addEventListener("click", async () => {
+        await stopQrCamera();
+        state.pin = "";
+        $("pin-input").value = "";
+        $("pin-error").classList.add("hidden");
+        $("app-shell").classList.add("hidden");
+        $("pin-screen").classList.remove("hidden");
+        $("pin-input").focus();
+      });
+
+      
+      document.querySelectorAll(".nav-btn").forEach((btn) => {
+        btn.addEventListener("click", () => switchView(btn.dataset.view));
+      });
+      document.querySelectorAll("[data-jump-view]").forEach((btn) => {
+        btn.addEventListener("click", () => switchView(btn.dataset.jumpView));
+      });
+
+      
+      $("btn-backup-day").addEventListener("click", exportJSONBackup);
+      $("btn-report-event").addEventListener("click", openReportModal);
+      $("btn-quick-checkin").addEventListener("click", openScannerModal);
+
+      
+      $("guest-search").addEventListener("input", (e) => {
+        state.guestSearch = e.target.value;
+        renderGuests();
+      });
+      document.querySelectorAll(".filter-chip").forEach((chip) => {
+        chip.addEventListener("click", () => {
+          state.guestFilter = chip.dataset.filter;
+          document.querySelectorAll(".filter-chip").forEach((c) => {
+            c.classList.toggle("chip-active", c === chip);
+          });
+          renderGuests();
+        });
+      });
+
+      
+      $("guests-list").addEventListener("click", async (e) => {
+        const btn = e.target.closest("[data-action]");
+        if (!btn) return;
+        const action = btn.dataset.action;
+        const id = btn.dataset.id;
+        const guest = state.guests.find((g) => g.id === id);
+        if (!guest) return;
+
+        if (action === "send-wa") {
+          window.open(buildWhatsAppInviteUrl(guest), "_blank", "noopener,noreferrer");
+          if (guest.enviada !== "Sí") {
+            try {
+              const res = await apiPost({ action: "markSent", id: guest.id });
+              state.guests = res.guests || state.guests;
+              renderAll();
+              showToast(`Invitación marcada como enviada (${guest.nombre}).`);
+            } catch (err) {
+              showToast(err.message || "Se abrió WhatsApp, pero no se pudo actualizar el estado.");
+            }
+          }
+        } else if (action === "copy-link") {
+          const link = buildGuestInviteLink(guest.id);
+          try {
+            const ta = document.createElement("textarea");
+            ta.value = link;
+            ta.style.position = "fixed";
+            ta.style.opacity = "0";
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand("copy");
+            document.body.removeChild(ta);
+            showToast(`Link único copiado (${guest.id}).`);
+          } catch (_) {
+            showToast(`Link: ${link}`);
+          }
+        } else if (action === "edit-guest") {
+          openGuestModal(guest);
+        }
+      });
+
+      
+      document.querySelectorAll(".msg-chip").forEach((chip) => {
+        chip.addEventListener("click", () => {
+          state.msgFilter = chip.dataset.msgFilter;
+          document.querySelectorAll(".msg-chip").forEach((c) => {
+            c.classList.toggle("chip-active", c === chip);
+          });
+          renderMessages();
+        });
+      });
+
+      
+      $("unassigned-list").addEventListener("click", async (e) => {
+        const btn = e.target.closest("[data-assign-table]");
+        if (!btn) return;
+        const id = btn.dataset.assignTable;
+        const input = $("unassigned-list").querySelector(`[data-table-input="${id}"]`);
+        const mesa = input ? input.value.trim() : "";
+        if (!mesa) {
+          showToast("Escribe el nombre o número de mesa (ej. Mesa 2).");
+          if (input) input.focus();
+          return;
+        }
+        btn.disabled = true;
+        btn.textContent = "...";
+        try {
+          const res = await apiPost({ action: "updateGuest", id, mesa });
+          state.guests = res.guests || state.guests;
+          renderAll();
+          showToast(`Asignado a ${mesa}.`);
+        } catch (err) {
+          showToast(err.message || "No se pudo asignar la mesa.");
+        } finally {
+          btn.disabled = false;
+          btn.textContent = "Asignar";
+        }
+      });
+
+      $("tables-grid").addEventListener("click", (e) => {
+        const btn = e.target.closest('[data-action="edit-guest"]');
+        if (!btn) return;
+        const guest = state.guests.find((g) => g.id === btn.dataset.id);
+        if (guest) openGuestModal(guest);
+      });
+
+      
+      $("btn-open-scanner").addEventListener("click", openScannerModal);
+      $("btn-export-csv").addEventListener("click", exportCSV);
+      $("btn-open-report-more").addEventListener("click", openReportModal);
+      $("btn-export-json").addEventListener("click", exportJSONBackup);
+      $("btn-reset-demo").addEventListener("click", () => {
+        if (isLiveMode()) {
+          showToast("Estás en Modo En Vivo; administra tu lista desde Google Sheets.");
+          return;
+        }
+        try { localStorage.removeItem(DEMO_STORAGE_KEY); } catch (_) {}
+        state.guests = loadDemoGuests();
+        renderAll();
+        showToast("Datos de prueba restablecidos.");
+      });
+
+      
+      let deleteArmed = false;
+      const resetDeleteBtn = () => {
+        deleteArmed = false;
+        $("gm-delete-btn").textContent = "Eliminar";
+      };
+
+      $("btn-open-add-guest").addEventListener("click", () => {
+        resetDeleteBtn();
+        openGuestModal(null);
+      });
+      $("gm-close-x").addEventListener("click", () => {
+        resetDeleteBtn();
+        closeGuestModal();
+      });
+      $("gm-cancel-btn").addEventListener("click", () => {
+        resetDeleteBtn();
+        closeGuestModal();
+      });
+      $("guest-modal").addEventListener("click", (e) => {
+        if (e.target === $("guest-modal")) {
+          resetDeleteBtn();
+          closeGuestModal();
+        }
+      });
+
+      $("gm-status").addEventListener("change", (e) => {
+        const val = e.target.value;
+        if (val === "Confirmado") {
+          if (Number($("gm-confirmed").value) === 0) {
+            $("gm-confirmed").value = $("gm-passes").value || 1;
+          }
+        } else {
+          $("gm-confirmed").value = 0;
+        }
+      });
+
+      $("guest-form").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const id = $("gm-id").value.trim();
+        const nombre = $("gm-name").value.trim();
+        if (!nombre) {
+          showToast("Escribe el nombre del invitado o familia.");
+          return;
+        }
+
+        const saveBtn = $("gm-save-btn");
+        saveBtn.disabled = true;
+        saveBtn.textContent = "Guardando...";
+
+        try {
+          const payload = {
+            action: id ? "updateGuest" : "addGuest",
+            id: id || undefined,
+            nombre,
+            telefono: $("gm-phone").value.trim(),
+            pasesAsignados: Number($("gm-passes").value) || 1,
+            estatus: $("gm-status").value,
+            pasesConfirmados: Number($("gm-confirmed").value) || 0,
+            mesa: $("gm-table").value.trim()
+          };
+          const res = await apiPost(payload);
+          state.guests = res.guests || state.guests;
+          renderAll();
+          resetDeleteBtn();
+          closeGuestModal();
+          showToast(id ? "Invitado actualizado." : "Invitado agregado a la lista.");
+        } catch (err) {
+          showToast(err.message || "Error al guardar invitado.");
+        } finally {
+          saveBtn.disabled = false;
+          saveBtn.textContent = "Guardar";
+        }
+      });
+
+      $("gm-delete-btn").addEventListener("click", async () => {
+        const id = $("gm-id").value.trim();
+        if (!id) return;
+        if (!deleteArmed) {
+          deleteArmed = true;
+          $("gm-delete-btn").textContent = "¿Confirmar borrar?";
+          return;
+        }
+        const delBtn = $("gm-delete-btn");
+        delBtn.disabled = true;
+        try {
+          const res = await apiPost({ action: "deleteGuest", id });
+          state.guests = res.guests || state.guests;
+          renderAll();
+          resetDeleteBtn();
+          closeGuestModal();
+          showToast("Invitado eliminado.");
+        } catch (err) {
+          showToast(err.message || "No se pudo eliminar.");
+        } finally {
+          delBtn.disabled = false;
+        }
+      });
+
+      
+      $("btn-close-scanner").addEventListener("click", closeScannerModal);
+      $("scanner-modal").addEventListener("click", (e) => {
+        if (e.target === $("scanner-modal")) closeScannerModal();
+      });
+
+      let lastScannedCode = "";
+      let lastScannedAt = 0;
+
+      $("btn-start-cam").addEventListener("click", async () => {
+        if (typeof Html5Qrcode === "undefined") {
+          showToast("Librería de cámara no disponible. Usa el código manual.");
+          return;
+        }
+        try {
+          await stopQrCamera();
+          $("qr-reader").innerHTML = "";
+          state.qrScanner = new Html5Qrcode("qr-reader");
+          $("btn-start-cam").classList.add("hidden");
+          $("btn-stop-cam").classList.remove("hidden");
+
+          await state.qrScanner.start(
+            { facingMode: "environment" },
+            { fps: 10, qrbox: { width: 210, height: 210 } },
+            (decodedText) => {
+              const now = Date.now();
+              if (decodedText === lastScannedCode && now - lastScannedAt < 3500) return;
+              lastScannedCode = decodedText;
+              lastScannedAt = now;
+              processCheckIn(decodedText);
+            },
+            () => {}
+          );
+        } catch (_) {
+          await stopQrCamera();
+          $("qr-reader").textContent = "No se pudo abrir la cámara. Verifica permisos o usa el código manual.";
+          showToast("No se pudo activar la cámara.");
+        }
+      });
+
+      $("btn-stop-cam").addEventListener("click", async () => {
+        await stopQrCamera();
+        $("qr-reader").textContent = 'Toca "Activar cámara" para escanear un Pase QR';
+      });
+
+      $("btn-manual-checkin").addEventListener("click", () => {
+        processCheckIn($("manual-qr-input").value);
+      });
+      $("manual-qr-input").addEventListener("keydown", (e) => {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          processCheckIn($("manual-qr-input").value);
+        }
+      });
+
+      
+      $("btn-close-report").addEventListener("click", () => $("report-modal").classList.add("hidden"));
+      $("report-modal").addEventListener("click", (e) => {
+        if (e.target === $("report-modal")) $("report-modal").classList.add("hidden");
+      });
+      $("btn-report-csv").addEventListener("click", exportCSV);
+      $("btn-print-report").addEventListener("click", () => window.print());
+    }
+
+    
+    function initPanel() {
+      document.title = `Panel · ${CONFIG.tituloEvento}`;
+      $("pin-event-title").textContent = CONFIG.tituloEvento;
+      $("pin-event-date").textContent = CONFIG.fechaTexto;
+      $("header-event-title").textContent = CONFIG.tituloEvento;
+      $("header-event-date").textContent = CONFIG.fechaTexto;
+      $("header-org-line").textContent = CONFIG.organizadoPor ? `Organizado por ${CONFIG.organizadoPor}` : "";
+
+      if (isLiveMode()) {
+        $("pin-demo-hint").classList.add("hidden");
+      }
+
+      applyPinLogo();
+      bindEvents();
+
+     
+      setInterval(() => {
+        if (state.pin && isLiveMode()) {
+          refreshData(true);
+        }
+      }, 45000);
+    }
+
+    initPanel();
+  </script>
+</body>
+</html>
