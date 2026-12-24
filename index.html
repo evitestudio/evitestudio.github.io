@@ -3,118 +3,37 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-
-  <!-- =========================================================================
-       ZONA 1: METADATOS DE WHATSAPP / REDES Y TIPOGRAFÍAS (EDITABLE)
-       Aquí controlas cómo se ve el enlace de tu estudio cuando lo compartes
-       en WhatsApp, Facebook o Instagram, y las 2 fuentes oficiales de tu marca.
-       ========================================================================= -->
-
-  <!-- QUÉ ES: Título de la pestaña del navegador y de Google.
-       QUÉ EDITAR: El nombre de tu estudio y tu especialidad principal.
-       POR QUÉ: Mejora tu imagen profesional y ayuda a que los clientes te identifiquen al instante. -->
   <title>E-Vite Studio — Invitaciones Digitales de Alta Gama</title>
+  <meta name="description" content="Invitaciones digitales Web interactivas, Pase QR, Panel de Novios en tiempo real y PDF premium para Bodas, XV Años y eventos. México y EE. UU." />
 
-  <!-- QUÉ ES: Descripción breve para buscadores y redes.
-       QUÉ EDITAR: Tu propuesta de valor en menos de 150 caracteres.
-       POR QUÉ: Resume qué vendes (Web y PDF) para XV Años, Bodas y eventos. -->
-  <meta name="description" content="Invitaciones digitales Web interactivas y PDF premium para XV Años, Bodas y celebraciones especiales. Diseña, comparte, celebra." />
-
-  <!-- QUÉ ES: Título grande de la tarjeta de vista previa al mandar tu link por WhatsApp/Facebook.
-       QUÉ EDITAR: Texto corto y atractivo (máx. 60 caracteres).
-       POR QUÉ: Hace que tu enlace destaque en el chat antes de que el cliente haga clic. -->
   <meta property="og:title" content="E-Vite Studio | Invitaciones Digitales de Alta Gama" />
-
-  <!-- QUÉ ES: Subtítulo de la tarjeta de vista previa en WhatsApp/Facebook.
-       QUÉ EDITAR: Beneficio principal o eslogan (máx. 120 caracteres).
-       POR QUÉ: Aumenta los clics explicando en una línea qué ofreces. -->
-  <meta property="og:description" content="Haz que tu evento sea inolvidable desde el primer clic. Invitaciones Web interactivas y PDF premium." />
-
-  <!-- QUÉ ES: Imagen miniatura que aparece en WhatsApp/Facebook al pegar tu link.
-       QUÉ EDITAR: Pega aquí la URL pública (https://...) de tu logo o portada (ej. link Raw de GitHub, menor a 300 KB).
-       POR QUÉ: WhatsApp solo muestra miniaturas si llevan el enlace https:// completo. -->
+  <meta property="og:description" content="Invitaciones Web interactivas, versión bilingüe ES/EN, Pase QR y Panel de Control en tiempo real. México y EE. UU." />
   <meta property="og:image" content="https://github.com/evitestudio/evitestudio.github.io/blob/main/Marca/Logo.jpeg?raw=true" />
   <meta property="og:type" content="website" />
+  <link rel="icon" type="image/jpeg" href="https://github.com/evitestudio/evitestudio.github.io/blob/main/Marca/Logo.jpeg?raw=true" />
 
-  <!-- QUÉ ES: Tipografías editoriales de Google Fonts (incluye las 4 familias del probador en vivo).
-       QUÉ EDITAR: Solo cámbialo si algún día decides cambiar las fuentes de toda tu marca.
-       POR QUÉ: Permite que tus clientes prueben Editorial, Caligráfica, Clásica y Moderna en tiempo real. -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Great+Vibes&family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet" />
 
   <style>
-    /* =========================================================================
-       ZONA 2: PALETA DE COLORES, FUENTES Y BORDES (EDITABLE)
-       Inspirada en tu nuevo logotipo: carbón mate, marfil editorial y dorado champán.
-       Si cambias un color aquí, se actualiza automáticamente en toda la página.
-       ========================================================================= */
     :root {
-      /* QUÉ ES: Fondo oscuro principal (Hero, Footer, barra de cierre).
-         QUÉ EDITAR: Código hexadecimal oscuro (#141414 carbón mate).
-         POR QUÉ: Hace que tu nuevo logo blanco/dorado luzca con estética de lujo editorial. */
       --bg-carbon: #141414;
-
-      /* QUÉ ES: Tono carbón secundario para tarjetas sobre fondo oscuro y degradados.
-         QUÉ EDITAR: Un tono ligeramente más claro que --bg-carbon (#1C1C1C).
-         POR QUÉ: Crea profundidad sin perder la elegancia sobria del negro mate. */
-      --bg-carbon-suave: #1C1C1C;
-
-      /* QUÉ ES: Fondo claro principal de la página (secciones de lectura y catálogo).
-         QUÉ EDITAR: #FAF8F5 (marfil/crema editorial).
-         POR QUÉ: Es mucho más cálido y sofisticado que el blanco puro y descansa la vista. */
+      --bg-carbon-suave: #1D1C1B;
       --bg-marfil: #FAF8F5;
-
-      /* QUÉ ES: Fondo arena suave para alternar secciones (beneficios, proceso, cotizador).
-         QUÉ EDITAR: #F0EAE0 (arena suave).
-         POR QUÉ: Separa visualmente cada sección sin usar bordes pesados ni fondos saturados. */
       --bg-arena: #F0EAE0;
-
-      /* QUÉ ES: Fondo de tarjetas limpias sobre marfil o arena.
-         QUÉ EDITAR: #FFFFFF.
-         POR QUÉ: Hace que las fotos de tus demos y los paquetes de precios resalten al instante. */
       --bg-tarjeta: #FFFFFF;
-
-      /* QUÉ ES: Color dorado champán principal (botones clave, bordes VIP, insignias).
-         QUÉ EDITAR: #C6A769.
-         POR QUÉ: Aporta el toque de exclusividad que justifica precios de $450–$680 MXN. */
       --dorado: #C6A769;
-
-      /* QUÉ ES: Dorado champán más luminoso (texto dorado sobre fondo oscuro y brillo hover).
-         QUÉ EDITAR: #DFC58B.
-         POR QUÉ: Garantiza contraste alto y lectura nítida sobre el fondo carbón. */
+      --dorado-oscuro: #9A7B3E;
       --dorado-claro: #DFC58B;
-
-      /* QUÉ ES: Color principal del texto sobre fondos claros.
-         QUÉ EDITAR: #1E1E1E.
-         POR QUÉ: Legibilidad perfecta con un acabado más suave que el negro absoluto. */
       --texto-oscuro: #1E1E1E;
-
-      /* QUÉ ES: Color para descripciones, subtítulos y notas secundarias.
-         QUÉ EDITAR: #66615B.
-         POR QUÉ: Crea jerarquía visual clara para que el ojo vaya directo a títulos y precios. */
       --texto-secundario: #66615B;
-
-      /* QUÉ ES: Tipografía editorial para títulos, nombres de marca y precios destacados.
-         QUÉ EDITAR: 'Cormorant Garamond', Georgia, serif.
-         POR QUÉ: Proyecta papelería fina y eventos de alta gama. */
+      --borde-suave: rgba(198, 167, 105, 0.28);
       --fuente-serif: 'Cormorant Garamond', Georgia, serif;
-
-      /* QUÉ ES: Tipografía limpia para textos, botones, etiquetas y tabla comparativa.
-         QUÉ EDITAR: 'Montserrat', sans-serif.
-         POR QUÉ: Se lee impecable incluso en pantallas pequeñas de 360px. */
       --fuente-sans: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
-
-      /* QUÉ ES: Redondeo general de tarjetas y contenedores.
-         QUÉ EDITAR: 16px (moderno y equilibrado).
-         POR QUÉ: Da suavidad visual y aspecto de sitio web a medida. */
       --radio: 16px;
     }
 
-    /* =========================================================================
-       ZONA BLOQUEADA (NO TOCAR) — MAQUETACIÓN, RESPONSIVIDAD Y ANIMACIONES
-       De aquí hacia abajo no necesitas editar nada para actualizar tu negocio.
-       ========================================================================= */
     * {
       box-sizing: border-box;
       margin: 0;
@@ -154,16 +73,16 @@
     .section-arena { background-color: var(--bg-arena); }
     .section-carbon {
       background-color: var(--bg-carbon);
-      background-image: radial-gradient(circle at 20% 0%, rgba(198, 167, 105, 0.12) 0%, transparent 45%),
-                        radial-gradient(circle at 85% 100%, rgba(198, 167, 105, 0.08) 0%, transparent 45%);
+      background-image:
+        radial-gradient(circle at 18% 0%, rgba(198, 167, 105, 0.14) 0%, transparent 45%),
+        radial-gradient(circle at 86% 100%, rgba(198, 167, 105, 0.09) 0%, transparent 45%);
       color: var(--bg-marfil);
     }
 
-    /* Encabezados de sección */
     .section-header {
       text-align: center;
-      max-width: 660px;
-      margin: 0 auto 44px;
+      max-width: 680px;
+      margin: 0 auto 42px;
     }
 
     .eyebrow {
@@ -172,19 +91,20 @@
       font-weight: 600;
       letter-spacing: 0.26em;
       text-transform: uppercase;
-      color: var(--dorado);
+      color: var(--dorado-oscuro);
       margin-bottom: 10px;
     }
+    .section-carbon .eyebrow,
+    .cta-banner .eyebrow { color: var(--dorado-claro); }
 
     .section-title {
       font-family: var(--fuente-serif);
-      font-size: clamp(2.1rem, 5vw, 3.1rem);
+      font-size: clamp(2.1rem, 5vw, 3.15rem);
       font-weight: 600;
       line-height: 1.12;
       color: var(--texto-oscuro);
       margin-bottom: 12px;
     }
-
     .section-carbon .section-title { color: #FFFFFF; }
 
     .section-subtitle {
@@ -192,10 +112,8 @@
       color: var(--texto-secundario);
       line-height: 1.65;
     }
+    .section-carbon .section-subtitle { color: rgba(250, 248, 245, 0.78); }
 
-    .section-carbon .section-subtitle { color: rgba(250, 248, 245, 0.75); }
-
-    /* Animaciones suaves de scroll */
     .reveal {
       opacity: 0;
       transform: translateY(24px);
@@ -207,7 +125,6 @@
       transform: translateY(0);
     }
 
-    /* Botones globales */
     .btn {
       display: inline-flex;
       align-items: center;
@@ -216,25 +133,36 @@
       padding: 13px 24px;
       border-radius: 999px;
       font-family: var(--fuente-sans);
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 600;
       letter-spacing: 0.12em;
       text-transform: uppercase;
       text-decoration: none;
       cursor: pointer;
       border: 1px solid transparent;
-      transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease, border-color 0.25s ease;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease, border-color 0.25s ease, color 0.25s ease;
     }
     .btn:active { transform: scale(0.98); }
 
     .btn-gold {
       background: linear-gradient(135deg, var(--dorado-claro) 0%, var(--dorado) 100%);
       color: var(--bg-carbon);
-      box-shadow: 0 8px 22px rgba(198, 167, 105, 0.28);
+      box-shadow: 0 8px 22px rgba(198, 167, 105, 0.3);
     }
+    .btn-gold::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(115deg, transparent 25%, rgba(255, 255, 255, 0.35) 50%, transparent 75%);
+      transform: translateX(-120%);
+      transition: transform 0.65s ease;
+    }
+    .btn-gold:hover::after { transform: translateX(120%); }
     .btn-gold:hover {
       transform: translateY(-2px);
-      box-shadow: 0 12px 28px rgba(198, 167, 105, 0.38);
+      box-shadow: 0 12px 28px rgba(198, 167, 105, 0.42);
     }
 
     .btn-dark {
@@ -243,37 +171,35 @@
       border-color: var(--bg-carbon);
     }
     .btn-dark:hover {
-      background: #2A2A2A;
+      background: #2C2A28;
       transform: translateY(-2px);
-    }
-
-    .btn-outline-light {
-      background: transparent;
-      color: #FFFFFF;
-      border-color: rgba(223, 197, 139, 0.55);
-    }
-    .btn-outline-light:hover {
-      background: rgba(223, 197, 139, 0.12);
-      border-color: var(--dorado-claro);
+      box-shadow: 0 10px 22px rgba(20, 20, 20, 0.16);
     }
 
     .btn-outline-dark {
       background: transparent;
       color: var(--texto-oscuro);
-      border-color: rgba(30, 30, 30, 0.22);
+      border-color: rgba(30, 30, 30, 0.24);
     }
     .btn-outline-dark:hover {
       border-color: var(--dorado);
-      color: var(--texto-oscuro);
-      background: rgba(198, 167, 105, 0.08);
+      background: rgba(198, 167, 105, 0.1);
     }
 
-    .btn-sm { padding: 10px 18px; font-size: 0.72rem; }
+    .btn-outline-gold {
+      background: rgba(198, 167, 105, 0.1);
+      color: var(--dorado-oscuro);
+      border-color: rgba(198, 167, 105, 0.55);
+    }
+    .btn-outline-gold:hover {
+      background: var(--dorado);
+      color: var(--bg-carbon);
+      border-color: var(--dorado);
+    }
+
+    .btn-sm { padding: 10px 16px; font-size: 0.7rem; letter-spacing: 0.1em; }
     .btn-block { width: 100%; }
 
-    /* =========================================================================
-       1. CINTA PROMOCIONAL + BARRA SUPERIOR FIJA (NAVBAR LUMINOSA EDITORIAL)
-       ========================================================================= */
     .site-header {
       position: sticky;
       top: 0;
@@ -302,15 +228,15 @@
     .navbar {
       background: rgba(250, 248, 245, 0.94);
       backdrop-filter: blur(12px);
-      border-bottom: 1px solid rgba(198, 167, 105, 0.25);
-      transition: background 0.3s ease;
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(198, 167, 105, 0.24);
     }
 
     .nav-inner {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      height: 62px;
+      height: 64px;
       gap: 8px;
     }
 
@@ -353,7 +279,7 @@
     }
     .brand-name {
       font-family: var(--fuente-serif);
-      font-size: clamp(0.95rem, 3.8vw, 1.25rem);
+      font-size: clamp(0.95rem, 3.6vw, 1.25rem);
       font-weight: 700;
       letter-spacing: 0.08em;
       text-transform: uppercase;
@@ -364,9 +290,9 @@
     }
     .brand-sub {
       font-size: 0.48rem;
-      letter-spacing: 0.13em;
+      letter-spacing: 0.14em;
       text-transform: uppercase;
-      color: var(--dorado);
+      color: var(--dorado-oscuro);
       font-weight: 600;
       margin-top: 2px;
       white-space: nowrap;
@@ -377,11 +303,11 @@
     .nav-links {
       display: none;
       align-items: center;
-      gap: 22px;
+      gap: 20px;
       list-style: none;
     }
     .nav-links a {
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       font-weight: 600;
       letter-spacing: 0.08em;
       text-transform: uppercase;
@@ -389,7 +315,7 @@
       text-decoration: none;
       transition: color 0.2s ease;
     }
-    .nav-links a:hover { color: var(--dorado); }
+    .nav-links a:hover { color: var(--dorado-oscuro); }
 
     .nav-actions {
       display: flex;
@@ -398,9 +324,36 @@
       flex-shrink: 0;
     }
 
+    .lang-switch {
+      display: inline-flex;
+      align-items: center;
+      background: var(--bg-tarjeta);
+      border: 1px solid rgba(198, 167, 105, 0.45);
+      border-radius: 999px;
+      padding: 2px;
+      flex-shrink: 0;
+    }
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: var(--texto-secundario);
+      font-family: var(--fuente-sans);
+      font-size: 0.63rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      padding: 5px 8px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .lang-btn.active {
+      background: var(--bg-carbon);
+      color: var(--dorado-claro);
+    }
+
     .nav-cta {
       padding: 8px 13px;
-      font-size: 0.65rem;
+      font-size: 0.64rem;
       letter-spacing: 0.09em;
       white-space: nowrap;
       box-shadow: 0 4px 12px rgba(198, 167, 105, 0.25);
@@ -420,11 +373,10 @@
       flex-shrink: 0;
     }
 
-    @media (max-width: 345px) {
+    @media (max-width: 380px) {
       .nav-cta { display: none; }
     }
 
-    /* Menú móvil desplegable */
     .mobile-drawer {
       display: none;
       background: var(--bg-tarjeta);
@@ -446,15 +398,12 @@
     }
     .mobile-drawer a:last-of-type { border-bottom: none; }
 
-    /* =========================================================================
-       2. PORTADA HERO LUMINOSA + MOCKUP DE CELULAR INTERACTIVO
-       ========================================================================= */
     .hero {
-      padding: 40px 0 64px;
+      padding: 40px 0 68px;
       background-color: var(--bg-marfil);
       background-image:
-        radial-gradient(circle at 85% 18%, rgba(198, 167, 105, 0.16) 0%, transparent 45%),
-        radial-gradient(circle at 10% 90%, rgba(240, 234, 224, 0.9) 0%, transparent 50%);
+        radial-gradient(circle at 84% 16%, rgba(198, 167, 105, 0.18) 0%, transparent 44%),
+        radial-gradient(circle at 12% 88%, rgba(240, 234, 224, 0.92) 0%, transparent 50%);
       color: var(--texto-oscuro);
       position: relative;
       overflow: hidden;
@@ -463,7 +412,7 @@
     .hero-grid {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 40px;
+      gap: 42px;
       align-items: center;
     }
 
@@ -500,21 +449,21 @@
       font-family: var(--fuente-serif);
       font-size: clamp(2.35rem, 6.2vw, 3.85rem);
       font-weight: 600;
-      line-height: 1.08;
+      line-height: 1.07;
       margin: 0 auto 16px;
       color: var(--texto-oscuro);
     }
 
     .hero-title em {
       font-style: italic;
-      color: #9A7B3E;
+      color: var(--dorado-oscuro);
       font-weight: 600;
     }
 
     .hero-subtitle {
       font-size: 0.96rem;
       color: var(--texto-secundario);
-      max-width: 540px;
+      max-width: 545px;
       margin: 0 auto 26px;
       line-height: 1.7;
     }
@@ -523,16 +472,16 @@
       display: flex;
       flex-direction: column;
       gap: 12px;
-      max-width: 420px;
-      margin: 0 auto 24px;
+      max-width: 430px;
+      margin: 0 auto 18px;
     }
 
-    .hero-price-note {
+    .hero-trust-note {
       font-size: 0.78rem;
       color: var(--texto-secundario);
       margin-bottom: 24px;
     }
-    .hero-price-note strong { color: var(--texto-oscuro); }
+    .hero-trust-note strong { color: var(--texto-oscuro); }
 
     .trust-strip {
       display: grid;
@@ -542,11 +491,16 @@
 
     .trust-item {
       background: var(--bg-tarjeta);
-      border: 1px solid rgba(198, 167, 105, 0.28);
+      border: 1px solid var(--borde-suave);
       border-radius: 12px;
       padding: 12px 10px;
       text-align: center;
       box-shadow: 0 6px 16px rgba(20, 20, 20, 0.03);
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+    .trust-item:hover {
+      transform: translateY(-2px);
+      border-color: var(--dorado);
     }
     .trust-value {
       font-family: var(--fuente-serif);
@@ -561,28 +515,33 @@
       margin-top: 2px;
     }
 
-    /* Mockup de celular interactivo en portada */
     .hero-showcase {
       display: flex;
       flex-direction: column;
       align-items: center;
     }
 
+    @keyframes floatGentle {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+
     .phone-frame {
       width: 100%;
-      max-width: 300px;
+      max-width: 304px;
       background: #141414;
       border-radius: 38px;
       padding: 10px;
-      box-shadow: 0 26px 56px rgba(20, 20, 20, 0.22), 0 0 0 1px rgba(198, 167, 105, 0.4);
+      box-shadow: 0 28px 60px rgba(20, 20, 20, 0.24), 0 0 0 1px rgba(198, 167, 105, 0.42);
       position: relative;
+      animation: floatGentle 6s ease-in-out infinite;
     }
 
     .phone-screen {
       background: #FAF7F2;
       border-radius: 29px;
       overflow: hidden;
-      min-height: 460px;
+      min-height: 468px;
       display: flex;
       flex-direction: column;
       position: relative;
@@ -596,7 +555,7 @@
       font-size: 0.66rem;
       font-weight: 700;
       color: var(--texto-oscuro);
-      background: rgba(250, 247, 242, 0.92);
+      background: rgba(250, 247, 242, 0.94);
       position: relative;
       z-index: 3;
     }
@@ -617,25 +576,25 @@
       animation: fadeScreen 0.35s ease;
     }
     @keyframes fadeScreen {
-      from { opacity: 0.35; transform: translateY(6px); }
+      from { opacity: 0.3; transform: translateY(6px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
     .phone-float-badge {
       position: absolute;
-      bottom: 58px;
+      bottom: 52px;
       right: -12px;
       background: var(--bg-tarjeta);
-      border: 1px solid rgba(198, 167, 105, 0.45);
+      border: 1px solid rgba(198, 167, 105, 0.48);
       border-radius: 14px;
       padding: 9px 12px;
       box-shadow: 0 12px 26px rgba(20, 20, 20, 0.16);
       display: flex;
       align-items: center;
       gap: 8px;
-      font-size: 0.68rem;
+      font-size: 0.67rem;
       text-align: left;
-      max-width: 175px;
+      max-width: 182px;
       z-index: 5;
     }
     .phone-float-dot {
@@ -644,12 +603,13 @@
       border-radius: 50%;
       background: #25D366;
       flex-shrink: 0;
+      box-shadow: 0 0 0 4px rgba(37, 211, 102, 0.2);
     }
 
     .phone-controls {
-      margin-top: 16px;
+      margin-top: 18px;
       width: 100%;
-      max-width: 340px;
+      max-width: 350px;
     }
 
     .phone-tabs {
@@ -666,7 +626,7 @@
       border: 1px solid rgba(30, 30, 30, 0.14);
       background: var(--bg-tarjeta);
       font-family: var(--fuente-sans);
-      font-size: 0.68rem;
+      font-size: 0.67rem;
       font-weight: 600;
       color: var(--texto-secundario);
       cursor: pointer;
@@ -697,12 +657,9 @@
       font-weight: 700;
     }
 
-    /* =========================================================================
-       2B. PROBADOR INTERACTIVO DE ESTILOS EN VIVO (PALETA + BOTONES + LETRAS)
-       ========================================================================= */
     .customizer-shell {
       background: var(--bg-tarjeta);
-      border: 1px solid rgba(198, 167, 105, 0.32);
+      border: 1px solid rgba(198, 167, 105, 0.34);
       border-radius: 22px;
       padding: 26px 20px;
       box-shadow: 0 18px 44px rgba(20, 20, 20, 0.06);
@@ -734,7 +691,7 @@
     }
 
     .live-hero-photo {
-      height: 155px;
+      height: 158px;
       background-size: cover;
       background-position: center 25%;
       position: relative;
@@ -749,17 +706,14 @@
       content: "";
       position: absolute;
       inset: 0;
-      background: linear-gradient(to bottom, rgba(0,0,0,0.08), rgba(0,0,0,0.72));
+      background: linear-gradient(to bottom, rgba(0,0,0,0.1), rgba(0,0,0,0.74));
     }
     .live-hero-inner { position: relative; z-index: 2; color: #FFFFFF; }
-    .live-eyebrow { font-size: 0.58rem; letter-spacing: 0.26em; text-transform: uppercase; opacity: 0.9; }
+    .live-eyebrow { font-size: 0.58rem; letter-spacing: 0.26em; text-transform: uppercase; opacity: 0.92; }
     .live-couple { font-size: 2rem; line-height: 1.05; margin: 2px 0; }
-    .live-date { font-size: 0.64rem; letter-spacing: 0.18em; text-transform: uppercase; opacity: 0.9; }
+    .live-date { font-size: 0.64rem; letter-spacing: 0.18em; text-transform: uppercase; opacity: 0.92; }
 
-    .live-body {
-      padding: 16px 14px 18px;
-      text-align: center;
-    }
+    .live-body { padding: 16px 14px 18px; text-align: center; }
     .live-guest-chip {
       display: inline-block;
       padding: 4px 12px;
@@ -783,12 +737,7 @@
     }
     .live-cd-num { font-size: 0.95rem; font-weight: 700; line-height: 1; }
     .live-cd-lbl { font-size: 0.48rem; letter-spacing: 0.1em; text-transform: uppercase; opacity: 0.72; margin-top: 2px; }
-    .live-venue {
-      font-size: 0.72rem;
-      line-height: 1.45;
-      margin-bottom: 12px;
-      opacity: 0.88;
-    }
+    .live-venue { font-size: 0.72rem; line-height: 1.45; margin-bottom: 12px; opacity: 0.88; }
     .live-cta-btn {
       display: block;
       width: 100%;
@@ -801,7 +750,6 @@
       border: none;
       transition: background-color 0.3s ease, color 0.3s ease;
     }
-
     .live-summary-tag {
       margin-top: 12px;
       font-size: 0.74rem;
@@ -820,7 +768,6 @@
       margin-bottom: 8px;
       display: block;
     }
-
     .pill-row { display: flex; flex-wrap: wrap; gap: 8px; }
 
     .opt-pill {
@@ -881,9 +828,6 @@
       padding-top: 6px;
     }
 
-    /* =========================================================================
-       3. CATÁLOGO DE DEMOS CON FILTROS
-       ========================================================================= */
     .filter-bar {
       display: flex;
       flex-wrap: wrap;
@@ -899,7 +843,7 @@
       background: var(--bg-tarjeta);
       color: var(--texto-oscuro);
       font-family: var(--fuente-sans);
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       font-weight: 600;
       letter-spacing: 0.08em;
       text-transform: uppercase;
@@ -921,7 +865,7 @@
 
     .demo-card {
       background: var(--bg-tarjeta);
-      border: 1px solid rgba(198, 167, 105, 0.26);
+      border: 1px solid var(--borde-suave);
       border-radius: var(--radio);
       overflow: hidden;
       display: flex;
@@ -932,6 +876,11 @@
     .demo-card:hover {
       transform: translateY(-4px);
       box-shadow: 0 18px 40px rgba(20, 20, 20, 0.1);
+    }
+
+    .demo-card.demo-vip {
+      border: 2px solid var(--dorado);
+      box-shadow: 0 18px 44px rgba(198, 167, 105, 0.18);
     }
 
     .demo-media {
@@ -954,27 +903,32 @@
       left: 14px;
       padding: 5px 12px;
       border-radius: 999px;
-      background: rgba(20, 20, 20, 0.84);
-      border: 1px solid rgba(223, 197, 139, 0.55);
+      background: rgba(20, 20, 20, 0.86);
+      border: 1px solid rgba(223, 197, 139, 0.6);
       color: var(--dorado-claro);
-      font-size: 0.64rem;
-      font-weight: 600;
+      font-size: 0.62rem;
+      font-weight: 700;
       letter-spacing: 0.14em;
       text-transform: uppercase;
       backdrop-filter: blur(6px);
     }
 
-    .demo-price-tag {
+    .demo-tier-tag {
       position: absolute;
       bottom: 14px;
       right: 14px;
       padding: 5px 12px;
       border-radius: 999px;
-      background: rgba(250, 248, 245, 0.94);
+      background: rgba(250, 248, 245, 0.95);
       color: var(--texto-oscuro);
-      font-size: 0.74rem;
+      font-size: 0.68rem;
       font-weight: 700;
+      letter-spacing: 0.06em;
       box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+    }
+    .demo-vip .demo-tier-tag {
+      background: linear-gradient(135deg, var(--dorado-claro), var(--dorado));
+      color: var(--bg-carbon);
     }
 
     .demo-body {
@@ -986,18 +940,40 @@
 
     .demo-title {
       font-family: var(--fuente-serif);
-      font-size: 1.55rem;
+      font-size: 1.6rem;
       font-weight: 600;
       color: var(--texto-oscuro);
-      line-height: 1.2;
+      line-height: 1.18;
       margin-bottom: 8px;
     }
 
     .demo-desc {
       font-size: 0.84rem;
       color: var(--texto-secundario);
-      margin-bottom: 20px;
+      margin-bottom: 14px;
       flex: 1;
+    }
+
+    .demo-access-pill {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: var(--bg-marfil);
+      border: 1px dashed rgba(198, 167, 105, 0.65);
+      font-size: 0.72rem;
+      color: var(--texto-oscuro);
+      margin-bottom: 16px;
+    }
+    .demo-access-pill code {
+      font-family: monospace;
+      font-weight: 700;
+      background: rgba(198, 167, 105, 0.22);
+      color: var(--dorado-oscuro);
+      padding: 1px 6px;
+      border-radius: 5px;
     }
 
     .demo-actions {
@@ -1005,10 +981,17 @@
       grid-template-columns: 1fr 1fr;
       gap: 10px;
     }
+    .demo-actions-vip {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 9px;
+    }
+    .demo-actions-vip-top {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+    }
 
-    /* =========================================================================
-       4. ESCALERA DE PAQUETES Y TABLA COMPARATIVA
-       ========================================================================= */
     .pricing-grid {
       display: grid;
       grid-template-columns: 1fr;
@@ -1018,20 +1001,22 @@
 
     .price-card {
       background: var(--bg-tarjeta);
-      border: 1px solid rgba(198, 167, 105, 0.3);
+      border: 1px solid rgba(198, 167, 105, 0.32);
       border-radius: var(--radio);
       padding: 32px 24px 28px;
       display: flex;
       flex-direction: column;
       position: relative;
       box-shadow: 0 12px 30px rgba(20, 20, 20, 0.05);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
     }
+    .price-card:hover { transform: translateY(-3px); }
 
     .price-card.featured {
       background: var(--bg-carbon);
       color: #FFFFFF;
       border: 2px solid var(--dorado);
-      box-shadow: 0 22px 48px rgba(20, 20, 20, 0.18);
+      box-shadow: 0 24px 52px rgba(20, 20, 20, 0.2);
     }
 
     .featured-ribbon {
@@ -1043,7 +1028,7 @@
       border-radius: 999px;
       background: linear-gradient(135deg, var(--dorado-claro) 0%, var(--dorado) 100%);
       color: var(--bg-carbon);
-      font-size: 0.66rem;
+      font-size: 0.65rem;
       font-weight: 700;
       letter-spacing: 0.16em;
       text-transform: uppercase;
@@ -1051,8 +1036,8 @@
     }
 
     .price-tier {
-      font-size: 0.7rem;
-      font-weight: 600;
+      font-size: 0.68rem;
+      font-weight: 700;
       letter-spacing: 0.2em;
       text-transform: uppercase;
       color: var(--dorado);
@@ -1060,64 +1045,58 @@
 
     .price-name {
       font-family: var(--fuente-serif);
-      font-size: 1.8rem;
+      font-size: 1.9rem;
       font-weight: 600;
       margin: 4px 0 10px;
       line-height: 1.15;
     }
 
-    .price-amount {
-      display: flex;
-      align-items: baseline;
+    .price-mode-pill {
+      display: inline-flex;
+      align-items: center;
       gap: 6px;
-      margin-bottom: 10px;
-      flex-wrap: wrap;
+      align-self: flex-start;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: rgba(198, 167, 105, 0.14);
+      border: 1px solid rgba(198, 167, 105, 0.36);
+      color: var(--dorado-oscuro);
+      font-size: 0.69rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      margin-bottom: 12px;
     }
-    .price-old {
-      font-size: 1rem;
-      text-decoration: line-through;
-      color: #9A938C;
-      margin-right: 4px;
+    .price-card.featured .price-mode-pill {
+      background: rgba(223, 197, 139, 0.15);
+      color: var(--dorado-claro);
     }
-    .price-card.featured .price-old { color: rgba(250, 248, 245, 0.5); }
+
     .price-gift {
       display: inline-flex;
       align-items: center;
       gap: 6px;
       padding: 6px 12px;
       border-radius: 10px;
-      background: rgba(198, 167, 105, 0.14);
-      border: 1px solid rgba(198, 167, 105, 0.35);
+      background: rgba(198, 167, 105, 0.12);
+      border: 1px dashed rgba(198, 167, 105, 0.45);
       color: #7D5F24;
-      font-size: 0.74rem;
+      font-size: 0.73rem;
       font-weight: 600;
       margin-bottom: 14px;
     }
     .price-card.featured .price-gift {
-      background: rgba(223, 197, 139, 0.14);
+      background: rgba(223, 197, 139, 0.12);
       color: var(--dorado-claro);
-    }
-    .price-number {
-      font-family: var(--fuente-serif);
-      font-size: 2.8rem;
-      font-weight: 700;
-      line-height: 1;
-    }
-    .price-currency {
-      font-size: 0.78rem;
-      font-weight: 600;
-      color: var(--dorado);
-      letter-spacing: 0.08em;
     }
 
     .price-tagline {
       font-size: 0.84rem;
       color: var(--texto-secundario);
-      margin-bottom: 22px;
+      margin-bottom: 20px;
       padding-bottom: 18px;
       border-bottom: 1px solid rgba(198, 167, 105, 0.22);
     }
-    .price-card.featured .price-tagline { color: rgba(250, 248, 245, 0.76); }
+    .price-card.featured .price-tagline { color: rgba(250, 248, 245, 0.78); }
 
     .price-features {
       list-style: none;
@@ -1128,7 +1107,7 @@
       display: flex;
       align-items: flex-start;
       gap: 10px;
-      font-size: 0.84rem;
+      font-size: 0.83rem;
       margin-bottom: 11px;
       line-height: 1.45;
     }
@@ -1142,7 +1121,6 @@
       stroke-width: 2.2;
     }
 
-    /* Tabla comparativa */
     .compare-wrap {
       margin-top: 48px;
       background: var(--bg-tarjeta);
@@ -1155,27 +1133,24 @@
     .compare-table {
       width: 100%;
       border-collapse: collapse;
-      min-width: 520px;
+      min-width: 540px;
       text-align: center;
       font-size: 0.82rem;
     }
-
     .compare-table th,
     .compare-table td {
       padding: 14px 12px;
       border-bottom: 1px solid rgba(198, 167, 105, 0.18);
     }
-
     .compare-table thead th {
       background: var(--bg-carbon);
       color: #FFFFFF;
       font-weight: 600;
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       letter-spacing: 0.1em;
       text-transform: uppercase;
     }
     .compare-table thead th.col-star { color: var(--dorado-claro); }
-
     .compare-table tbody th {
       text-align: left;
       font-weight: 600;
@@ -1184,13 +1159,9 @@
     }
     .compare-table tbody tr:last-child th,
     .compare-table tbody tr:last-child td { border-bottom: none; }
-
-    .check-yes { color: var(--dorado); font-weight: 700; font-size: 1rem; }
+    .check-yes { color: var(--dorado-oscuro); font-weight: 700; font-size: 1rem; }
     .check-no { color: #C2BBB3; font-weight: 500; }
 
-    /* =========================================================================
-       4B. COMPLEMENTOS EXCLUSIVOS (MÓDULOS EXTRA CON VISTA PREVIA)
-       ========================================================================= */
     .addons-layout {
       display: grid;
       grid-template-columns: 1fr;
@@ -1206,7 +1177,7 @@
 
     .addon-chip {
       background: var(--bg-tarjeta);
-      border: 1px solid rgba(198, 167, 105, 0.28);
+      border: 1px solid var(--borde-suave);
       border-radius: 14px;
       padding: 15px 14px;
       text-align: left;
@@ -1218,7 +1189,7 @@
       background: var(--bg-carbon);
       color: #FFFFFF;
       border-color: var(--dorado);
-      box-shadow: 0 12px 26px rgba(20, 20, 20, 0.14);
+      box-shadow: 0 12px 26px rgba(20, 20, 20, 0.15);
     }
     .addon-chip-title {
       font-family: var(--fuente-serif);
@@ -1232,11 +1203,11 @@
       color: var(--texto-secundario);
       line-height: 1.4;
     }
-    .addon-chip.active .addon-chip-desc { color: rgba(250, 248, 245, 0.75); }
+    .addon-chip.active .addon-chip-desc { color: rgba(250, 248, 245, 0.76); }
 
     .addon-preview-box {
       background: var(--bg-tarjeta);
-      border: 1px solid rgba(198, 167, 105, 0.4);
+      border: 1px solid rgba(198, 167, 105, 0.42);
       border-radius: 20px;
       padding: 24px 20px;
       box-shadow: 0 16px 36px rgba(20, 20, 20, 0.07);
@@ -1255,7 +1226,7 @@
       font-weight: 700;
       letter-spacing: 0.2em;
       text-transform: uppercase;
-      color: var(--dorado);
+      color: var(--dorado-oscuro);
     }
     .addon-preview-heading {
       font-family: var(--fuente-serif);
@@ -1270,23 +1241,26 @@
       line-height: 1.6;
     }
 
-    /* =========================================================================
-       5. BENEFICIOS (6 TARJETAS)
-       ========================================================================= */
-    .benefits-grid {
+    .benefits-grid,
+    .steps-grid {
       display: grid;
       grid-template-columns: 1fr;
       gap: 18px;
     }
 
-    .benefit-card {
+    .benefit-card,
+    .step-card {
       background: var(--bg-tarjeta);
-      border: 1px solid rgba(198, 167, 105, 0.25);
+      border: 1px solid var(--borde-suave);
       border-radius: var(--radio);
       padding: 24px 22px;
-      transition: transform 0.25s ease;
+      transition: transform 0.25s ease, border-color 0.25s ease;
     }
-    .benefit-card:hover { transform: translateY(-3px); }
+    .benefit-card:hover,
+    .step-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--dorado);
+    }
 
     .benefit-icon {
       width: 44px;
@@ -1307,33 +1281,15 @@
       stroke-width: 1.8;
     }
 
-    .benefit-title {
+    .benefit-title,
+    .step-title {
       font-family: var(--fuente-serif);
-      font-size: 1.35rem;
+      font-size: 1.38rem;
       font-weight: 600;
       margin-bottom: 6px;
     }
-    .benefit-desc {
-      font-size: 0.84rem;
-      color: var(--texto-secundario);
-    }
-
-    /* =========================================================================
-       6. PROCESO EN 4 PASOS
-       ========================================================================= */
-    .steps-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 20px;
-    }
-
-    .step-card {
-      background: var(--bg-tarjeta);
-      border: 1px solid rgba(198, 167, 105, 0.28);
-      border-radius: var(--radio);
-      padding: 24px 20px;
-      position: relative;
-    }
+    .benefit-desc,
+    .step-desc { font-size: 0.84rem; color: var(--texto-secundario); }
 
     .step-num {
       display: inline-flex;
@@ -1350,22 +1306,11 @@
       margin-bottom: 12px;
     }
 
-    .step-title {
-      font-family: var(--fuente-serif);
-      font-size: 1.35rem;
-      font-weight: 600;
-      margin-bottom: 6px;
-    }
-    .step-desc { font-size: 0.84rem; color: var(--texto-secundario); }
-
-    /* =========================================================================
-       7. COTIZADOR RÁPIDO INTERACTIVO
-       ========================================================================= */
     .quote-box {
-      max-width: 780px;
+      max-width: 800px;
       margin: 0 auto;
       background: var(--bg-tarjeta);
-      border: 1px solid rgba(198, 167, 105, 0.35);
+      border: 1px solid rgba(198, 167, 105, 0.38);
       border-radius: var(--radio);
       padding: 32px 22px;
       box-shadow: 0 18px 42px rgba(20, 20, 20, 0.07);
@@ -1380,7 +1325,7 @@
 
     .field-label {
       display: block;
-      font-size: 0.72rem;
+      font-size: 0.71rem;
       font-weight: 700;
       letter-spacing: 0.1em;
       text-transform: uppercase;
@@ -1413,31 +1358,37 @@
       flex-direction: column;
       gap: 6px;
       margin-bottom: 20px;
-      border: 1px solid rgba(198, 167, 105, 0.4);
+      border: 1px solid rgba(198, 167, 105, 0.42);
     }
     .quote-summary-top {
       display: flex;
       justify-content: space-between;
-      align-items: baseline;
-      gap: 12px;
+      align-items: center;
+      gap: 10px;
       flex-wrap: wrap;
     }
     .quote-summary-label {
-      font-size: 0.72rem;
-      letter-spacing: 0.14em;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
       text-transform: uppercase;
       color: var(--dorado-claro);
     }
-    .quote-summary-price {
-      font-family: var(--fuente-serif);
-      font-size: 2rem;
-      font-weight: 700;
-      color: #FFFFFF;
-      line-height: 1;
+    .quote-summary-badge {
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(223, 197, 139, 0.16);
+      color: var(--dorado-claro);
     }
     .quote-summary-detail {
-      font-size: 0.8rem;
-      color: rgba(250, 248, 245, 0.76);
+      font-size: 0.84rem;
+      color: rgba(250, 248, 245, 0.88);
+    }
+    .quote-summary-sub {
+      font-size: 0.75rem;
+      color: rgba(250, 248, 245, 0.65);
     }
 
     .quote-feedback {
@@ -1453,11 +1404,8 @@
     }
     .quote-feedback.show { display: block; }
 
-    /* =========================================================================
-       8. PREGUNTAS FRECUENTES (ACORDEÓN)
-       ========================================================================= */
     .faq-list {
-      max-width: 760px;
+      max-width: 780px;
       margin: 0 auto;
       display: flex;
       flex-direction: column;
@@ -1466,7 +1414,7 @@
 
     .faq-item {
       background: var(--bg-tarjeta);
-      border: 1px solid rgba(198, 167, 105, 0.28);
+      border: 1px solid var(--borde-suave);
       border-radius: 14px;
       overflow: hidden;
     }
@@ -1497,7 +1445,7 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      color: var(--dorado);
+      color: var(--dorado-oscuro);
       font-size: 1rem;
       transition: transform 0.25s ease;
     }
@@ -1512,15 +1460,39 @@
     }
     .faq-item.open .faq-panel { display: block; }
 
-    /* =========================================================================
-       9. CIERRE, FOOTER Y BOTÓN FLOTANTE DE WHATSAPP
-       ========================================================================= */
+    .b2b-card {
+      max-width: 920px;
+      margin: 56px auto 0;
+      background: var(--bg-tarjeta);
+      border: 1px solid rgba(198, 167, 105, 0.45);
+      border-radius: 20px;
+      padding: 28px 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 18px;
+      box-shadow: 0 14px 32px rgba(20, 20, 20, 0.05);
+    }
+    .b2b-title {
+      font-family: var(--fuente-serif);
+      font-size: 1.85rem;
+      font-weight: 600;
+      line-height: 1.15;
+      margin-bottom: 6px;
+    }
+    .b2b-desc {
+      font-size: 0.85rem;
+      color: var(--texto-secundario);
+      max-width: 580px;
+    }
+
     .cta-banner {
       text-align: center;
       padding: 68px 20px;
-      background: linear-gradient(155deg, #1C1C1C 0%, #141414 100%);
-      border-top: 1px solid rgba(198, 167, 105, 0.22);
-      border-bottom: 1px solid rgba(198, 167, 105, 0.22);
+      background: linear-gradient(155deg, #1D1C1B 0%, #141414 100%);
+      border-top: 1px solid rgba(198, 167, 105, 0.24);
+      border-bottom: 1px solid rgba(198, 167, 105, 0.24);
       color: #FFFFFF;
     }
 
@@ -1588,12 +1560,11 @@
 
     .footer-copy {
       font-size: 0.72rem;
-      color: rgba(250, 248, 245, 0.45);
+      color: rgba(250, 248, 245, 0.48);
       border-top: 1px solid rgba(255, 255, 255, 0.08);
       padding-top: 20px;
     }
 
-    /* Botón flotante de WhatsApp */
     .wa-fab {
       position: fixed;
       bottom: 20px;
@@ -1614,7 +1585,6 @@
     .wa-fab:hover { transform: scale(1.08); }
     .wa-fab svg { width: 28px; height: 28px; fill: currentColor; }
 
-    /* Modal de vista previa rápida para demos sin URL externa */
     .preview-modal {
       position: fixed;
       inset: 0;
@@ -1654,22 +1624,19 @@
     .preview-dialog img { width: 100%; height: 280px; object-fit: cover; }
     .preview-dialog-body { padding: 20px; text-align: center; }
 
-    /* =========================================================================
-       RESPONSIVIDAD TABLET Y ESCRITORIO
-       ========================================================================= */
     @media (min-width: 640px) {
       .container { padding: 0 20px; }
       .promo-bar { font-size: 0.72rem; }
-      .nav-inner { height: 66px; gap: 12px; }
+      .nav-inner { height: 68px; gap: 12px; }
       .brand-link { gap: 10px; flex: 0 1 auto; }
       .brand-emblem { width: 42px; height: 42px; }
       .brand-emblem img { width: 38px; height: 38px; }
       .brand-name { letter-spacing: 0.14em; }
       .brand-sub { font-size: 0.56rem; letter-spacing: 0.22em; }
       .nav-actions { gap: 10px; }
-      .nav-cta { padding: 10px 18px; font-size: 0.72rem; letter-spacing: 0.12em; }
+      .nav-cta { padding: 10px 18px; font-size: 0.7rem; letter-spacing: 0.12em; }
       .menu-toggle { width: 40px; height: 40px; }
-      .hero-badge { font-size: 0.66rem; letter-spacing: 0.18em; padding: 7px 16px; }
+      .hero-badge { font-size: 0.66rem; letter-spacing: 0.16em; padding: 7px 16px; }
       .hero-ctas { flex-direction: row; justify-content: center; max-width: none; }
       .customizer-actions { flex-direction: row; }
       .catalog-grid { grid-template-columns: repeat(2, 1fr); }
@@ -1681,7 +1648,7 @@
     @media (min-width: 900px) {
       .nav-links { display: flex; }
       .menu-toggle { display: none; }
-      .hero { padding: 62px 0 76px; }
+      .hero { padding: 62px 0 78px; }
       .hero-grid { grid-template-columns: 1.15fr 0.85fr; gap: 48px; }
       .hero-copy { text-align: left; }
       .hero-subtitle { margin-left: 0; }
@@ -1693,21 +1660,19 @@
       .benefits-grid { grid-template-columns: repeat(3, 1fr); }
       .steps-grid { grid-template-columns: repeat(4, 1fr); }
       .quote-box { padding: 40px 36px; }
+      .b2b-card { flex-direction: row; justify-content: space-between; text-align: left; padding: 30px 34px; }
+      .demo-card.demo-vip { grid-column: span 2; flex-direction: row; }
+      .demo-card.demo-vip .demo-media { width: 46%; height: auto; min-height: 310px; }
+      .demo-card.demo-vip .demo-body { width: 54%; padding: 28px; }
     }
   </style>
 </head>
 
 <body>
-  <!-- =========================================================================
-       ZONA BLOQUEADA (NO TOCAR) — ESTRUCTURA HTML DE LA PÁGINA DE VENTAS
-       Todo el contenido se llena automáticamente desde ZONA 3 (STUDIO_CONFIG).
-       ========================================================================= -->
-
-  <!-- 1. CINTA PROMOCIONAL + BARRA SUPERIOR FIJA -->
   <div class="site-header">
     <div class="promo-bar">
       <span id="promoBarText"></span>
-      <a href="#paquetes" id="promoBarLink">Ver paquetes &rarr;</a>
+      <a href="#paquetes" id="promoBarLink"></a>
     </div>
 
     <header class="navbar">
@@ -1722,17 +1687,21 @@
 
         <nav aria-label="Navegación principal">
           <ul class="nav-links">
-            <li><a href="#probador">Estilos</a></li>
-            <li><a href="#catalogo">Catálogo</a></li>
-            <li><a href="#paquetes">Paquetes</a></li>
-            <li><a href="#complementos">Extras</a></li>
-            <li><a href="#dudas">Dudas</a></li>
+            <li><a href="#probador" id="nav-styles">Estilos</a></li>
+            <li><a href="#catalogo" id="nav-catalog">Catálogo</a></li>
+            <li><a href="#paquetes" id="nav-packages">Paquetes</a></li>
+            <li><a href="#complementos" id="nav-addons">Extras</a></li>
+            <li><a href="#dudas" id="nav-faq">Dudas</a></li>
           </ul>
         </nav>
 
         <div class="nav-actions">
-          <a href="#cotizador" class="btn btn-gold btn-sm nav-cta">Cotizar</a>
-          <button class="menu-toggle" id="menuToggle" type="button" aria-label="Abrir menú">
+          <div class="lang-switch" role="group" aria-label="Idioma / Language">
+            <button type="button" class="lang-btn active" data-lang="es">ES</button>
+            <button type="button" class="lang-btn" data-lang="en">EN</button>
+          </div>
+          <a href="#cotizador" class="btn btn-gold btn-sm nav-cta" id="navCta">Cotizar</a>
+          <button class="menu-toggle" id="menuToggle" type="button" aria-label="Menú">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <line x1="3" y1="6" x2="21" y2="6"></line>
               <line x1="3" y1="12" x2="21" y2="12"></line>
@@ -1743,33 +1712,32 @@
       </div>
 
       <div class="mobile-drawer" id="mobileDrawer">
-        <a href="#probador">Probador de Estilos</a>
-        <a href="#catalogo">Catálogo de Demos</a>
-        <a href="#paquetes">Paquetes y Precios</a>
-        <a href="#complementos">Complementos Exclusivos</a>
-        <a href="#como-funciona">Cómo funciona</a>
-        <a href="#cotizador">Cotizador Rápido</a>
-        <a href="#dudas">Preguntas Frecuentes</a>
+        <a href="#probador" id="mob-styles">Probador de Estilos</a>
+        <a href="#catalogo" id="mob-catalog">Catálogo de Demos</a>
+        <a href="#paquetes" id="mob-packages">Paquetes</a>
+        <a href="#complementos" id="mob-addons">Complementos Exclusivos</a>
+        <a href="#como-funciona" id="mob-process">Cómo funciona</a>
+        <a href="#cotizador" id="mob-quote">Cotizador Rápido</a>
+        <a href="#dudas" id="mob-faq">Preguntas Frecuentes</a>
       </div>
     </header>
   </div>
 
   <main>
-    <!-- 2. PORTADA HERO LUMINOSA + TELÉFONO INTERACTIVO -->
     <section class="hero" id="inicio">
       <div class="container">
         <div class="hero-grid">
           <div class="hero-copy">
-            <div class="hero-badge" id="heroBadge">Tecnología propia · Sin plantillas genéricas</div>
+            <div class="hero-badge" id="heroBadge"></div>
             <h1 class="hero-title" id="heroTitle"></h1>
             <p class="hero-subtitle" id="heroSubtitle"></p>
 
             <div class="hero-ctas">
-              <a href="#probador" class="btn btn-gold">Probar estilos en vivo &rarr;</a>
-              <a id="heroWaBtn" class="btn btn-outline-dark" target="_blank" rel="noopener noreferrer">Cotizar por WhatsApp</a>
+              <a href="#catalogo" class="btn btn-gold" id="heroPrimaryBtn"></a>
+              <a id="heroWaBtn" class="btn btn-outline-dark" target="_blank" rel="noopener noreferrer"></a>
             </div>
 
-            <p class="hero-price-note">Desde <strong>$180 MXN</strong> (PDF) y <strong>$450 MXN</strong> (Web Pro) · Pago único, sin suscripciones</p>
+            <p class="hero-trust-note" id="heroTrustNote"></p>
 
             <div class="trust-strip" id="trustStrip"></div>
           </div>
@@ -1786,16 +1754,16 @@
               </div>
               <div class="phone-float-badge">
                 <span class="phone-float-dot"></span>
-                <span><strong>RSVP al instante</strong><br/>Directo a tu WhatsApp</span>
+                <span id="heroFloatBadge"></span>
               </div>
             </div>
 
             <div class="phone-controls">
               <div class="phone-tabs" id="heroPhoneTabs"></div>
               <div class="phone-nav-row">
-                <button class="phone-arrow" id="heroPhonePrev" type="button" aria-label="Pantalla anterior">&larr;</button>
-                <span id="heroPhoneCounter">1 de 5 · Toca para recorrer</span>
-                <button class="phone-arrow" id="heroPhoneNext" type="button" aria-label="Siguiente pantalla">&rarr;</button>
+                <button class="phone-arrow" id="heroPhonePrev" type="button" aria-label="Anterior">&larr;</button>
+                <span id="heroPhoneCounter"></span>
+                <button class="phone-arrow" id="heroPhoneNext" type="button" aria-label="Siguiente">&rarr;</button>
               </div>
             </div>
           </div>
@@ -1803,13 +1771,12 @@
       </div>
     </section>
 
-    <!-- 2B. PROBADOR INTERACTIVO DE ESTILOS EN VIVO -->
     <section class="section section-arena" id="probador">
       <div class="container">
         <div class="section-header reveal">
-          <span class="eyebrow">Estudio Interactivo</span>
-          <h2 class="section-title">Elige tu estilo y hazlo tuyo</h2>
-          <p class="section-subtitle">Prueba combinaciones reales de paleta, botones y tipografía en tiempo real. Nosotros adaptamos tus fotos, música y datos en 48–72 horas.</p>
+          <span class="eyebrow" id="custEyebrow"></span>
+          <h2 class="section-title" id="custTitle"></h2>
+          <p class="section-subtitle" id="custSubtitle"></p>
         </div>
 
         <div class="customizer-shell reveal">
@@ -1822,61 +1789,49 @@
 
           <div class="customizer-controls">
             <div>
-              <span class="ctrl-label">1. Tipo de celebración</span>
+              <span class="ctrl-label" id="custLbl1"></span>
               <div class="pill-row" id="custEventBtns"></div>
             </div>
-
             <div>
-              <span class="ctrl-label">2. Paleta de color</span>
+              <span class="ctrl-label" id="custLbl2"></span>
               <div class="pill-row" id="custPaletteBtns"></div>
             </div>
-
             <div>
-              <span class="ctrl-label">3. Color de botones y acentos</span>
+              <span class="ctrl-label" id="custLbl3"></span>
               <div class="pill-row" id="custBtnColorBtns"></div>
             </div>
-
             <div>
-              <span class="ctrl-label">4. Estilo de tipografía</span>
+              <span class="ctrl-label" id="custLbl4"></span>
               <div class="font-grid" id="custFontBtns"></div>
             </div>
-
             <div class="customizer-actions">
-              <a id="custWaBtn" class="btn btn-gold" target="_blank" rel="noopener noreferrer">Cotizar esta combinación</a>
-              <a href="#paquetes" class="btn btn-outline-dark">Ver paquetes</a>
+              <a id="custWaBtn" class="btn btn-gold" target="_blank" rel="noopener noreferrer"></a>
+              <a href="#paquetes" class="btn btn-outline-dark" id="custPkgBtn"></a>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 3. CATÁLOGO DE DEMOS CON FILTROS -->
     <section class="section section-marfil" id="catalogo">
       <div class="container">
         <div class="section-header reveal">
-          <span class="eyebrow">Portafolio Interactivo</span>
-          <h2 class="section-title">Explora nuestros diseños</h2>
-          <p class="section-subtitle">Prueba nuestras invitaciones reales desde tu celular. Cada diseño se personaliza al 100% con tus colores, fotos, música y detalles.</p>
+          <span class="eyebrow" id="catEyebrow"></span>
+          <h2 class="section-title" id="catTitle"></h2>
+          <p class="section-subtitle" id="catSubtitle"></p>
         </div>
 
-        <div class="filter-bar reveal" id="filterBar" role="tablist" aria-label="Filtrar catálogo">
-          <button class="filter-btn active" type="button" data-filter="todos">Todos</button>
-          <button class="filter-btn" type="button" data-filter="xv">XV Años</button>
-          <button class="filter-btn" type="button" data-filter="boda">Bodas</button>
-          <button class="filter-btn" type="button" data-filter="pdf">PDF Interactivo</button>
-        </div>
-
+        <div class="filter-bar reveal" id="filterBar" role="tablist"></div>
         <div class="catalog-grid reveal" id="catalogGrid"></div>
       </div>
     </section>
 
-    <!-- 4. ESCALERA DE PAQUETES + COMPARATIVA -->
     <section class="section section-arena" id="paquetes">
       <div class="container">
         <div class="section-header reveal">
-          <span class="eyebrow">Inversión Clara</span>
-          <h2 class="section-title">Elige el formato ideal para tu evento</h2>
-          <p class="section-subtitle">Sin mensualidades ni costos ocultos por número de invitados. Pago único con diseño personalizado.</p>
+          <span class="eyebrow" id="pkgEyebrow"></span>
+          <h2 class="section-title" id="pkgTitle"></h2>
+          <p class="section-subtitle" id="pkgSubtitle"></p>
         </div>
 
         <div class="pricing-grid reveal" id="pricingGrid"></div>
@@ -1885,10 +1840,10 @@
           <table class="compare-table" aria-label="Comparativa de paquetes">
             <thead>
               <tr>
-                <th style="text-align:left; padding-left:18px;">Característica</th>
-                <th>PDF Interactivo</th>
-                <th class="col-star">Web Pro ★</th>
-                <th>Web VIP</th>
+                <th style="text-align:left; padding-left:18px;" id="cmpColFeat"></th>
+                <th id="cmpColPdf"></th>
+                <th id="cmpColPro"></th>
+                <th class="col-star" id="cmpColVip"></th>
               </tr>
             </thead>
             <tbody id="compareBody"></tbody>
@@ -1897,548 +1852,1049 @@
       </div>
     </section>
 
-    <!-- 4B. COMPLEMENTOS EXCLUSIVOS (MÓDULOS EXTRA) -->
     <section class="section section-marfil" id="complementos">
       <div class="container">
         <div class="section-header reveal">
-          <span class="eyebrow">Personaliza a tu medida</span>
-          <h2 class="section-title">Complementos exclusivos</h2>
-          <p class="section-subtitle">Agrega módulos extra a tu invitación Web desde <strong>$79 MXN c/u</strong> (el paquete Web VIP incluye 2 complementos gratis). Toca cualquiera para ver cómo luce.</p>
+          <span class="eyebrow" id="addonEyebrow"></span>
+          <h2 class="section-title" id="addonTitle"></h2>
+          <p class="section-subtitle" id="addonSubtitle"></p>
         </div>
 
-        <div class="filter-bar reveal" id="addonFilterBar">
-          <button class="filter-btn active" type="button" data-addon-cat="todos">Todos</button>
-          <button class="filter-btn" type="button" data-addon-cat="logistica">Logística</button>
-          <button class="filter-btn" type="button" data-addon-cat="experiencia">Experiencia</button>
-          <button class="filter-btn" type="button" data-addon-cat="contenido">Contenido</button>
-        </div>
+        <div class="filter-bar reveal" id="addonFilterBar"></div>
 
         <div class="addons-layout reveal">
           <div class="addons-grid" id="addonGrid"></div>
           <div class="addon-preview-box">
-            <span class="eyebrow">Así se ve en tu invitación</span>
+            <span class="eyebrow" id="addonPreviewLabel"></span>
             <div class="addon-preview-mockup" id="addonPreviewCard"></div>
-            <a id="addonWaBtn" class="btn btn-dark btn-block btn-sm" target="_blank" rel="noopener noreferrer">Agregar este complemento por WhatsApp</a>
+            <a id="addonWaBtn" class="btn btn-dark btn-block btn-sm" target="_blank" rel="noopener noreferrer"></a>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 5. BENEFICIOS -->
     <section class="section section-arena" id="beneficios">
       <div class="container">
         <div class="section-header reveal">
-          <span class="eyebrow">Por qué elegirnos</span>
-          <h2 class="section-title">Ventajas que elevan tu evento</h2>
-          <p class="section-subtitle">Tecnología moderna pensada para que disfrutes la organización sin estrés y tus invitados queden encantados.</p>
+          <span class="eyebrow" id="benEyebrow"></span>
+          <h2 class="section-title" id="benTitle"></h2>
+          <p class="section-subtitle" id="benSubtitle"></p>
         </div>
-
         <div class="benefits-grid reveal" id="benefitsGrid"></div>
       </div>
     </section>
 
-    <!-- 6. PROCESO EN 4 PASOS -->
     <section class="section section-marfil" id="como-funciona">
       <div class="container">
         <div class="section-header reveal">
-          <span class="eyebrow">Sencillo y rápido</span>
-          <h2 class="section-title">¿Cómo funciona E-Vite Studio?</h2>
-          <p class="section-subtitle">En 4 pasos claros tienes tu invitación lista para compartir por WhatsApp.</p>
+          <span class="eyebrow" id="procEyebrow"></span>
+          <h2 class="section-title" id="procTitle"></h2>
+          <p class="section-subtitle" id="procSubtitle"></p>
         </div>
-
         <div class="steps-grid reveal" id="stepsGrid"></div>
       </div>
     </section>
 
-    <!-- 7. COTIZADOR RÁPIDO INTERACTIVO -->
     <section class="section section-arena" id="cotizador">
       <div class="container">
         <div class="section-header reveal">
-          <span class="eyebrow">Sin compromiso</span>
-          <h2 class="section-title">Cotiza en 15 segundos</h2>
-          <p class="section-subtitle">Selecciona los detalles de tu evento y te enviamos la propuesta lista directo a tu WhatsApp.</p>
+          <span class="eyebrow" id="quoteEyebrow"></span>
+          <h2 class="section-title" id="quoteTitle"></h2>
+          <p class="section-subtitle" id="quoteSubtitle"></p>
         </div>
 
         <div class="quote-box reveal">
           <form id="quoteForm">
             <div class="quote-grid">
               <div>
-                <label class="field-label" for="qEvento">Tipo de evento</label>
-                <select class="field-select" id="qEvento">
-                  <option value="XV Años">XV Años</option>
-                  <option value="Boda">Boda</option>
-                  <option value="Bautizo">Bautizo</option>
-                  <option value="Cumpleaños">Cumpleaños</option>
-                  <option value="Otro evento">Otro evento</option>
-                </select>
+                <label class="field-label" for="qEvento" id="qLblEvento"></label>
+                <select class="field-select" id="qEvento"></select>
               </div>
               <div>
-                <label class="field-label" for="qFormato">Formato deseado</label>
+                <label class="field-label" for="qFormato" id="qLblFormato"></label>
                 <select class="field-select" id="qFormato"></select>
               </div>
               <div>
-                <label class="field-label" for="qFecha">Fecha aproximada</label>
-                <input class="field-input" id="qFecha" type="text" placeholder="Ej. 15 de noviembre de 2027" />
+                <label class="field-label" for="qIdioma" id="qLblIdioma"></label>
+                <select class="field-select" id="qIdioma"></select>
               </div>
               <div>
-                <label class="field-label" for="qNombre">Tu nombre</label>
-                <input class="field-input" id="qNombre" type="text" placeholder="Ej. Ana López" required />
+                <label class="field-label" for="qPais" id="qLblPais"></label>
+                <select class="field-select" id="qPais"></select>
+              </div>
+              <div>
+                <label class="field-label" for="qFecha" id="qLblFecha"></label>
+                <input class="field-input" id="qFecha" type="text" />
+              </div>
+              <div>
+                <label class="field-label" for="qNombre" id="qLblNombre"></label>
+                <input class="field-input" id="qNombre" type="text" required />
               </div>
             </div>
 
             <div class="quote-summary">
               <div class="quote-summary-top">
-                <span class="quote-summary-label">Inversión estimada</span>
-                <span class="quote-summary-price" id="qPrecio">$450 MXN</span>
+                <span class="quote-summary-label" id="qSummaryLabel"></span>
+                <span class="quote-summary-badge" id="qSummaryBadge"></span>
               </div>
               <p class="quote-summary-detail" id="qResumen"></p>
+              <p class="quote-summary-sub" id="qResumenSub"></p>
             </div>
 
-            <button class="btn btn-gold btn-block" type="submit">Enviar cotización por WhatsApp</button>
+            <button class="btn btn-gold btn-block" type="submit" id="qSubmitBtn"></button>
             <div class="quote-feedback" id="quoteFeedback"></div>
           </form>
         </div>
       </div>
     </section>
 
-    <!-- 8. PREGUNTAS FRECUENTES -->
     <section class="section section-marfil" id="dudas">
       <div class="container">
         <div class="section-header reveal">
-          <span class="eyebrow">Resolvemos tus dudas</span>
-          <h2 class="section-title">Preguntas Frecuentes</h2>
+          <span class="eyebrow" id="faqEyebrow"></span>
+          <h2 class="section-title" id="faqTitle"></h2>
         </div>
 
         <div class="faq-list reveal" id="faqList"></div>
+
+        <div class="b2b-card reveal">
+          <div>
+            <span class="eyebrow" id="b2bEyebrow" style="margin-bottom:6px;"></span>
+            <h3 class="b2b-title" id="b2bTitle"></h3>
+            <p class="b2b-desc" id="b2bDesc"></p>
+          </div>
+          <a id="b2bWaBtn" class="btn btn-outline-dark" target="_blank" rel="noopener noreferrer" style="flex-shrink:0;"></a>
+        </div>
       </div>
     </section>
 
-    <!-- 9. BANNER FINAL DE CIERRE -->
     <section class="cta-banner">
       <div class="container reveal">
-        <span class="eyebrow">Agenda tu fecha hoy</span>
-        <h2 class="section-title" style="color:#FFFFFF; max-width:680px; margin:0 auto 14px;">¿List@ para sorprender a tus invitados?</h2>
-        <p class="section-subtitle" style="color:rgba(250,248,245,0.75); max-width:540px; margin:0 auto 28px;">Escríbenos por WhatsApp, cuéntanos tu idea y aparta tu diseño.</p>
-        <a id="closingWaBtn" class="btn btn-gold" target="_blank" rel="noopener noreferrer">Cotizar mi invitación ahora</a>
+        <span class="eyebrow" id="closeEyebrow"></span>
+        <h2 class="section-title" id="closeTitle" style="color:#FFFFFF; max-width:680px; margin:0 auto 14px;"></h2>
+        <p class="section-subtitle" id="closeSubtitle" style="color:rgba(250,248,245,0.78); max-width:560px; margin:0 auto 28px;"></p>
+        <a id="closingWaBtn" class="btn btn-gold" target="_blank" rel="noopener noreferrer"></a>
       </div>
     </section>
   </main>
 
-  <!-- FOOTER -->
   <footer class="footer">
     <div class="container">
       <div class="footer-emblem" id="footerEmblem"></div>
       <div class="footer-brand" id="footerBrandName">E-VITE STUDIO</div>
-      <p class="footer-tagline" id="footerTagline">Diseña, comparte, celebra.</p>
+      <p class="footer-tagline" id="footerTagline"></p>
       <div class="social-row" id="socialRow"></div>
-      <p class="footer-copy">&copy; <span id="copyYear"></span> <span id="copyBrand">E-Vite Studio</span>. Todos los derechos reservados.</p>
+      <p class="footer-copy">&copy; <span id="copyYear"></span> <span id="copyBrand">E-Vite Studio</span> · <span id="copyRights"></span></p>
     </div>
   </footer>
 
-  <!-- BOTÓN FLOTANTE DE WHATSAPP -->
-  <a id="waFab" class="wa-fab" target="_blank" rel="noopener noreferrer" aria-label="Contactar por WhatsApp">
+  <a id="waFab" class="wa-fab" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
     <svg viewBox="0 0 32 32"><path d="M16.01 3.2c-7.07 0-12.8 5.73-12.8 12.8 0 2.26.59 4.46 1.71 6.4L3.1 28.8l6.58-1.73a12.74 12.74 0 0 0 6.33 1.67h.01c7.06 0 12.8-5.73 12.8-12.8 0-3.42-1.33-6.64-3.75-9.05a12.72 12.72 0 0 0-9.06-3.69zm7.48 18.17c-.31.88-1.82 1.68-2.54 1.78-.65.1-1.47.14-2.37-.15-.55-.18-1.26-.41-2.16-.8-3.8-1.64-6.28-5.47-6.47-5.72-.19-.25-1.54-2.05-1.54-3.91 0-1.86.97-2.77 1.32-3.15.35-.38.76-.48 1.01-.48.25 0 .51.01.73.02.23.01.55-.09.86.66.31.76 1.07 2.62 1.17 2.81.09.19.16.41.03.66-.13.25-.19.41-.38.63-.19.22-.4.49-.57.66-.19.19-.39.4-.17.78.22.38.98 1.62 2.11 2.62 1.45 1.29 2.67 1.69 3.05 1.88.38.19.6.16.82-.1.22-.25.95-1.1 1.2-1.48.25-.38.5-.31.85-.19.35.13 2.21 1.04 2.59 1.23.38.19.63.28.72.44.09.16.09.91-.22 1.79z"/></svg>
   </a>
 
-  <!-- MODAL DE VISTA PREVIA RÁPIDA (se usa cuando un demo aún no tiene link externo) -->
   <div class="preview-modal" id="previewModal" role="dialog" aria-modal="true">
     <div class="preview-dialog">
       <button class="preview-close" id="previewClose" type="button" aria-label="Cerrar">&times;</button>
-      <img id="previewImg" src="" alt="Vista previa del modelo" />
+      <img id="previewImg" src="" alt="Vista previa" />
       <div class="preview-dialog-body">
         <span class="eyebrow" id="previewTag"></span>
         <h3 class="demo-title" id="previewTitle"></h3>
         <p class="demo-desc" id="previewDesc" style="margin-bottom:16px;"></p>
-        <a id="previewWaBtn" class="btn btn-gold btn-block" target="_blank" rel="noopener noreferrer">Cotizar este estilo por WhatsApp</a>
+        <a id="previewWaBtn" class="btn btn-gold btn-block" target="_blank" rel="noopener noreferrer"></a>
       </div>
     </div>
   </div>
 
   <script>
-    /* =========================================================================
-       ZONA 3: CONFIGURACIÓN DE TU NEGOCIO (EDITABLE)
-       Edita aquí tu WhatsApp, logo, demos, precios y redes sociales.
-       ========================================================================= */
     const STUDIO_CONFIG = {
-      // QUÉ ES: Datos oficiales de tu marca.
-      // QUÉ EDITAR: Nombre, subtítulo y eslogan.
-      // POR QUÉ: Se reflejan automáticamente en la barra superior, footer y mensajes de WhatsApp.
       marca: {
         nombre: "E-Vite Studio",
-        subtitulo: "Invitaciones Digitales",
-        eslogan: "Diseña, comparte, celebra.",
-        // QUÉ ES: URL de tu logo PNG/JPG (ej. link Raw de GitHub).
-        // QUÉ EDITAR: Si lo dejas vacío "", se muestra el elegante emblema SVG "ES" con laurel incluido.
-        // POR QUÉ: Te permite usar tu imagen exacta en cuanto la subas a GitHub sin tocar el diseño.
         logoUrl: "https://github.com/evitestudio/evitestudio.github.io/blob/main/Marca/Logo.jpeg?raw=true"
       },
-
-      // QUÉ ES: Tu número de WhatsApp de ventas.
-      // QUÉ EDITAR: Código de país (52 en México) + 10 dígitos, SIN signo +, SIN espacios ni guiones.
-      // POR QUÉ: Todos los botones ("Cotizar", demos, paquetes y cotizador) envían mensajes directo a este número.
       whatsapp: "525566287099",
-
-      // QUÉ ES: Enlaces a tus redes sociales (si alguna no la usas, déjala vacía "").
-      // QUÉ EDITAR: Pega tus enlaces completos con https://
-      // POR QUÉ: Genera confianza y muestra actividad real de tu marca en el pie de página.
       redes: {
         instagram: "https://www.instagram.com/evite_studio.1?knvt=cjN4c2Z3bDdjdDZo&utm_source=qr",
         facebook: "https://www.facebook.com/share/16Yxq6iF9gs/?mibextid=wwXIfr",
-        tiktok: "https://tiktok.com/"
+        tiktok: ""
       },
-
-      // QUÉ ES: Textos principales de la portada Hero.
-      // QUÉ EDITAR: Insignia superior, titular (puedes usar <em>palabra</em> para resaltarla en dorado) y subtítulo.
-      // POR QUÉ: Es lo primero que ve el cliente en 3 segundos al entrar desde Instagram, TikTok o Facebook.
-      hero: {
-        insignia: "Diseño en código propio · Entrega en 48–72 hrs",
-        tituloHtml: "Invitaciones digitales para tu evento, con <em>estilo y control</em> en un solo lugar",
-        subtitulo: "Olvídate de enlaces genéricos o impresiones costosas. Creamos invitaciones Web a pantalla completa y PDF interactivos con música, mapas GPS, galería y confirmación directo a tu WhatsApp.",
-        confianza: [
-          { valor: "48 – 72 hrs", etiqueta: "Entrega rápida" },
-          { valor: "Ilimitado", etiqueta: "Envío por WhatsApp" },
-          { valor: "100%", etiqueta: "Diseño a medida" },
-          { valor: "Pago único", etiqueta: "Sin mensualidades" }
-        ]
-      },
-
-      // QUÉ ES: Cinta promocional en la parte más alta de la página.
-      // QUÉ EDITAR: Cambia el texto de la oferta o temporada para generar urgencia sin malbaratar tu precio.
-      // POR QUÉ: Regalar un bono digital (Save the Date) aumenta las conversiones protegiendo tu margen.
-      promo: {
-        textoHtml: "<strong>Promoción de temporada:</strong> Save the Date digital de regalo al contratar paquete Web Pro o VIP",
-        textoLink: "Ver paquetes →"
-      },
-
-      // QUÉ ES: Pantallas que el cliente recorre en el teléfono interactivo de la portada.
-      // QUÉ EDITAR: Puedes cambiar nombres de ejemplo, fotos o descripciones cortas.
-      // POR QUÉ: En 5 segundos muestra cómo funciona una invitación real sin obligar a leer párrafos largos.
-      recorridoHero: [
-        {
-          tab: "Bienvenida",
-          eyebrow: "Pase personalizado",
-          titulo: "Mis XV · Sofía",
-          sub: "Invitación reservada para Familia Gómez · 4 Pases",
-          extra: "Sobre animado con sello de lacre y música de fondo al abrir.",
-          foto: "https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=600&q=80",
-          boton: "Abrir Invitación"
-        },
-        {
-          tab: "Programa",
-          eyebrow: "Itinerario limpio",
-          titulo: "1 de Enero de 2027",
-          sub: "17:00 Ceremonia · 18:30 Recepción · 19:30 Cena · 21:00 Vals",
-          extra: "Línea del tiempo nítida en celular + botón para agendar en el calendario.",
-          foto: "",
-          boton: "Agregar al calendario"
-        },
-        {
-          tab: "Ubicación",
-          eyebrow: "Navegación en 1 toque",
-          titulo: "Ceremonia y Salón",
-          sub: "Basílica de Guadalupe & Salón Royal Rizzo Lindavista",
-          extra: "Botones directos a Google Maps y opciones sugeridas de hospedaje.",
-          foto: "https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=600&q=80",
-          boton: "Ver en Google Maps"
-        },
-        {
-          tab: "Confirmar",
-          eyebrow: "Confirmación RSVP",
-          titulo: "Boletos confirmados",
-          sub: "Tus invitados eligen pases y confirman directo a tu WhatsApp",
-          extra: "Recibe el mensaje ya ordenado con nombre, asistencia, boletos y dedicatoria.",
-          foto: "",
-          boton: "Confirmar por WhatsApp"
-        },
-        {
-          tab: "Galería",
-          eyebrow: "Recuerdos y cuenta regresiva",
-          titulo: "16d : 04h : 54m",
-          sub: "Sesión fotográfica deslizable con vista ampliada en pantalla completa",
-          extra: "Cuenta regresiva en tiempo real que emociona a cada invitado.",
-          foto: "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=600&q=80",
-          boton: "Explorar galería"
-        }
-      ],
-
-      // QUÉ ES: Opciones del probador interactivo de estilos en vivo ("Elige tu estilo y hazlo tuyo").
-      // QUÉ EDITAR: Paletas, colores de botón y tipografías que ofreces en tus plantillas maestras.
-      // POR QUÉ: Cuando el cliente combina colores y letras, siente la invitación suya y cotiza más rápido.
-      probador: {
-        eventos: [
-          {
-            id: "xv",
-            label: "XV Años",
-            eyebrow: "Mis XV Años",
-            titulo: "Sofía",
-            fecha: "1 de Enero de 2027",
-            lugar: "Salón Royal Rizzo · 18:30 HRS",
-            foto: "https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=700&q=80"
-          },
-          {
-            id: "boda",
-            label: "Boda",
-            eyebrow: "Nuestra Boda",
-            titulo: "Oswaldo & Mérida",
-            fecha: "17 de Marzo de 2027",
-            lugar: "Jardín Santa Fe · 16:30 HRS",
-            foto: "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=700&q=80"
-          }
-        ],
-        paletas: [
-          { id: "marfil", nombre: "Marfil", bg: "#FAF8F5", cardBg: "#FFFFFF", text: "#1E1E1E", swatch: "#F2ECE1" },
-          { id: "vino", nombre: "Vino Real", bg: "#590D18", cardBg: "#430811", text: "#FAF7F2", swatch: "#6B0F1A" },
-          { id: "azul", nombre: "Azul Noche", bg: "#101E34", cardBg: "#172A47", text: "#F4F7FB", swatch: "#162A47" },
-          { id: "rosa", nombre: "Rosa Palo", bg: "#FCF3F5", cardBg: "#FFFFFF", text: "#3E2329", swatch: "#E5B7C1" },
-          { id: "olivo", nombre: "Olivo", bg: "#F2F5EF", cardBg: "#FFFFFF", text: "#233024", swatch: "#7D9178" }
-        ],
-        botones: [
-          { id: "dorado", nombre: "Dorado", bg: "#C6A769", text: "#141414" },
-          { id: "carbon", nombre: "Carbón", bg: "#181818", text: "#FFFFFF" },
-          { id: "vino", nombre: "Vino", bg: "#6B0F1A", text: "#FFFFFF" },
-          { id: "esmeralda", nombre: "Esmeralda", bg: "#215946", text: "#FFFFFF" }
-        ],
-        fuentes: [
-          { id: "editorial", nombre: "Editorial", css: "'Cormorant Garamond', Georgia, serif" },
-          { id: "caligrafica", nombre: "Caligráfica", css: "'Great Vibes', cursive" },
-          { id: "clasica", nombre: "Clásica", css: "'Playfair Display', Georgia, serif" },
-          { id: "moderna", nombre: "Moderna", css: "'Montserrat', sans-serif" }
-        ]
-      },
-
-      // QUÉ ES: Catálogo de muestras interactivas.
-      // QUÉ EDITAR: Cambia imagen, título, precio y demoUrl (pega aquí tu enlace de GitHub Pages).
-      //             categoria debe ser: 'xv', 'boda' o 'pdf'.
-      // POR QUÉ: Permite al cliente filtrar y ver ejemplos reales antes de mandarte mensaje.
-      catalogo: [
-        {
-          titulo: "XV Años Sofía",
-          categoria: "xv",
-          formato: "WEB INTERACTIVA",
-          precio: "$450 MXN",
-          imagen: "https://github.com/evitestudio/evitestudio.github.io/blob/main/Imagenesdeinvitacionde15/DemoSofia/portada.jpg?raw=true",
-          demoUrl: "./xv-sofia/",
-          descripcion: "Diseño editorial en tonos vino y dorado con sobre animado, música de fondo, cuenta regresiva, galería y pase VIP."
-        },
-        {
-          titulo: "Boda Oswaldo & Mérida",
-          categoria: "boda",
-          formato: "WEB INTERACTIVA",
-          precio: "$450 MXN",
-          imagen: "https://github.com/evitestudio/evitestudio.github.io/blob/main/ImagenesinvitacionBoda/DemoBoda/portadabodademo.jpg?raw=true",
-          demoUrl: "./boda-oswaldo/",
-          descripcion: "Estética romántica a pantalla completa con ubicaciones GPS, itinerario elegante, hospedaje y confirmación directa."
-        },
-        {
-          titulo: "XV Años Karla",
-          categoria: "pdf",
-          formato: "PDF INTERACTIVO",
-          precio: "$180 MXN",
-          imagen: "https://github.com/evitestudio/evitestudio.github.io/blob/0736ceda3f70b311774d87fda99d995d7edcd94e/InvitacionesPDF/FOTO_XV.jpeg?raw=true",
-          demoUrl: "https://drive.google.com/file/d/1D6dd46EMck9jRcdO5f0vQMf-f4WX0CRS/view?usp=sharing",
-          descripcion: "Invitación en alta resolución lista para WhatsApp o impresión, con botones clicables de mapa GPS y confirmación RSVP."
-        },
-        {
-          titulo: "Boda José & Marisol",
-          categoria: "pdf",
-          formato: "PDF INTERACTIVO",
-          precio: "$180 MXN",
-          imagen: "https://github.com/evitestudio/evitestudio.github.io/blob/main/InvitacionesPDF/FOTO_BODA.jpeg?raw=true",
-          demoUrl: "https://drive.google.com/file/d/1Po-1am4gflec-ZxU_g1lB-1XEd-xiCoE/view?usp=sharing",
-          descripcion: "Diseño clásico con detalles dorados, enlace directo a Google Maps del jardín y botón de confirmación en un toque."
-        }
-      ],
-
-      // QUÉ ES: Escalera de 3 paquetes de precios.
-      // QUÉ EDITAR: Ajusta precios, descripciones y beneficios si actualizas tus tarifas.
-      // POR QUÉ: Tener 3 opciones claras protege tu precio estrella ($450) y evita el regateo.
-      paquetes: [
-        {
-          id: "pdf",
-          etiqueta: "Paquete Esencial",
-          nombre: "PDF Interactivo",
-          precioAnterior: 250,
-          precio: 180,
-          moneda: "MXN",
-          destacado: false,
-          descripcion: "Ideal para presupuestos prácticos que buscan elegancia inmediata.",
-          beneficios: [
-            "Diseño personalizado en alta resolución",
-            "Botones clicables de mapa GPS (Ceremonia y Salón)",
-            "Botón directo de confirmación RSVP a WhatsApp",
-            "Listo para enviar por WhatsApp o imprimir"
-          ]
-        },
-        {
-          id: "web-pro",
-          etiqueta: "Paquete Estrella",
-          nombre: "Web Interactiva Pro",
-          precioAnterior: 590,
-          precio: 450,
-          moneda: "MXN",
-          destacado: true,
-          insignia: "MÁS VENDIDO",
-          regalo: "Regalo: Save the Date digital",
-          descripcion: "La experiencia completa a pantalla completa que enamora a tus invitados.",
-          beneficios: [
-            "Sitio web limpio a pantalla completa sin anuncios",
-            "Sobre de bienvenida con música de fondo",
-            "Cuenta regresiva en vivo y botón de calendario",
-            "Galería de fotos deslizable y ampliable",
-            "Mapas GPS, itinerario y sugerencias de hospedaje",
-            "Confirmación directa a tu WhatsApp"
-          ]
-        },
-        {
-          id: "web-vip",
-          etiqueta: "Paquete VIP",
-          nombre: "Web + Pases Personalizados",
-          precioAnterior: 890,
-          precio: 680,
-          moneda: "MXN",
-          destacado: false,
-          regalo: "Regalo: Save the Date + 2 extras gratis",
-          descripcion: "Control total de invitados con atención y entrega prioritaria.",
-          beneficios: [
-            "Todo lo incluido en el Paquete Web Pro",
-            "Pases automáticos con nombre de cada familia y boletos por enlace",
-            "Sección de mesa de regalos y datos bancarios",
-            "Código de vestimenta interactivo",
-            "Entrega prioritaria garantizada"
-          ]
-        }
-      ],
-
-      // QUÉ ES: Módulos complementarios opcionales ($79 MXN c/u) con vista previa interactiva.
-      // QUÉ EDITAR: Agrega o edita los extras que quieras ofrecer para subir tu ticket promedio.
-      // POR QUÉ: Permite vender módulos adicionales sin regalar trabajo extra en tu paquete base.
-      complementos: [
-        {
-          id: "hospedaje",
-          categoria: "logistica",
-          titulo: "Hospedaje",
-          precio: "$79 MXN",
-          resumen: "Hoteles cercanos con enlace de mapa y tarifa sugerida.",
-          previewKicker: "Dónde quedarte",
-          previewTitulo: "Hotel Casa Lindavista",
-          previewHtml: "A 8 minutos del salón.<br/><strong>Tarifa preferencial invitados</strong> · Código: XVSOFIA<br/><span style='color:#9A7B3E; font-weight:600;'>Ver ubicación en mapa &rarr;</span>"
-        },
-        {
-          id: "vestimenta",
-          categoria: "experiencia",
-          titulo: "Código de vestimenta",
-          precio: "$79 MXN",
-          resumen: "Etiqueta sugerida, paleta de colores y colores reservados.",
-          previewKicker: "Dress Code",
-          previewTitulo: "Formal / Etiqueta",
-          previewHtml: "Ellas: vestido largo. Ellos: traje oscuro.<br/><strong>Te pedimos reservar el tono vino</strong> exclusivamente para la festejada."
-        },
-        {
-          id: "regalos",
-          categoria: "contenido",
-          titulo: "Mesa de regalos y sobres",
-          precio: "$79 MXN",
-          resumen: "Enlaces a Liverpool/Amazon o tarjeta elegante de lluvia de sobres.",
-          previewKicker: "Sugerencia de obsequio",
-          previewTitulo: "Lluvia de Sobres & Mesa",
-          previewHtml: "Tu presencia es nuestro mejor regalo. Si deseas tener un detalle adicional, contaremos con buzón de sobres y mesa en <strong>Liverpool #51204</strong>."
-        },
-        {
-          id: "clima",
-          categoria: "logistica",
-          titulo: "Clima y recomendaciones",
-          precio: "$79 MXN",
-          resumen: "Pronóstico estimado, estacionamiento y tips para el gran día.",
-          previewKicker: "Tips para el gran día",
-          previewTitulo: "22° / 12° · Noche fresca",
-          previewHtml: "Tarde soleada y noche fresca en CDMX: te sugerimos llevar abrigo ligero. El salón cuenta con <strong>valet parking</strong>."
-        },
-        {
-          id: "pases",
-          categoria: "experiencia",
-          titulo: "Pases VIP por familia",
-          precio: "$149 MXN",
-          resumen: "Cada enlace saluda con el nombre exacto de la familia y sus boletos.",
-          previewKicker: "Boleto personalizado",
-          previewTitulo: "Familia Gómez · 4 Pases",
-          previewHtml: "Al abrir su enlace único, cada familia ve su nombre en el sobre inicial y el número exacto de lugares reservados."
-        },
-        {
-          id: "video",
-          categoria: "contenido",
-          titulo: "Video Save the Date",
-          precio: "$129 MXN",
-          resumen: "Integración de video emotivo o reel vertical para redes y WhatsApp.",
-          previewKicker: "Anuncio previo",
-          previewTitulo: "Aparta la fecha",
-          previewHtml: "Clip vertical elegante listo para enviar por WhatsApp meses antes del evento y generar expectativa entre tus invitados."
-        }
-      ],
-
-      // QUÉ ES: Filas de la tabla comparativa debajo de los paquetes.
-      // QUÉ EDITAR: true = palomita dorada, false = guion gris.
-      // POR QUÉ: Ayuda al cliente a ver en 5 segundos por qué vale la pena elegir Web Pro o VIP.
-      comparativa: [
-        { concepto: "Botones de Mapas GPS", pdf: true, pro: true, vip: true },
-        { concepto: "Confirmación directa a WhatsApp", pdf: true, pro: true, vip: true },
-        { concepto: "Música de fondo", pdf: false, pro: true, vip: true },
-        { concepto: "Cuenta regresiva en vivo", pdf: false, pro: true, vip: true },
-        { concepto: "Galería de fotos interactiva", pdf: false, pro: true, vip: true },
-        { concepto: "Pases personalizados por familia", pdf: false, pro: false, vip: true }
-      ],
-
-      // QUÉ ES: Los 6 beneficios clave de tu estudio.
-      beneficios: [
-        { icono: "hoja", titulo: "100% Ecológicas", desc: "Cuidas el planeta eliminando papel y desperdicios sin sacrificar la elegancia." },
-        { icono: "rayo", titulo: "Envío al instante", desc: "Compártela por WhatsApp con todos tus invitados en segundos, sin importar en qué ciudad estén." },
-        { icono: "ahorro", titulo: "Ahorro real", desc: "Olvídate de gastos de impresión, sobres y mensajería con un solo pago accesible." },
-        { icono: "paleta", titulo: "100% Personalizadas", desc: "Adaptamos colores, tipografías, fotos y música al estilo exacto de tu celebración." },
-        { icono: "estrella", titulo: "Experiencias interactivas", desc: "Mapas GPS, cuenta regresiva, galería y confirmación en un toque desde cualquier celular." },
-        { icono: "recuerdo", titulo: "Recuerdo permanente", desc: "Tus invitados pueden abrirla cuantas veces quieran y guardar el evento en su calendario." }
-      ],
-
-      // QUÉ ES: Los 4 pasos del proceso de compra.
-      pasos: [
-        { num: "01", titulo: "Nos compartes tu idea", desc: "Nos escribes por WhatsApp con el tipo de evento, fecha, colores y fotos." },
-        { num: "02", titulo: "Diseñamos tu propuesta", desc: "Creamos tu invitación cuidando cada detalle visual, música y botones interactivos." },
-        { num: "03", titulo: "Revisas y apruebas", desc: "Te enviamos el adelanto para que valides textos, horarios y hagamos ajustes finales." },
-        { num: "04", titulo: "Recibes y celebras", desc: "Te entregamos tu enlace web o PDF listo para compartir con todos tus seres queridos." }
-      ],
-
-      // QUÉ ES: Preguntas frecuentes para resolver objeciones antes de que te escriban.
-      faqs: [
-        {
-          pregunta: "¿Cuánto tiempo tardan en entregar mi invitación?",
-          respuesta: "El tiempo estándar de entrega es de 48 a 72 horas hábiles a partir de que recibimos tus datos completos, fotos y tu pago. En el Paquete VIP cuentas con entrega prioritaria."
-        },
-        {
-          pregunta: "¿Cómo es la forma de pago?",
-          respuesta: "Trabajamos con un esquema sencillo y seguro mediante transferencia o depósito por el banco o local de tu preferencia."
-        },
-        {
-          pregunta: "¿Qué cambios están incluidos?",
-          respuesta: "Incluye hasta 2 rondas de ajustes sin costo sobre textos, horarios, fotos o detalles de color antes de la entrega final para que quede exactamente como la imaginaste."
-        },
-        {
-          pregunta: "¿Existe algún límite de invitados o envíos?",
-          respuesta: "Ninguno. Puedes reenviar tu enlace web o tu archivo PDF a 50, 200 o 500 invitados por WhatsApp sin pagar un solo peso extra."
-        },
-        {
-          pregunta: "¿Cuánto tiempo permanece activo el enlace web?",
-          respuesta: "Tu invitación web permanece activa y disponible durante todo el periodo previo a tu evento y hasta 3 meses después de la fecha de tu celebración para que la conserves de recuerdo."
-        }
-      ]
+      fotos: {
+        bodaDiamante: "https://github.com/evitestudio/evitestudio.github.io/blob/main/ImagenesinvitacionBoda/BodaPremium/portada2.jpg?raw=true",
+        xvSofia: "https://github.com/evitestudio/evitestudio.github.io/blob/main/Imagenesdeinvitacionde15/DemoSofia/portada.jpg?raw=true",
+        bodaOswaldo: "https://github.com/evitestudio/evitestudio.github.io/blob/main/ImagenesinvitacionBoda/DemoBoda/portadabodademo.jpg?raw=true",
+        pdfXv: "https://github.com/evitestudio/evitestudio.github.io/blob/0736ceda3f70b311774d87fda99d995d7edcd94e/InvitacionesPDF/FOTO_XV.jpeg?raw=true",
+        pdfBoda: "https://github.com/evitestudio/evitestudio.github.io/blob/main/InvitacionesPDF/FOTO_BODA.jpeg?raw=true"
+      }
     };
 
-    /* =========================================================================
-       ZONA BLOQUEADA (NO TOCAR) — LÓGICA, RENDERIZADO E INTERACTIVIDAD
-       ========================================================================= */
+    const CONTENT = {
+      es: {
+        metaTitle: "E-Vite Studio — Invitaciones Digitales de Alta Gama",
+        subtituloMarca: "Invitaciones Digitales",
+        eslogan: "Diseña, comparte, celebra.",
+        copyRights: "Todos los derechos reservados.",
+        promoText: "<strong>Bono de temporada:</strong> Save the Date digital de regalo en paquetes Web Pro y Diamante VIP",
+        promoLink: "Ver paquetes →",
+        nav: {
+          styles: "Estilos",
+          catalog: "Catálogo",
+          packages: "Paquetes",
+          addons: "Extras",
+          faq: "Dudas",
+          cta: "Cotizar",
+          mobStyles: "Probador de Estilos",
+          mobCatalog: "Catálogo de Demos",
+          mobPackages: "Paquetes",
+          mobAddons: "Complementos Exclusivos",
+          mobProcess: "Cómo funciona",
+          mobQuote: "Cotizador Rápido",
+          mobFaq: "Preguntas Frecuentes"
+        },
+        hero: {
+          badge: "Diseño a la medida · México y Estados Unidos",
+          titleHtml: "Invitaciones digitales con <em>elegancia y control real</em> de tu evento",
+          subtitle: "Desde prácticos PDF interactivos hasta ecosistemas Web VIP con música, clima en vivo, versión bilingüe ES/EN, Pase QR descargable y Panel de Novios en tiempo real.",
+          primaryBtn: "Explorar demos en vivo →",
+          waBtn: "Cotizar por WhatsApp",
+          trustNoteHtml: "<strong>Opciones accesibles para todo presupuesto</strong> · Pago único sin suscripciones · Cotización inmediata en MXN o USD",
+          floatBadgeHtml: "<strong>Panel en tiempo real</strong><br/>Pase QR + Control de Mesas",
+          trust: [
+            { valor: "48 – 72 hrs", etiqueta: "Entrega rápida" },
+            { valor: "ES | EN", etiqueta: "Opción bilingüe" },
+            { valor: "Ilimitado", etiqueta: "Envío por WhatsApp" },
+            { valor: "Pago único", etiqueta: "Sin mensualidades" }
+          ],
+          slides: [
+            {
+              tab: "Sobre VIP",
+              eyebrow: "Bienvenida personalizada",
+              titulo: "Sofía & Alejandro",
+              sub: "Invitación exclusiva · 2 lugares reservados",
+              extra: "Sobre interactivo con sello de lacre, música de fondo y selector bilingüe ES | EN.",
+              foto: STUDIO_CONFIG.fotos.bodaDiamante,
+              boton: "Abrir Invitación"
+            },
+            {
+              tab: "Pase QR",
+              eyebrow: "Confirmación inteligente",
+              titulo: "¡Gracias por confirmar!",
+              sub: "Código VAL01 · 2 lugares · Mesa 1",
+              extra: "Al confirmar en 1 toque, cada invitado guarda su Pase QR en su galería sin conexión.",
+              foto: "",
+              qrDemo: true,
+              boton: "Guardar mi QR"
+            },
+            {
+              tab: "Panel Vivo",
+              eyebrow: "Control para los novios",
+              titulo: "45 de 77 pases",
+              sub: "Confirmados · Pendientes · Enviadas · Mesas",
+              extra: "Tu propio panel con PIN para organizar mesas, ver canciones y escanear QR en puerta.",
+              foto: "",
+              panelDemo: true,
+              boton: "Ver Panel en Vivo"
+            },
+            {
+              tab: "Clima y 3D",
+              eyebrow: "Detalles que enamoran",
+              titulo: "Lluvia de Sobres 3D",
+              sub: "Tarjeta bancaria giratoria + Clima en vivo",
+              extra: "Pronóstico automático en la ciudad del evento y copiado de CLABE o cuenta en 1 toque.",
+              foto: STUDIO_CONFIG.fotos.bodaOswaldo,
+              boton: "Copiar datos"
+            },
+            {
+              tab: "XV Años",
+              eyebrow: "100% adaptable",
+              titulo: "Mis XV · Sofía",
+              sub: "Galería deslizable, cuenta regresiva y GPS",
+              extra: "Personalizamos colores, tipografía, fotos y música para Bodas, XV Años o Bautizos.",
+              foto: STUDIO_CONFIG.fotos.xvSofia,
+              boton: "Explorar galería"
+            }
+          ],
+          slideOf: "de"
+        },
+        customizer: {
+          eyebrow: "Estudio Interactivo",
+          title: "Elige tu estilo y hazlo tuyo",
+          subtitle: "Combina paletas, colores de botón y tipografías en tiempo real. Nosotros adaptamos tus fotos, música y detalles en 48–72 horas.",
+          lbl1: "1. Tipo de celebración",
+          lbl2: "2. Paleta de color",
+          lbl3: "3. Color de botones y acentos",
+          lbl4: "4. Estilo de tipografía",
+          waBtn: "Cotizar esta combinación",
+          pkgBtn: "Ver paquetes",
+          guestChip: "Familia Gómez · 4 Pases",
+          cdLabels: ["Días", "Hrs", "Min", "Seg"],
+          ctaBtn: "Confirmar asistencia",
+          summaryPrefix: (ev, pal, btn, font) => `${ev} · Paleta ${pal} · Botón ${btn} · Letras ${font}`,
+          waMsg: (ev, pal, btn, font) => `¡Hola ${STUDIO_CONFIG.marca.nombre}! Probé el diseño en su página y me encantó esta combinación:\n• Evento: ${ev}\n• Paleta: ${pal}\n• Botones: ${btn}\n• Tipografía: ${font}\n¿Me comparten cotización por favor?`,
+          eventos: [
+            { id: "boda", label: "Boda", eyebrow: "Nuestra Boda", titulo: "Sofía & Alejandro", fecha: "1 de Enero de 2028", lugar: "Hacienda Los Arcángeles · 5:00 P.M.", foto: STUDIO_CONFIG.fotos.bodaDiamante },
+            { id: "xv", label: "XV Años", eyebrow: "Mis XV Años", titulo: "Sofía", fecha: "1 de Enero de 2027", lugar: "Salón Royal Rizzo · 6:30 P.M.", foto: STUDIO_CONFIG.fotos.xvSofia }
+          ],
+          paletas: [
+            { id: "marfil", nombre: "Marfil", bg: "#FAF8F5", cardBg: "#FFFFFF", text: "#1E1E1E", swatch: "#F2ECE1" },
+            { id: "vino", nombre: "Vino Real", bg: "#590D18", cardBg: "#430811", text: "#FAF7F2", swatch: "#6B0F1A" },
+            { id: "azul", nombre: "Azul Noche", bg: "#101E34", cardBg: "#172A47", text: "#F4F7FB", swatch: "#162A47" },
+            { id: "rosa", nombre: "Rosa Palo", bg: "#FCF3F5", cardBg: "#FFFFFF", text: "#3E2329", swatch: "#E5B7C1" },
+            { id: "olivo", nombre: "Olivo", bg: "#F2F5EF", cardBg: "#FFFFFF", text: "#233024", swatch: "#7D9178" }
+          ],
+          botones: [
+            { id: "dorado", nombre: "Dorado", bg: "#C6A769", text: "#141414" },
+            { id: "carbon", nombre: "Carbón", bg: "#181818", text: "#FFFFFF" },
+            { id: "vino", nombre: "Vino", bg: "#6B0F1A", text: "#FFFFFF" },
+            { id: "esmeralda", nombre: "Esmeralda", bg: "#215946", text: "#FFFFFF" }
+          ],
+          fuentes: [
+            { id: "editorial", nombre: "Editorial", css: "'Cormorant Garamond', Georgia, serif" },
+            { id: "caligrafica", nombre: "Caligráfica", css: "'Great Vibes', cursive" },
+            { id: "clasica", nombre: "Clásica", css: "'Playfair Display', Georgia, serif" },
+            { id: "moderna", nombre: "Moderna", css: "'Montserrat', sans-serif" }
+          ]
+        },
+        catalog: {
+          eyebrow: "Portafolio Interactivo",
+          title: "Prueba nuestras invitaciones reales",
+          subtitle: "Ábrelas directo desde tu celular. Cada diseño se personaliza al 100% con tus colores, fotos, música e idioma.",
+          filters: [
+            { id: "todos", label: "Todos" },
+            { id: "vip", label: "Diamante VIP + Panel" },
+            { id: "boda", label: "Bodas" },
+            { id: "xv", label: "XV Años" },
+            { id: "pdf", label: "PDF Interactivo" }
+          ],
+          btnDemo: "Ver invitación",
+          btnPanel: "Probar Panel en Vivo",
+          btnQuote: "Cotizar este estilo",
+          waMsg: (item) => `¡Hola ${STUDIO_CONFIG.marca.nombre}! Me encantó el modelo "${item.titulo}" (${item.formato}) y me gustaría cotizar una invitación con este estilo.`,
+          items: [
+            {
+              titulo: "Boda Sofía & Alejandro — Ecosistema Diamante VIP",
+              categorias: ["vip", "boda"],
+              esVip: true,
+              formato: "DIAMANTE VIP · ES | EN",
+              nivel: "★ Experiencia Completa",
+              imagen: STUDIO_CONFIG.fotos.bodaDiamante,
+              demoUrl: "https://evitestudio.github.io/demodiamante/",
+              panelUrl: "https://evitestudio.github.io/demodiamante/panel.html",
+              accessNoteHtml: "Prueba en vivo: código QR <code>VAL01</code> en la invitación · PIN del Panel: <code>1234</code>",
+              descripcion: "Nuestra experiencia más completa: sobre con lacre, música, clima en vivo, tarjeta bancaria 3D, botón bilingüe ES/EN, Pase QR descargable y Panel de Novios en tiempo real con organizador de mesas y escáner en puerta."
+            },
+            {
+              titulo: "XV Años Sofía",
+              categorias: ["xv"],
+              formato: "WEB PRO",
+              nivel: "Web Interactiva",
+              imagen: STUDIO_CONFIG.fotos.xvSofia,
+              demoUrl: "https://evitestudio.github.io/xv-sofia/",
+              descripcion: "Diseño editorial en tonos vino y dorado con sobre animado, música de fondo, cuenta regresiva, galería deslizable y confirmación directa por WhatsApp."
+            },
+            {
+              titulo: "Boda Oswaldo & Mérida",
+              categorias: ["boda"],
+              formato: "WEB PRO",
+              nivel: "Web Interactiva",
+              imagen: STUDIO_CONFIG.fotos.bodaOswaldo,
+              demoUrl: "https://evitestudio.github.io/boda-oswaldo/",
+              descripcion: "Estética romántica a pantalla completa con mapas GPS, itinerario elegante, hospedaje sugerido y confirmación instantánea."
+            },
+            {
+              titulo: "XV Años Karla",
+              categorias: ["pdf", "xv"],
+              formato: "PDF INTERACTIVO",
+              nivel: "Formato Esencial",
+              imagen: STUDIO_CONFIG.fotos.pdfXv,
+              demoUrl: "https://drive.google.com/file/d/1D6dd46EMck9jRcdO5f0vQMf-f4WX0CRS/view?usp=sharing",
+              descripcion: "Invitación vertical en alta resolución lista para enviar por WhatsApp o imprimir, con botones clicables de Google Maps y confirmación RSVP."
+            },
+            {
+              titulo: "Boda José & Marisol",
+              categorias: ["pdf", "boda"],
+              formato: "PDF INTERACTIVO",
+              nivel: "Formato Esencial",
+              imagen: STUDIO_CONFIG.fotos.pdfBoda,
+              demoUrl: "https://drive.google.com/file/d/1Po-1am4gflec-ZxU_g1lB-1XEd-xiCoE/view?usp=sharing",
+              descripcion: "Diseño clásico con marco fino dorado, enlace directo al mapa del jardín y botón de confirmación en un toque."
+            }
+          ]
+        },
+        packages: {
+          eyebrow: "Opciones a tu medida",
+          title: "Elige el formato ideal para tu evento",
+          subtitle: "Nos adaptamos a tu tipo de celebración y presupuesto. Pago único, sin mensualidades ni cobros por invitado. Cotización inmediata en MXN o USD.",
+          ctaPrefix: "Cotizar",
+          waMsg: (p) => `¡Hola ${STUDIO_CONFIG.marca.nombre}! Me interesa cotizar el ${p.etiqueta}: "${p.nombre}". ¿Me puedes compartir precios y disponibilidad?`,
+          items: [
+            {
+              id: "pdf",
+              etiqueta: "Paquete Esencial",
+              nombre: "PDF Interactivo",
+              modo: "Opción práctica · Pago único",
+              destacado: false,
+              descripcion: "Ideal para quienes buscan elegancia inmediata en un archivo ligero y fácil de reenviar.",
+              beneficios: [
+                "Diseño vertical personalizado en alta resolución (9:16)",
+                "Botones clicables de Google Maps (Ceremonia y Salón)",
+                "Botón directo de confirmación RSVP a WhatsApp",
+                "Listo para enviar por WhatsApp o imprimir"
+              ]
+            },
+            {
+              id: "web-pro",
+              etiqueta: "Paquete Popular",
+              nombre: "Web Interactiva Pro",
+              modo: "Diseño a medida · Pago único",
+              destacado: false,
+              regalo: "Incluye Save the Date digital de regalo",
+              descripcion: "Una página web elegante y completa que sorprende desde el primer toque.",
+              beneficios: [
+                "Sitio web limpio a pantalla completa sin anuncios",
+                "Sobre de bienvenida con música de fondo",
+                "Cuenta regresiva en vivo y botón de calendario",
+                "Galería de fotos deslizable y ampliable",
+                "Mapas GPS, itinerario, vestimenta y hospedaje",
+                "Confirmación ordenada directa a tu WhatsApp"
+              ]
+            },
+            {
+              id: "web-vip",
+              etiqueta: "Experiencia Total",
+              nombre: "Web Diamante VIP",
+              modo: "Control en tiempo real · Pago único",
+              destacado: true,
+              insignia: "MÁS COMPLETO",
+              regalo: "Incluye Save the Date + Versión Bilingüe opcional",
+              descripcion: "Control absoluto de invitados, mesas y accesos sin hojas de cálculo manuales.",
+              beneficios: [
+                "Todo lo incluido en Web Interactiva Pro",
+                "Enlaces personalizados por familia con pases exactos",
+                "Confirmación en la nube con Pase QR descargable",
+                "Panel de Novios en tiempo real con PIN (enviadas, confirmadas, mensajes y canciones)",
+                "Organizador de Mesas + Escáner QR para recepción",
+                "Clima en vivo automático + Tarjeta bancaria 3D interactiva"
+              ]
+            }
+          ],
+          compareHead: { feat: "Característica", pdf: "PDF Interactivo", pro: "Web Pro", vip: "Diamante VIP ★" },
+          compareRows: [
+            { concepto: "Botones de Google Maps / GPS", pdf: true, pro: true, vip: true },
+            { concepto: "Confirmación de asistencia (RSVP)", pdf: true, pro: true, vip: true },
+            { concepto: "Sobre animado + Música de fondo", pdf: false, pro: true, vip: true },
+            { concepto: "Cuenta regresiva, Calendario y Galería", pdf: false, pro: true, vip: true },
+            { concepto: "Clima en vivo + Tarjeta Bancaria 3D", pdf: false, pro: false, vip: true },
+            { concepto: "Versión Bilingüe (Español / Inglés)", pdf: false, pro: false, vip: true },
+            { concepto: "Pase QR descargable + Panel de Novios + Mesas", pdf: false, pro: false, vip: true }
+          ]
+        },
+        addons: {
+          eyebrow: "Personaliza a tu medida",
+          title: "Complementos exclusivos",
+          subtitle: "Arma tu invitación exacta agregando los módulos que necesites (varios ya vienen incluidos en el paquete Diamante VIP). Toca cualquiera para ver cómo luce.",
+          previewLabel: "Así se ve en tu invitación",
+          waBtn: "Cotizar con este complemento",
+          waMsg: (a) => `¡Hola ${STUDIO_CONFIG.marca.nombre}! Me gustaría cotizar mi invitación agregando el módulo "${a.titulo}".`,
+          filters: [
+            { id: "todos", label: "Todos" },
+            { id: "experiencia", label: "Experiencia" },
+            { id: "logistica", label: "Logística" },
+            { id: "contenido", label: "Contenido" }
+          ],
+          items: [
+            {
+              id: "bilingue",
+              categoria: "experiencia",
+              titulo: "Versión Bilingüe (ES | EN)",
+              resumen: "Selector elegante para cambiar toda la invitación entre español e inglés al instante.",
+              previewKicker: "Ideal para invitados en EE. UU. y México",
+              previewTitulo: "Español  |  English",
+              previewHtml: "Con un solo toque, cada invitado lee textos, itinerario, clima, formulario RSVP y su <strong>Pase QR en su idioma</strong> sin recargar la página ni cortar la música."
+            },
+            {
+              id: "qrpanel",
+              categoria: "logistica",
+              titulo: "Pase QR + Panel en Vivo",
+              resumen: "Cada familia recibe su QR descargable y tú controlas confirmaciones y mesas con PIN.",
+              previewKicker: "Control sin estrés",
+              previewTitulo: "45 / 77 pases · Mesa 1",
+              previewHtml: "Envía cada enlace único desde tu panel, revisa quién ya respondió, asigna mesas en segundos y <strong>valida accesos con cámara QR</strong> el día del evento."
+            },
+            {
+              id: "tarjeta3d",
+              categoria: "contenido",
+              titulo: "Tarjeta Bancaria 3D (Sobres)",
+              resumen: "Tarjeta metálica giratoria para lluvia de sobres con botón para copiar CLABE o cuenta.",
+              previewKicker: "Lluvia de Sobres & Transferencia",
+              previewTitulo: "Toca para girar ↻",
+              previewHtml: "Al tocar la tarjeta gira en 3D mostrando titular, banco, cuenta y CLABE con botón de <strong>copiado en 1 toque</strong> para facilitar el obsequio."
+            },
+            {
+              id: "clima",
+              categoria: "logistica",
+              titulo: "Clima en Tiempo Real",
+              resumen: "Muestra automáticamente la temperatura y pronóstico de la ciudad del evento.",
+              previewKicker: "Prepárate para el gran día",
+              previewTitulo: "23°C · Mayormente despejado",
+              previewHtml: "Se conecta automáticamente a las coordenadas del salón y recomienda a tus invitados qué abrigo llevar según la temporada."
+            },
+            {
+              id: "vestimenta",
+              categoria: "experiencia",
+              titulo: "Código de Vestimenta + Paleta",
+              resumen: "Guía para mujeres y hombres, círculos de color sugeridos y tonos reservados.",
+              previewKicker: "Dress Code",
+              previewTitulo: "Formal / Etiqueta",
+              previewHtml: "Muestra visualmente la paleta de colores de tu fiesta e indica con elegancia los <strong>tonos reservados exclusivamente para la novia o festejada</strong>."
+            },
+            {
+              id: "hospedaje",
+              categoria: "contenido",
+              titulo: "Hospedaje y Guía Local",
+              resumen: "Hoteles cercanos con código de tarifa preferencial, teléfono y mapa directo.",
+              previewKicker: "Para invitados foráneos",
+              previewTitulo: "Hotel Matilda · 5 min",
+              previewHtml: "Facilita el viaje de tu familia que viene de fuera con hoteles recomendados, <strong>código de descuento</strong> y acceso directo a Google Maps y Waze."
+            }
+          ]
+        },
+        benefits: {
+          eyebrow: "Por qué elegirnos",
+          title: "Ventajas que elevan tu evento",
+          subtitle: "Diseño artesanal combinado con tecnología moderna para que disfrutes tu organización sin estrés.",
+          items: [
+            { icono: "estrella", titulo: "Estética editorial única", desc: "Sin plantillas saturadas ni marcas de agua molestas: cada detalle refleja la elegancia de tu evento." },
+            { icono: "rayo", titulo: "Envío al instante", desc: "Compártela por WhatsApp con todos tus invitados en segundos, en México, EE. UU. o cualquier país." },
+            { icono: "ahorro", titulo: "Ahorro real y ecológico", desc: "Elimina gastos de impresión, sobres y mensajería con una inversión única mucho más accesible." },
+            { icono: "paleta", titulo: "100% Personalizada", desc: "Adaptamos colores, tipografías, fotos, idioma y música al estilo exacto de tu celebración." },
+            { icono: "hoja", titulo: "Control automatizado", desc: "Con la modalidad VIP olvídate de contar chats: el panel actualiza pases, mesas y QR por ti." },
+            { icono: "recuerdo", titulo: "Recuerdo permanente", desc: "Tus invitados pueden abrirla cuando quieran, agendar la fecha en su calendario y guardar su Pase QR." }
+          ]
+        },
+        process: {
+          eyebrow: "Sencillo y rápido",
+          title: "¿Cómo funciona E-Vite Studio?",
+          subtitle: "En 4 pasos claros tienes tu invitación lista para sorprender a tus invitados.",
+          items: [
+            { num: "01", titulo: "Cotizas y eliges estilo", desc: "Nos escribes por WhatsApp con tu tipo de evento, fecha y paquete ideal. Respondemos al instante." },
+            { num: "02", titulo: "Envías datos y fotos", desc: "Te mandamos una guía sencilla para compartir horarios, ubicaciones, música y fotografías." },
+            { num: "03", titulo: "Revisas y apruebas", desc: "Te entregamos la vista previa en 48–72 hrs para validar textos, enlaces y hacer ajustes finales." },
+            { num: "04", titulo: "Compartes y celebras", desc: "Recibes tu enlace web, PDF o Panel de Novios listo para enviar a todos tus invitados." }
+          ]
+        },
+        quote: {
+          eyebrow: "Sin compromiso · Respuesta rápida",
+          title: "Cotiza tu invitación en 15 segundos",
+          subtitle: "Cuéntanos brevemente sobre tu evento y recibe tu cotización personalizada directo en WhatsApp (en pesos mexicanos o dólares).",
+          lblEvento: "Tipo de evento",
+          lblFormato: "Paquete de interés",
+          lblIdioma: "Idioma de la invitación",
+          lblPais: "País / Moneda preferida",
+          lblFecha: "Fecha aproximada",
+          phFecha: "Ej. 24 de octubre de 2027",
+          lblNombre: "Tu nombre",
+          phNombre: "Ej. Ana López",
+          eventos: ["Boda", "XV Años", "Bautizo", "Cumpleaños", "Otro evento"],
+          idiomas: ["Solo Español", "Bilingüe (Español + Inglés)", "Solo Inglés"],
+          paises: ["México (Cotizar en MXN)", "Estados Unidos (Cotizar en USD)", "Otro país"],
+          summaryLabel: "Resumen de tu solicitud",
+          summaryBadge: "Sin compromiso",
+          summarySub: "Te responderemos por WhatsApp con opciones claras y adaptadas a tu evento.",
+          submitBtn: "Recibir cotización por WhatsApp",
+          noDate: "Fecha por definir",
+          feedback: (name) => `¡Listo, ${name}! Abriendo WhatsApp con tu solicitud...`,
+          waMsg: (d) => [
+            `¡Hola ${STUDIO_CONFIG.marca.nombre}! Quiero cotizar una invitación digital:`,
+            `• Nombre: ${d.nombre}`,
+            `• Evento: ${d.evento}`,
+            `• Paquete: ${d.paquete}`,
+            `• Idioma: ${d.idioma}`,
+            `• País / Moneda: ${d.pais}`,
+            `• Fecha aproximada: ${d.fecha}`
+          ].join("\n")
+        },
+        faq: {
+          eyebrow: "Resolvemos tus dudas",
+          title: "Preguntas Frecuentes",
+          items: [
+            {
+              pregunta: "¿Cuánto tiempo tardan en entregar mi invitación?",
+              respuesta: "El tiempo estándar de entrega es de 48 a 72 horas hábiles a partir de recibir tus datos completos, fotografías y confirmación de anticipo. En el paquete Diamante VIP cuentas con atención prioritaria."
+            },
+            {
+              pregunta: "¿Cómo funcionan los pagos en México y Estados Unidos?",
+              respuesta: "Manejamos un proceso sencillo y seguro con pago único (sin suscripciones): en México mediante transferencia bancaria o depósito, y desde Estados Unidos mediante transferencia o envío de dinero (remesa)."
+            },
+            {
+              pregunta: "¿Pueden hacer mi invitación en español e inglés al mismo tiempo?",
+              respuesta: "Sí. Podemos integrar un botón elegante ES | EN para que cada invitado lea toda la invitación, el formulario RSVP y su Pase QR en el idioma que prefiera con un solo toque."
+            },
+            {
+              pregunta: "¿Cómo funciona el Panel de Novios y el Pase QR?",
+              respuesta: "En la modalidad Diamante VIP recibes un enlace privado protegido con PIN. Desde ahí envías invitaciones personalizadas por WhatsApp, ves confirmados y pendientes al instante, organizas mesas y escaneas los Pases QR en la entrada (el invitado guarda su QR en su galería para usarlo incluso sin internet)."
+            },
+            {
+              pregunta: "¿Qué cambios están incluidos y hay límite de invitados?",
+              respuesta: "Incluye hasta 2 rondas de ajustes sin costo antes de la entrega final para que todo quede perfecto. Además, puedes compartir tu invitación con todos tus invitados sin cobros extra por envío."
+            },
+            {
+              pregunta: "¿Cuánto tiempo permanece activa la invitación web?",
+              respuesta: "Tu invitación permanece en línea durante toda la organización previa y hasta 3 meses después de la fecha de tu evento para que la conserves como recuerdo."
+            }
+          ]
+        },
+        b2b: {
+          eyebrow: "Alianzas y Convenios",
+          title: "¿Eres Wedding Planner o coordinador de eventos?",
+          desc: "Ofrece invitaciones digitales VIP con Panel de Control en tiempo real y tu marca en el encabezado. Pregunta por tarifas preferenciales para organizadores y salones.",
+          btn: "Consultar convenio →",
+          waMsg: `¡Hola ${STUDIO_CONFIG.marca.nombre}! Soy Wedding Planner / coordinador de eventos y me interesa conocer sus convenios para ofrecer sus invitaciones VIP a mis clientes.`
+        },
+        closing: {
+          eyebrow: "Agenda tu fecha hoy",
+          title: "¿List@ para sorprender a tus invitados?",
+          subtitle: "Escríbenos por WhatsApp sin compromiso, cuéntanos tu idea y te ayudamos a elegir la mejor opción para tu celebración.",
+          btn: "Cotizar mi invitación ahora",
+          waDefault: `¡Hola ${STUDIO_CONFIG.marca.nombre}! Me gustaría cotizar una invitación digital para mi evento.`
+        }
+      },
+
+      en: {
+        metaTitle: "E-Vite Studio — Luxury Digital Invitations",
+        subtituloMarca: "Digital Invitations",
+        eslogan: "Design, share, celebrate.",
+        copyRights: "All rights reserved.",
+        promoText: "<strong>Seasonal Bonus:</strong> Complimentary digital Save the Date included with Web Pro & Diamond VIP",
+        promoLink: "View packages →",
+        nav: {
+          styles: "Styles",
+          catalog: "Portfolio",
+          packages: "Packages",
+          addons: "Add-ons",
+          faq: "FAQ",
+          cta: "Get Quote",
+          mobStyles: "Live Style Studio",
+          mobCatalog: "Interactive Portfolio",
+          mobPackages: "Packages",
+          mobAddons: "Exclusive Add-ons",
+          mobProcess: "How it works",
+          mobQuote: "Quick Quote",
+          mobFaq: "FAQ"
+        },
+        hero: {
+          badge: "Bespoke Design · Serving US & Mexico",
+          titleHtml: "Digital invitations with <em>timeless elegance & effortless control</em>",
+          subtitle: "From interactive PDFs to full VIP Web experiences featuring background music, live weather, bilingual ES/EN switch, downloadable QR Passes, and a real-time Host Dashboard.",
+          primaryBtn: "Explore live demos →",
+          waBtn: "Chat on WhatsApp",
+          trustNoteHtml: "<strong>Flexible options for every budget</strong> · One-time payment, no subscriptions · Fast quote in USD or MXN",
+          floatBadgeHtml: "<strong>Live Host Dashboard</strong><br/>QR Pass + Seating Control",
+          trust: [
+            { valor: "48 – 72 hrs", etiqueta: "Fast delivery" },
+            { valor: "ES | EN", etiqueta: "Bilingual ready" },
+            { valor: "Unlimited", etiqueta: "Guest sharing" },
+            { valor: "One-time", etiqueta: "No monthly fees" }
+          ],
+          slides: [
+            {
+              tab: "VIP Envelope",
+              eyebrow: "Personalized Welcome",
+              titulo: "Sofía & Alejandro",
+              sub: "Exclusive invitation · 2 reserved seats",
+              extra: "Animated wax-seal envelope, background music, and instant ES | EN bilingual toggle.",
+              foto: STUDIO_CONFIG.fotos.bodaDiamante,
+              boton: "Open Invitation"
+            },
+            {
+              tab: "QR Pass",
+              eyebrow: "Smart RSVP",
+              titulo: "Thank you for confirming!",
+              sub: "Code VAL01 · 2 seats · Table 1",
+              extra: "Guests confirm in one tap and save their personal QR Pass to Photos for offline check-in.",
+              foto: "",
+              qrDemo: true,
+              boton: "Save my QR"
+            },
+            {
+              tab: "Live Panel",
+              eyebrow: "Host Dashboard",
+              titulo: "45 of 77 seats",
+              sub: "Confirmed · Pending · Sent · Tables",
+              extra: "Private PIN-protected dashboard to track RSVPs, assign tables, and scan QR passes at entry.",
+              foto: "",
+              panelDemo: true,
+              boton: "Open Live Panel"
+            },
+            {
+              tab: "Weather & 3D",
+              eyebrow: "Memorable Details",
+              titulo: "3D Gift Fund Card",
+              sub: "Interactive flipping card + Live weather",
+              extra: "Automatic destination weather forecast and one-tap copy for registry or transfer details.",
+              foto: STUDIO_CONFIG.fotos.bodaOswaldo,
+              boton: "Copy details"
+            },
+            {
+              tab: "Quinceañera",
+              eyebrow: "100% Custom",
+              titulo: "Sofía's XV",
+              sub: "Photo gallery, live countdown & GPS maps",
+              extra: "We tailor every palette, font, song, and layout for Weddings, Quinceañeras, and Baptisms.",
+              foto: STUDIO_CONFIG.fotos.xvSofia,
+              boton: "View gallery"
+            }
+          ],
+          slideOf: "of"
+        },
+        customizer: {
+          eyebrow: "Interactive Studio",
+          title: "Preview your style in real time",
+          subtitle: "Mix color palettes, accent buttons, and editorial fonts live. We tailor your photos, music, and event details within 48–72 hours.",
+          lbl1: "1. Celebration type",
+          lbl2: "2. Color palette",
+          lbl3: "3. Button & accent tone",
+          lbl4: "4. Typography style",
+          waBtn: "Quote this combination",
+          pkgBtn: "View packages",
+          guestChip: "Smith Family · 4 Seats",
+          cdLabels: ["Days", "Hrs", "Min", "Sec"],
+          ctaBtn: "Confirm Attendance",
+          summaryPrefix: (ev, pal, btn, font) => `${ev} · ${pal} Palette · ${btn} Button · ${font} Font`,
+          waMsg: (ev, pal, btn, font) => `Hi ${STUDIO_CONFIG.marca.nombre}! I tried the live style preview on your website and loved this combination:\n• Event: ${ev}\n• Palette: ${pal}\n• Accent Button: ${btn}\n• Typography: ${font}\nCould you please send me a quote?`,
+          eventos: [
+            { id: "boda", label: "Wedding", eyebrow: "Our Wedding", titulo: "Sofía & Alejandro", fecha: "January 1, 2028", lugar: "Hacienda Los Arcángeles · 5:00 P.M.", foto: STUDIO_CONFIG.fotos.bodaDiamante },
+            { id: "xv", label: "Quinceañera", eyebrow: "Mis XV Años", titulo: "Sofía", fecha: "January 1, 2027", lugar: "Royal Rizzo Ballroom · 6:30 P.M.", foto: STUDIO_CONFIG.fotos.xvSofia }
+          ],
+          paletas: [
+            { id: "marfil", nombre: "Ivory", bg: "#FAF8F5", cardBg: "#FFFFFF", text: "#1E1E1E", swatch: "#F2ECE1" },
+            { id: "vino", nombre: "Burgundy", bg: "#590D18", cardBg: "#430811", text: "#FAF7F2", swatch: "#6B0F1A" },
+            { id: "azul", nombre: "Midnight", bg: "#101E34", cardBg: "#172A47", text: "#F4F7FB", swatch: "#162A47" },
+            { id: "rosa", nombre: "Blush", bg: "#FCF3F5", cardBg: "#FFFFFF", text: "#3E2329", swatch: "#E5B7C1" },
+            { id: "olivo", nombre: "Olive", bg: "#F2F5EF", cardBg: "#FFFFFF", text: "#233024", swatch: "#7D9178" }
+          ],
+          botones: [
+            { id: "dorado", nombre: "Gold", bg: "#C6A769", text: "#141414" },
+            { id: "carbon", nombre: "Charcoal", bg: "#181818", text: "#FFFFFF" },
+            { id: "vino", nombre: "Wine", bg: "#6B0F1A", text: "#FFFFFF" },
+            { id: "esmeralda", nombre: "Emerald", bg: "#215946", text: "#FFFFFF" }
+          ],
+          fuentes: [
+            { id: "editorial", nombre: "Editorial", css: "'Cormorant Garamond', Georgia, serif" },
+            { id: "caligrafica", nombre: "Script", css: "'Great Vibes', cursive" },
+            { id: "clasica", nombre: "Classic", css: "'Playfair Display', Georgia, serif" },
+            { id: "moderna", nombre: "Modern", css: "'Montserrat', sans-serif" }
+          ]
+        },
+        catalog: {
+          eyebrow: "Interactive Portfolio",
+          title: "Experience our live invitations",
+          subtitle: "Try them right on your phone. Every design is 100% customized with your colors, photos, music, and preferred language.",
+          filters: [
+            { id: "todos", label: "All" },
+            { id: "vip", label: "Diamond VIP + Panel" },
+            { id: "boda", label: "Weddings" },
+            { id: "xv", label: "Quinceañera" },
+            { id: "pdf", label: "Interactive PDF" }
+          ],
+          btnDemo: "Open invitation",
+          btnPanel: "Try Live Dashboard",
+          btnQuote: "Request quote",
+          waMsg: (item) => `Hi ${STUDIO_CONFIG.marca.nombre}! I loved the "${item.titulo}" sample (${item.formato}) and would like a quote for my event.`,
+          items: [
+            {
+              titulo: "Sofía & Alejandro Wedding — Diamond VIP Ecosystem",
+              categorias: ["vip", "boda"],
+              esVip: true,
+              formato: "DIAMOND VIP · ES | EN",
+              nivel: "★ Full Experience",
+              imagen: STUDIO_CONFIG.fotos.bodaDiamante,
+              demoUrl: "https://evitestudio.github.io/demodiamante/?lang=en",
+              panelUrl: "https://evitestudio.github.io/demodiamante/panel.html",
+              accessNoteHtml: "Try it live: enter VIP code <code>VAL01</code> in RSVP · Host Panel PIN: <code>1234</code>",
+              descripcion: "Our flagship experience: wax-seal envelope, music, live weather, 3D flipping gift card, bilingual ES/EN switch, downloadable QR Pass, and a real-time Host Dashboard with seating planner & QR scanner."
+            },
+            {
+              titulo: "Sofía's Quinceañera",
+              categorias: ["xv"],
+              formato: "WEB PRO",
+              nivel: "Interactive Web",
+              imagen: STUDIO_CONFIG.fotos.xvSofia,
+              demoUrl: "https://evitestudio.github.io/xv-sofia/",
+              descripcion: "Editorial burgundy and gold design featuring an animated welcome envelope, background music, live countdown, photo gallery, and WhatsApp RSVP."
+            },
+            {
+              titulo: "Oswaldo & Mérida Wedding",
+              categorias: ["boda"],
+              formato: "WEB PRO",
+              nivel: "Interactive Web",
+              imagen: STUDIO_CONFIG.fotos.bodaOswaldo,
+              demoUrl: "https://evitestudio.github.io/boda-oswaldo/",
+              descripcion: "Full-screen romantic wedding website with GPS maps, refined event timeline, hotel suggestions, and instant RSVP."
+            },
+            {
+              titulo: "Karla's Quinceañera",
+              categorias: ["pdf", "xv"],
+              formato: "INTERACTIVE PDF",
+              nivel: "Essential Format",
+              imagen: STUDIO_CONFIG.fotos.pdfXv,
+              demoUrl: "https://drive.google.com/file/d/1D6dd46EMck9jRcdO5f0vQMf-f4WX0CRS/view?usp=sharing",
+              descripcion: "High-resolution mobile PDF ready for WhatsApp or printing, complete with clickable Google Maps and one-tap RSVP buttons."
+            },
+            {
+              titulo: "José & Marisol Wedding",
+              categorias: ["pdf", "boda"],
+              formato: "INTERACTIVE PDF",
+              nivel: "Essential Format",
+              imagen: STUDIO_CONFIG.fotos.pdfBoda,
+              demoUrl: "https://drive.google.com/file/d/1Po-1am4gflec-ZxU_g1lB-1XEd-xiCoE/view?usp=sharing",
+              descripcion: "Timeless gold-accented design with direct garden venue directions and instant RSVP confirmation."
+            }
+          ]
+        },
+        packages: {
+          eyebrow: "Tailored Packages",
+          title: "Choose the ideal format for your event",
+          subtitle: "Tailored to your celebration and budget. One-time payment with no subscriptions or per-guest fees. Fast quotes in USD or MXN.",
+          ctaPrefix: "Quote",
+          waMsg: (p) => `Hi ${STUDIO_CONFIG.marca.nombre}! I'd like to request a quote for the ${p.etiqueta}: "${p.nombre}". Could you share pricing and availability?`,
+          items: [
+            {
+              id: "pdf",
+              etiqueta: "Essential Tier",
+              nombre: "Interactive PDF",
+              modo: "Simple & elegant · One-time",
+              destacado: false,
+              descripcion: "Perfect for a refined, lightweight digital invitation ready to forward in seconds.",
+              beneficios: [
+                "Custom high-resolution mobile design (9:16)",
+                "Clickable Google Maps buttons (Ceremony & Venue)",
+                "Direct WhatsApp RSVP confirmation button",
+                "Ready to share digitally or print"
+              ]
+            },
+            {
+              id: "web-pro",
+              etiqueta: "Popular Tier",
+              nombre: "Interactive Web Pro",
+              modo: "Custom design · One-time",
+              destacado: false,
+              regalo: "Includes complimentary digital Save the Date",
+              descripcion: "A full-screen editorial website that delights your guests from the very first tap.",
+              beneficios: [
+                "Ad-free, full-screen custom invitation website",
+                "Animated welcome envelope with background music",
+                "Live countdown timer & Add-to-Calendar buttons",
+                "Interactive swipe & zoom photo gallery",
+                "GPS maps, event timeline, dress code & hotels",
+                "Organized RSVP sent straight to your WhatsApp"
+              ]
+            },
+            {
+              id: "web-vip",
+              etiqueta: "Ultimate Experience",
+              nombre: "Diamond VIP Web",
+              modo: "Real-time control · One-time",
+              destacado: true,
+              insignia: "MOST COMPLETE",
+              regalo: "Includes Save the Date + Optional Bilingual ES/EN",
+              descripcion: "Complete guest, seating, and entry management without manual spreadsheets.",
+              beneficios: [
+                "Everything included in Interactive Web Pro",
+                "Unique family links with exact reserved seats",
+                "Cloud RSVP with downloadable offline QR Pass",
+                "PIN-protected Live Host Dashboard (sent, confirmed, wishes & songs)",
+                "Table Seating Planner + Entry QR Scanner",
+                "Live destination weather + 3D interactive Gift Card"
+              ]
+            }
+          ],
+          compareHead: { feat: "Feature", pdf: "Interactive PDF", pro: "Web Pro", vip: "Diamond VIP ★" },
+          compareRows: [
+            { concepto: "Clickable Google Maps / GPS", pdf: true, pro: true, vip: true },
+            { concepto: "RSVP Confirmation", pdf: true, pro: true, vip: true },
+            { concepto: "Animated Envelope + Background Music", pdf: false, pro: true, vip: true },
+            { concepto: "Live Countdown, Calendar & Gallery", pdf: false, pro: true, vip: true },
+            { concepto: "Live Weather + 3D Gift Fund Card", pdf: false, pro: false, vip: true },
+            { concepto: "Bilingual Switch (English / Spanish)", pdf: false, pro: false, vip: true },
+            { concepto: "QR Pass + Live Host Dashboard + Tables", pdf: false, pro: false, vip: true }
+          ]
+        },
+        addons: {
+          eyebrow: "Customize Your Experience",
+          title: "Exclusive modules & add-ons",
+          subtitle: "Enhance your invitation with the exact features your event needs (many are already included in Diamond VIP). Tap any card to preview.",
+          previewLabel: "How it looks in your invitation",
+          waBtn: "Quote with this module",
+          waMsg: (a) => `Hi ${STUDIO_CONFIG.marca.nombre}! I would like a quote for an invitation including the "${a.titulo}" module.`,
+          filters: [
+            { id: "todos", label: "All" },
+            { id: "experiencia", label: "Experience" },
+            { id: "logistica", label: "Logistics" },
+            { id: "contenido", label: "Content" }
+          ],
+          items: [
+            {
+              id: "bilingue",
+              categoria: "experiencia",
+              titulo: "Bilingual Switch (ES | EN)",
+              resumen: "Elegant toggle to switch the entire invitation between English and Spanish instantly.",
+              previewKicker: "Ideal for US & Mexico guests",
+              previewTitulo: "English  |  Español",
+              previewHtml: "With a single tap, every guest reads your story, timeline, weather, RSVP form, and <strong>QR Pass in their language</strong> without reloading or stopping the music."
+            },
+            {
+              id: "qrpanel",
+              categoria: "logistica",
+              titulo: "QR Pass + Live Dashboard",
+              resumen: "Each family gets a downloadable QR Pass while you track RSVPs and seating with a PIN.",
+              previewKicker: "Stress-free planning",
+              previewTitulo: "45 / 77 seats · Table 1",
+              previewHtml: "Send personalized invites in one click, track responses live, assign tables effortlessly, and <strong>validate entry with the QR camera scanner</strong>."
+            },
+            {
+              id: "tarjeta3d",
+              categoria: "contenido",
+              titulo: "3D Gift Fund Card",
+              resumen: "Metallic 3D flipping card for cash gifts/transfers with one-tap copy buttons.",
+              previewKicker: "Wedding Gift Fund",
+              previewTitulo: "Tap to flip ↻",
+              previewHtml: "Tapping the card flips it in 3D to reveal your account holder and transfer details with <strong>one-tap copy buttons</strong> for effortless gifting."
+            },
+            {
+              id: "clima",
+              categoria: "logistica",
+              titulo: "Live Destination Weather",
+              resumen: "Automatically displays real-time temperature and forecast for your venue city.",
+              previewKicker: "Prepare for the day",
+              previewTitulo: "73°F · Mostly Sunny",
+              previewHtml: "Connects directly to your venue's coordinates and shares helpful outfit/weather tips so out-of-town guests come prepared."
+            },
+            {
+              id: "vestimenta",
+              categoria: "experiencia",
+              titulo: "Dress Code + Color Palette",
+              resumen: "Attire notes for women & men, visual color swatches, and reserved color etiquette.",
+              previewKicker: "Dress Code",
+              previewTitulo: "Formal / Black Tie Optional",
+              previewHtml: "Showcases your celebration's suggested palette visually while politely noting <strong>colors reserved exclusively for the bride or honoree</strong>."
+            },
+            {
+              id: "hospedaje",
+              categoria: "contenido",
+              titulo: "Hotels & Travel Guide",
+              resumen: "Nearby hotel recommendations with group discount codes, phone, and map links.",
+              previewKicker: "For out-of-town guests",
+              previewTitulo: "Hotel Matilda · 5 min away",
+              previewHtml: "Makes travel easy for family visiting from afar with curated stays, <strong>preferential room codes</strong>, and direct Google Maps & Waze navigation."
+            }
+          ]
+        },
+        benefits: {
+          eyebrow: "Why Choose Us",
+          title: "Designed to elevate your celebration",
+          subtitle: "Editorial craftsmanship paired with smart technology for a seamless planning experience.",
+          items: [
+            { icono: "estrella", titulo: "Bespoke editorial look", desc: "Clean, luxury layouts free of clutter or generic templates—tailored specifically to your event." },
+            { icono: "rayo", titulo: "Instant global sharing", desc: "Share effortlessly via WhatsApp or text with guests across the US, Mexico, and worldwide." },
+            { icono: "ahorro", titulo: "Smart & eco-friendly", desc: "Save hundreds on printing, envelopes, and postage with a single, transparent one-time payment." },
+            { icono: "paleta", titulo: "100% Personalized", desc: "We customize your palette, typography, photos, music, and language to match your theme." },
+            { icono: "hoja", titulo: "Automated guest tracking", desc: "With Diamond VIP, stop counting texts manually—your dashboard updates seats, tables, and QR passes live." },
+            { icono: "recuerdo", titulo: "Lasting keepsake", desc: "Guests can revisit details anytime, save the date to Apple/Google Calendar, and keep their QR Pass offline." }
+          ]
+        },
+        process: {
+          eyebrow: "Simple & Fast",
+          title: "How E-Vite Studio works",
+          subtitle: "Four effortless steps from your first message to sharing your invitation.",
+          items: [
+            { num: "01", titulo: "Quote & choose style", desc: "Message us on WhatsApp with your event type, date, and preferred tier for a fast quote." },
+            { num: "02", titulo: "Share details & photos", desc: "We send a clear checklist for your venues, schedule, song choice, and favorite photos." },
+            { num: "03", titulo: "Review & approve", desc: "Receive your interactive preview within 48–72 hours to verify every detail and request tweaks." },
+            { num: "04", titulo: "Share & celebrate", desc: "Get your live invitation link, PDF, or Host Dashboard ready to wow all your guests." }
+          ]
+        },
+        quote: {
+          eyebrow: "No obligation · Fast reply",
+          title: "Get your quote in 15 seconds",
+          subtitle: "Share a few details about your celebration and receive a personalized quote straight on WhatsApp (in USD or MXN).",
+          lblEvento: "Event type",
+          lblFormato: "Preferred package",
+          lblIdioma: "Invitation language",
+          lblPais: "Country / Currency",
+          lblFecha: "Approximate date",
+          phFecha: "E.g. October 24, 2027",
+          lblNombre: "Your name",
+          phNombre: "E.g. Anna Smith",
+          eventos: ["Wedding", "Quinceañera", "Baptism", "Birthday", "Other event"],
+          idiomas: ["Bilingual (English + Spanish)", "English only", "Spanish only"],
+          paises: ["United States (Quote in USD)", "Mexico (Quote in MXN)", "Other country"],
+          summaryLabel: "Your quote summary",
+          summaryBadge: "No obligation",
+          summarySub: "We will reply promptly on WhatsApp with clear options tailored to your celebration.",
+          submitBtn: "Request Quote on WhatsApp",
+          noDate: "Date TBD",
+          feedback: (name) => `All set, ${name}! Opening WhatsApp with your quote request...`,
+          waMsg: (d) => [
+            `Hi ${STUDIO_CONFIG.marca.nombre}! I would like a quote for a digital invitation:`,
+            `• Name: ${d.nombre}`,
+            `• Event: ${d.evento}`,
+            `• Package: ${d.paquete}`,
+            `• Language: ${d.idioma}`,
+            `• Country / Currency: ${d.pais}`,
+            `• Approximate date: ${d.fecha}`
+          ].join("\n")
+        },
+        faq: {
+          eyebrow: "Questions & Answers",
+          title: "Frequently Asked Questions",
+          items: [
+            {
+              pregunta: "How long does it take to deliver my invitation?",
+              respuesta: "Standard turnaround is 48 to 72 business hours once we receive your complete details, photos, and deposit. Diamond VIP orders receive priority handling."
+            },
+            {
+              pregunta: "What payment methods do you accept in the US and Mexico?",
+              respuesta: "We keep payments simple and secure with a one-time fee (no subscriptions): bank transfer or money transfer/remittance from the United States, and bank transfer or deposit in Mexico."
+            },
+            {
+              pregunta: "Can my invitation be bilingual (English & Spanish)?",
+              respuesta: "Yes! We can include an elegant ES | EN toggle so every guest reads the full invitation, RSVP form, and downloadable QR Pass in their preferred language with one tap."
+            },
+            {
+              pregunta: "How do the Host Dashboard and QR Pass work?",
+              respuesta: "With Diamond VIP you receive a private PIN-protected dashboard where you send personalized WhatsApp links, monitor RSVPs in real time, organize tables, and scan guest QR passes at the entrance (guests save their QR image for offline use)."
+            },
+            {
+              pregunta: "Are revisions included? Is there a guest limit?",
+              respuesta: "Up to 2 rounds of revisions are included before final delivery so every detail is just right. You can share your invitation with all your guests without extra per-send fees."
+            },
+            {
+              pregunta: "How long does the web invitation stay online?",
+              respuesta: "Your invitation stays live throughout your planning and for up to 3 months after your event date as a keepsake."
+            }
+          ]
+        },
+        b2b: {
+          eyebrow: "Partnerships",
+          title: "Are you a Wedding Planner or Event Coordinator?",
+          desc: "Offer luxury VIP invitations with a real-time Host Dashboard featuring your own brand in the header. Ask about our preferred partner pricing.",
+          btn: "Inquire about partnerships →",
+          waMsg: `Hi ${STUDIO_CONFIG.marca.nombre}! I'm an event/wedding planner and would love to learn about partner pricing for your VIP digital invitations.`
+        },
+        closing: {
+          eyebrow: "Reserve your date today",
+          title: "Ready to amaze your guests?",
+          subtitle: "Send us a quick WhatsApp message with no obligation—we'll help you choose the ideal invitation for your celebration.",
+          btn: "Get my quote now",
+          waDefault: `Hi ${STUDIO_CONFIG.marca.nombre}! I would like to request a quote for a digital invitation for my event.`
+        }
+      }
+    };
+
     const EMBLEM_SVG = `
       <svg viewBox="0 0 100 100" width="100%" height="100%" aria-hidden="true">
         <circle cx="50" cy="50" r="46" fill="none" stroke="#DFC58B" stroke-width="1.2" opacity="0.8"/>
         <circle cx="50" cy="50" r="38" fill="none" stroke="#C6A769" stroke-width="0.9" stroke-dasharray="2 3"/>
         <path d="M22 65 C15 50 18 32 32 22 M78 65 C85 50 82 32 68 22" fill="none" stroke="#DFC58B" stroke-width="1.3" stroke-linecap="round"/>
-        <path d="M26 73 C36 81 64 81 74 73" fill="none" stroke="#C6A769" stroke-width="1.1" stroke-linecap="round"/>
         <text x="50" y="59" text-anchor="middle" font-family="'Cormorant Garamond', Georgia, serif" font-size="32" font-weight="600" fill="#FFFFFF" letter-spacing="-2">ES</text>
       </svg>
     `;
@@ -2454,12 +2910,27 @@
 
     const CHECK_SVG = '<svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>';
 
+    const appState = {
+      lang: "es",
+      heroSlide: 0,
+      custEventId: "boda",
+      custPaletteId: "marfil",
+      custBtnId: "dorado",
+      custFontId: "editorial",
+      catFilter: "todos",
+      addonCat: "todos",
+      addonId: "bilingue"
+    };
+
+    const $ = (id) => document.getElementById(id);
+    const L = () => CONTENT[appState.lang] || CONTENT.es;
+
     function buildWaLink(message) {
       return `https://wa.me/${STUDIO_CONFIG.whatsapp}?text=${encodeURIComponent(message)}`;
     }
 
     function renderEmblem(containerId) {
-      const el = document.getElementById(containerId);
+      const el = $(containerId);
       if (STUDIO_CONFIG.marca.logoUrl && STUDIO_CONFIG.marca.logoUrl.trim() !== "") {
         const img = document.createElement("img");
         img.src = STUDIO_CONFIG.marca.logoUrl;
@@ -2472,280 +2943,266 @@
       }
     }
 
-    function initBrandAndHero() {
-      renderEmblem("navEmblem");
-      renderEmblem("footerEmblem");
+    function renderStaticAndHero() {
+      const c = L();
+      document.documentElement.lang = appState.lang;
+      document.title = c.metaTitle;
 
-      document.getElementById("promoBarText").innerHTML = STUDIO_CONFIG.promo.textoHtml;
-      document.getElementById("promoBarLink").textContent = STUDIO_CONFIG.promo.textoLink;
+      $("promoBarText").innerHTML = c.promoText;
+      $("promoBarLink").textContent = c.promoLink;
+      $("navBrandName").textContent = STUDIO_CONFIG.marca.nombre;
+      $("navBrandSub").textContent = c.subtituloMarca;
+      $("footerBrandName").textContent = STUDIO_CONFIG.marca.nombre;
+      $("footerTagline").textContent = c.eslogan;
+      $("copyBrand").textContent = STUDIO_CONFIG.marca.nombre;
+      $("copyYear").textContent = new Date().getFullYear();
+      $("copyRights").textContent = c.copyRights;
 
-      document.getElementById("navBrandName").textContent = STUDIO_CONFIG.marca.nombre;
-      document.getElementById("navBrandSub").textContent = STUDIO_CONFIG.marca.subtitulo;
-      document.getElementById("footerBrandName").textContent = STUDIO_CONFIG.marca.nombre;
-      document.getElementById("footerTagline").textContent = STUDIO_CONFIG.marca.eslogan;
-      document.getElementById("copyBrand").textContent = STUDIO_CONFIG.marca.nombre;
-      document.getElementById("copyYear").textContent = new Date().getFullYear();
+      $("nav-styles").textContent = c.nav.styles;
+      $("nav-catalog").textContent = c.nav.catalog;
+      $("nav-packages").textContent = c.nav.packages;
+      $("nav-addons").textContent = c.nav.addons;
+      $("nav-faq").textContent = c.nav.faq;
+      $("navCta").textContent = c.nav.cta;
+      $("mob-styles").textContent = c.nav.mobStyles;
+      $("mob-catalog").textContent = c.nav.mobCatalog;
+      $("mob-packages").textContent = c.nav.mobPackages;
+      $("mob-addons").textContent = c.nav.mobAddons;
+      $("mob-process").textContent = c.nav.mobProcess;
+      $("mob-quote").textContent = c.nav.mobQuote;
+      $("mob-faq").textContent = c.nav.mobFaq;
 
-      document.getElementById("heroBadge").textContent = STUDIO_CONFIG.hero.insignia;
-      document.getElementById("heroTitle").innerHTML = STUDIO_CONFIG.hero.tituloHtml;
-      document.getElementById("heroSubtitle").textContent = STUDIO_CONFIG.hero.subtitulo;
+      $("heroBadge").textContent = c.hero.badge;
+      $("heroTitle").innerHTML = c.hero.titleHtml;
+      $("heroSubtitle").textContent = c.hero.subtitle;
+      $("heroPrimaryBtn").textContent = c.hero.primaryBtn;
+      $("heroWaBtn").textContent = c.hero.waBtn;
+      $("heroTrustNote").innerHTML = c.hero.trustNoteHtml;
+      $("heroFloatBadge").innerHTML = c.hero.floatBadgeHtml;
 
-      const defaultMsg = `¡Hola ${STUDIO_CONFIG.marca.nombre}! Me gustaría cotizar una invitación digital para mi evento.`;
-      const waHref = buildWaLink(defaultMsg);
-      document.getElementById("heroWaBtn").href = waHref;
-      document.getElementById("closingWaBtn").href = waHref;
-      document.getElementById("waFab").href = waHref;
+      const waHref = buildWaLink(c.closing.waDefault);
+      $("heroWaBtn").href = waHref;
+      $("closingWaBtn").href = waHref;
+      $("waFab").href = waHref;
 
-      document.getElementById("trustStrip").innerHTML = STUDIO_CONFIG.hero.confianza.map(item => `
+      $("trustStrip").innerHTML = c.hero.trust.map(item => `
         <div class="trust-item">
           <div class="trust-value">${item.valor}</div>
           <div class="trust-label">${item.etiqueta}</div>
         </div>
       `).join("");
+
+      $("b2bEyebrow").textContent = c.b2b.eyebrow;
+      $("b2bTitle").textContent = c.b2b.title;
+      $("b2bDesc").textContent = c.b2b.desc;
+      $("b2bWaBtn").textContent = c.b2b.btn;
+      $("b2bWaBtn").href = buildWaLink(c.b2b.waMsg);
+
+      $("closeEyebrow").textContent = c.closing.eyebrow;
+      $("closeTitle").textContent = c.closing.title;
+      $("closeSubtitle").textContent = c.closing.subtitle;
+      $("closingWaBtn").textContent = c.closing.btn;
+
+      document.querySelectorAll("[data-lang]").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.lang === appState.lang);
+      });
     }
 
-    // Teléfono interactivo en portada (Recorrido de pantallas reales)
-    function initHeroPhone() {
-      const slides = STUDIO_CONFIG.recorridoHero;
-      const screen = document.getElementById("heroPhoneScreen");
-      const tabsWrap = document.getElementById("heroPhoneTabs");
-      const counter = document.getElementById("heroPhoneCounter");
-      let activeIdx = 0;
+    function renderHeroPhone() {
+      const c = L().hero;
+      const slides = c.slides;
+      appState.heroSlide = ((appState.heroSlide % slides.length) + slides.length) % slides.length;
+      const s = slides[appState.heroSlide];
 
-      tabsWrap.innerHTML = slides.map((s, idx) =>
-        `<button type="button" class="phone-tab ${idx === 0 ? "active" : ""}" data-slide="${idx}">${s.tab}</button>`
-      ).join("");
-
-      function renderSlide(idx) {
-        activeIdx = (idx + slides.length) % slides.length;
-        const s = slides[activeIdx];
-        const photoHtml = s.foto
-          ? `<img src="${s.foto}" alt="${s.titulo}" style="width:100%; height:145px; object-fit:cover; border-radius:14px; margin-bottom:12px; border:1px solid rgba(198,167,105,0.4);" />`
-          : `<div style="width:58px; height:58px; margin:6px auto 12px; border-radius:50%; background:#141414; color:#DFC58B; display:flex; align-items:center; justify-content:center; font-family:var(--fuente-serif); font-size:1.5rem; font-weight:700; border:1px solid #C6A769;">ES</div>`;
-
-        screen.innerHTML = `
-          ${photoHtml}
-          <span style="font-size:0.6rem; font-weight:700; letter-spacing:0.2em; text-transform:uppercase; color:#9A7B3E;">${s.eyebrow}</span>
-          <h3 style="font-family:var(--fuente-serif); font-size:1.65rem; font-weight:600; color:#1E1E1E; line-height:1.1; margin:4px 0 8px;">${s.titulo}</h3>
-          <p style="font-size:0.74rem; font-weight:600; color:#2C2A28; line-height:1.45; margin-bottom:8px;">${s.sub}</p>
-          <p style="font-size:0.7rem; color:#66615B; line-height:1.45; margin-bottom:14px;">${s.extra}</p>
-          <span style="display:inline-block; padding:8px 16px; border-radius:999px; background:#141414; color:#DFC58B; font-size:0.64rem; font-weight:700; letter-spacing:0.14em; text-transform:uppercase;">${s.boton}</span>
-        `;
-
-        tabsWrap.querySelectorAll(".phone-tab").forEach((btn, i) => btn.classList.toggle("active", i === activeIdx));
-        counter.textContent = `${activeIdx + 1} de ${slides.length} · ${s.tab}`;
+      let visualHtml = "";
+      if (s.foto) {
+        visualHtml = `<img src="${s.foto}" alt="${s.titulo}" onerror="this.src='https://placehold.co/600x400/1C1C1C/DFC58B?text=E-Vite+Studio'" style="width:100%; height:148px; object-fit:cover; border-radius:14px; margin-bottom:12px; border:1px solid rgba(198,167,105,0.42);" />`;
+      } else if (s.qrDemo) {
+        visualHtml = `
+          <div style="width:118px; height:118px; margin:4px auto 12px; background:#FFFFFF; border-radius:14px; border:1px solid rgba(198,167,105,0.45); display:flex; align-items:center; justify-content:center; padding:10px; box-shadow:0 8px 18px rgba(0,0,0,0.06);">
+            <svg viewBox="0 0 21 21" width="94" height="94" fill="#1E1E1E" aria-hidden="true">
+              <path d="M0,0h7v7h-7zM1,1v5h5v-5zM2,2h3v3h-3zM14,0h7v7h-7zM15,1v5h5v-5zM16,2h3v3h-3zM0,14h7v7h-7zM1,15v5h5v-5zM2,16h3v3h-3zM9,1h2v2h-2zM12,3h1v3h-1zM9,5h2v4h-2zM1,9h4v2h-4zM7,9h3v2h-3zM12,9h3v3h-3zM17,9h3v2h-3zM9,13h2v3h-2zM13,13h4v2h-4zM18,13h2v4h-2zM9,18h3v2h-3zM14,17h3v3h-3zM18,19h2v2h-2z"/>
+            </svg>
+          </div>`;
+      } else if (s.panelDemo) {
+        visualHtml = `
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px; margin-bottom:12px; text-align:left;">
+            <div style="background:#FFFFFF; border:1px solid rgba(198,167,105,0.35); border-radius:10px; padding:8px;">
+              <div style="font-size:0.5rem; letter-spacing:0.12em; text-transform:uppercase; color:#66615B;">OK</div>
+              <div style="font-family:var(--fuente-serif); font-size:1.25rem; font-weight:700; color:#2D6A4F; line-height:1;">45</div>
+            </div>
+            <div style="background:#FFFFFF; border:1px solid rgba(198,167,105,0.35); border-radius:10px; padding:8px;">
+              <div style="font-size:0.5rem; letter-spacing:0.12em; text-transform:uppercase; color:#66615B;">RSVP</div>
+              <div style="font-family:var(--fuente-serif); font-size:1.25rem; font-weight:700; color:#9A7B3E; line-height:1;">70%</div>
+            </div>
+          </div>`;
       }
 
-      tabsWrap.addEventListener("click", (e) => {
-        const btn = e.target.closest("[data-slide]");
-        if (btn) renderSlide(Number(btn.dataset.slide));
-      });
-      document.getElementById("heroPhonePrev").addEventListener("click", () => renderSlide(activeIdx - 1));
-      document.getElementById("heroPhoneNext").addEventListener("click", () => renderSlide(activeIdx + 1));
+      $("heroPhoneScreen").innerHTML = `
+        ${visualHtml}
+        <span style="font-size:0.58rem; font-weight:700; letter-spacing:0.2em; text-transform:uppercase; color:#9A7B3E;">${s.eyebrow}</span>
+        <h3 style="font-family:var(--fuente-serif); font-size:1.62rem; font-weight:600; color:#1E1E1E; line-height:1.1; margin:4px 0 7px;">${s.titulo}</h3>
+        <p style="font-size:0.73rem; font-weight:600; color:#2C2A28; line-height:1.4; margin-bottom:7px;">${s.sub}</p>
+        <p style="font-size:0.69rem; color:#66615B; line-height:1.45; margin-bottom:14px;">${s.extra}</p>
+        <span style="display:inline-block; padding:8px 16px; border-radius:999px; background:#141414; color:#DFC58B; font-size:0.63rem; font-weight:700; letter-spacing:0.14em; text-transform:uppercase;">${s.boton}</span>
+      `;
 
-      renderSlide(0);
-    }
-
-    // Probador interactivo de estilos en vivo (Paleta + Botones + Tipografía)
-    function initCustomizer() {
-      const cfg = STUDIO_CONFIG.probador;
-      const state = {
-        evento: cfg.eventos[0],
-        paleta: cfg.paletas[0],
-        boton: cfg.botones[0],
-        fuente: cfg.fuentes[0]
-      };
-
-      const elEvents = document.getElementById("custEventBtns");
-      const elPalettes = document.getElementById("custPaletteBtns");
-      const elButtons = document.getElementById("custBtnColorBtns");
-      const elFonts = document.getElementById("custFontBtns");
-      const elPhone = document.getElementById("custPreviewPhone");
-      const elSummary = document.getElementById("custSummaryTag");
-      const elWa = document.getElementById("custWaBtn");
-
-      elEvents.innerHTML = cfg.eventos.map(ev =>
-        `<button type="button" class="opt-pill ${ev.id === state.evento.id ? "active" : ""}" data-ev="${ev.id}">${ev.label}</button>`
+      $("heroPhoneTabs").innerHTML = slides.map((sl, idx) =>
+        `<button type="button" class="phone-tab ${idx === appState.heroSlide ? "active" : ""}" data-slide="${idx}">${sl.tab}</button>`
       ).join("");
 
-      elPalettes.innerHTML = cfg.paletas.map(p =>
-        `<button type="button" class="opt-pill ${p.id === state.paleta.id ? "active" : ""}" data-pal="${p.id}">
+      $("heroPhoneCounter").textContent = `${appState.heroSlide + 1} ${c.slideOf} ${slides.length} · ${s.tab}`;
+    }
+
+    function renderCustomizer() {
+      const cfg = L().customizer;
+      $("custEyebrow").textContent = cfg.eyebrow;
+      $("custTitle").textContent = cfg.title;
+      $("custSubtitle").textContent = cfg.subtitle;
+      $("custLbl1").textContent = cfg.lbl1;
+      $("custLbl2").textContent = cfg.lbl2;
+      $("custLbl3").textContent = cfg.lbl3;
+      $("custLbl4").textContent = cfg.lbl4;
+      $("custWaBtn").textContent = cfg.waBtn;
+      $("custPkgBtn").textContent = cfg.pkgBtn;
+
+      const evento = cfg.eventos.find(x => x.id === appState.custEventId) || cfg.eventos[0];
+      const paleta = cfg.paletas.find(x => x.id === appState.custPaletteId) || cfg.paletas[0];
+      const boton = cfg.botones.find(x => x.id === appState.custBtnId) || cfg.botones[0];
+      const fuente = cfg.fuentes.find(x => x.id === appState.custFontId) || cfg.fuentes[0];
+
+      $("custEventBtns").innerHTML = cfg.eventos.map(ev =>
+        `<button type="button" class="opt-pill ${ev.id === evento.id ? "active" : ""}" data-ev="${ev.id}">${ev.label}</button>`
+      ).join("");
+
+      $("custPaletteBtns").innerHTML = cfg.paletas.map(p =>
+        `<button type="button" class="opt-pill ${p.id === paleta.id ? "active" : ""}" data-pal="${p.id}">
           <span class="swatch-dot" style="background:${p.swatch};"></span>${p.nombre}
         </button>`
       ).join("");
 
-      elButtons.innerHTML = cfg.botones.map(b =>
-        `<button type="button" class="opt-pill ${b.id === state.boton.id ? "active" : ""}" data-btn="${b.id}">
+      $("custBtnColorBtns").innerHTML = cfg.botones.map(b =>
+        `<button type="button" class="opt-pill ${b.id === boton.id ? "active" : ""}" data-btn="${b.id}">
           <span class="swatch-dot" style="background:${b.bg};"></span>${b.nombre}
         </button>`
       ).join("");
 
-      elFonts.innerHTML = cfg.fuentes.map(f =>
-        `<button type="button" class="font-card-btn ${f.id === state.fuente.id ? "active" : ""}" data-font="${f.id}">
+      $("custFontBtns").innerHTML = cfg.fuentes.map(f =>
+        `<button type="button" class="font-card-btn ${f.id === fuente.id ? "active" : ""}" data-font="${f.id}">
           <span class="font-sample" style="font-family:${f.css};">Aa</span>
           <span class="font-name">${f.nombre}</span>
         </button>`
       ).join("");
 
-      function renderLivePreview() {
-        const { evento, paleta, boton, fuente } = state;
-        elPhone.style.backgroundColor = paleta.bg;
-        elPhone.style.color = paleta.text;
-
-        elPhone.innerHTML = `
-          <div class="live-hero-photo" style="background-image:url('${evento.foto}');">
-            <div class="live-hero-inner">
-              <div class="live-eyebrow">${evento.eyebrow}</div>
-              <div class="live-couple" style="font-family:${fuente.css};">${evento.titulo}</div>
-              <div class="live-date">${evento.fecha}</div>
-            </div>
+      const phone = $("custPreviewPhone");
+      phone.style.backgroundColor = paleta.bg;
+      phone.style.color = paleta.text;
+      phone.innerHTML = `
+        <div class="live-hero-photo" style="background-image:url('${evento.foto}');">
+          <div class="live-hero-inner">
+            <div class="live-eyebrow">${evento.eyebrow}</div>
+            <div class="live-couple" style="font-family:${fuente.css};">${evento.titulo}</div>
+            <div class="live-date">${evento.fecha}</div>
           </div>
-          <div class="live-body">
-            <span class="live-guest-chip">Familia Gómez · 4 Pases</span>
-            <div class="live-countdown">
-              <div class="live-cd-box" style="background:${paleta.cardBg};"><div class="live-cd-num">16</div><div class="live-cd-lbl">Días</div></div>
-              <div class="live-cd-box" style="background:${paleta.cardBg};"><div class="live-cd-num">04</div><div class="live-cd-lbl">Hrs</div></div>
-              <div class="live-cd-box" style="background:${paleta.cardBg};"><div class="live-cd-num">54</div><div class="live-cd-lbl">Min</div></div>
-              <div class="live-cd-box" style="background:${paleta.cardBg};"><div class="live-cd-num">06</div><div class="live-cd-lbl">Seg</div></div>
-            </div>
-            <p class="live-venue">${evento.lugar}</p>
-            <span class="live-cta-btn" style="background:${boton.bg}; color:${boton.text};">Confirmar asistencia</span>
+        </div>
+        <div class="live-body">
+          <span class="live-guest-chip">${cfg.guestChip}</span>
+          <div class="live-countdown">
+            <div class="live-cd-box" style="background:${paleta.cardBg};"><div class="live-cd-num">16</div><div class="live-cd-lbl">${cfg.cdLabels[0]}</div></div>
+            <div class="live-cd-box" style="background:${paleta.cardBg};"><div class="live-cd-num">04</div><div class="live-cd-lbl">${cfg.cdLabels[1]}</div></div>
+            <div class="live-cd-box" style="background:${paleta.cardBg};"><div class="live-cd-num">54</div><div class="live-cd-lbl">${cfg.cdLabels[2]}</div></div>
+            <div class="live-cd-box" style="background:${paleta.cardBg};"><div class="live-cd-num">06</div><div class="live-cd-lbl">${cfg.cdLabels[3]}</div></div>
           </div>
-        `;
+          <p class="live-venue">${evento.lugar}</p>
+          <span class="live-cta-btn" style="background:${boton.bg}; color:${boton.text};">${cfg.ctaBtn}</span>
+        </div>
+      `;
 
-        elSummary.textContent = `${evento.label} · Paleta ${paleta.nombre} · Botón ${boton.nombre} · Letras ${fuente.nombre}`;
-        const msg = `¡Hola ${STUDIO_CONFIG.marca.nombre}! Probé el diseño en su página y me encantó esta combinación:\n• Evento: ${evento.label}\n• Paleta: ${paleta.nombre}\n• Botones: ${boton.nombre}\n• Tipografía: ${fuente.nombre}\n¿Me cotizan por favor?`;
-        elWa.href = buildWaLink(msg);
-      }
-
-      elEvents.addEventListener("click", (e) => {
-        const btn = e.target.closest("[data-ev]");
-        if (!btn) return;
-        state.evento = cfg.eventos.find(x => x.id === btn.dataset.ev);
-        elEvents.querySelectorAll(".opt-pill").forEach(b => b.classList.toggle("active", b === btn));
-        renderLivePreview();
-      });
-
-      elPalettes.addEventListener("click", (e) => {
-        const btn = e.target.closest("[data-pal]");
-        if (!btn) return;
-        state.paleta = cfg.paletas.find(x => x.id === btn.dataset.pal);
-        elPalettes.querySelectorAll(".opt-pill").forEach(b => b.classList.toggle("active", b === btn));
-        renderLivePreview();
-      });
-
-      elButtons.addEventListener("click", (e) => {
-        const btn = e.target.closest("[data-btn]");
-        if (!btn) return;
-        state.boton = cfg.botones.find(x => x.id === btn.dataset.btn);
-        elButtons.querySelectorAll(".opt-pill").forEach(b => b.classList.toggle("active", b === btn));
-        renderLivePreview();
-      });
-
-      elFonts.addEventListener("click", (e) => {
-        const btn = e.target.closest("[data-font]");
-        if (!btn) return;
-        state.fuente = cfg.fuentes.find(x => x.id === btn.dataset.font);
-        elFonts.querySelectorAll(".font-card-btn").forEach(b => b.classList.toggle("active", b === btn));
-        renderLivePreview();
-      });
-
-      renderLivePreview();
+      $("custSummaryTag").textContent = cfg.summaryPrefix(evento.label, paleta.nombre, boton.nombre, fuente.nombre);
+      $("custWaBtn").href = buildWaLink(cfg.waMsg(evento.label, paleta.nombre, boton.nombre, fuente.nombre));
     }
 
-    // Catálogo + Filtros + Modal
-    const previewModal = document.getElementById("previewModal");
+    function renderCatalog() {
+      const cat = L().catalog;
+      $("catEyebrow").textContent = cat.eyebrow;
+      $("catTitle").textContent = cat.title;
+      $("catSubtitle").textContent = cat.subtitle;
 
-    function renderCatalog(filter = "todos") {
-      const grid = document.getElementById("catalogGrid");
-      const items = filter === "todos"
-        ? STUDIO_CONFIG.catalogo
-        : STUDIO_CONFIG.catalogo.filter(item => item.categoria === filter);
+      $("filterBar").innerHTML = cat.filters.map(f =>
+        `<button class="filter-btn ${f.id === appState.catFilter ? "active" : ""}" type="button" data-filter="${f.id}">${f.label}</button>`
+      ).join("");
 
-      grid.innerHTML = items.map((item, idx) => {
-        const waMsg = `¡Hola! Me encantó el modelo "${item.titulo}" (${item.formato} - ${item.precio}) y quiero cotizar una invitación con este estilo.`;
-        const demoBtn = item.demoUrl
-          ? `<a class="btn btn-outline-dark btn-sm" href="${item.demoUrl}" target="_blank" rel="noopener noreferrer">Ver demo</a>`
-          : `<button class="btn btn-outline-dark btn-sm" type="button" data-preview-idx="${STUDIO_CONFIG.catalogo.indexOf(item)}">Ver demo</button>`;
+      const items = appState.catFilter === "todos"
+        ? cat.items
+        : cat.items.filter(item => item.categorias.includes(appState.catFilter));
+
+      $("catalogGrid").innerHTML = items.map(item => {
+        const waHref = buildWaLink(cat.waMsg(item));
+        const actionsHtml = item.esVip && item.panelUrl
+          ? `
+            <div class="demo-actions-vip">
+              <div class="demo-actions-vip-top">
+                <a class="btn btn-gold btn-sm" href="${item.demoUrl}" target="_blank" rel="noopener noreferrer">${cat.btnDemo}</a>
+                <a class="btn btn-outline-gold btn-sm" href="${item.panelUrl}" target="_blank" rel="noopener noreferrer">${cat.btnPanel}</a>
+              </div>
+              <a class="btn btn-dark btn-sm btn-block" href="${waHref}" target="_blank" rel="noopener noreferrer">${cat.btnQuote}</a>
+            </div>
+          `
+          : `
+            <div class="demo-actions">
+              <a class="btn btn-outline-dark btn-sm" href="${item.demoUrl}" target="_blank" rel="noopener noreferrer">${cat.btnDemo}</a>
+              <a class="btn btn-dark btn-sm" href="${waHref}" target="_blank" rel="noopener noreferrer">${cat.btnQuote}</a>
+            </div>
+          `;
 
         return `
-          <article class="demo-card">
+          <article class="demo-card ${item.esVip ? "demo-vip" : ""}">
             <div class="demo-media">
               <img src="${item.imagen}" alt="${item.titulo}" onerror="this.src='https://placehold.co/800x600/1C1C1C/DFC58B?text=${encodeURIComponent(item.titulo)}'" />
               <span class="demo-badge">${item.formato}</span>
-              <span class="demo-price-tag">${item.precio}</span>
+              <span class="demo-tier-tag">${item.nivel}</span>
             </div>
             <div class="demo-body">
               <h3 class="demo-title">${item.titulo}</h3>
               <p class="demo-desc">${item.descripcion}</p>
-              <div class="demo-actions">
-                ${demoBtn}
-                <a class="btn btn-dark btn-sm" href="${buildWaLink(waMsg)}" target="_blank" rel="noopener noreferrer">Quiero este</a>
-              </div>
+              ${item.accessNoteHtml ? `<div class="demo-access-pill">${item.accessNoteHtml}</div>` : ""}
+              ${actionsHtml}
             </div>
           </article>
         `;
       }).join("");
     }
 
-    function initCatalog() {
-      renderCatalog("todos");
+    function renderPackages() {
+      const pkg = L().packages;
+      $("pkgEyebrow").textContent = pkg.eyebrow;
+      $("pkgTitle").textContent = pkg.title;
+      $("pkgSubtitle").textContent = pkg.subtitle;
 
-      document.getElementById("filterBar").addEventListener("click", (e) => {
-        const btn = e.target.closest(".filter-btn");
-        if (!btn) return;
-        document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
-        btn.classList.add("active");
-        renderCatalog(btn.dataset.filter);
-      });
+      $("pricingGrid").innerHTML = pkg.items.map(p => `
+        <article class="price-card ${p.destacado ? "featured" : ""}">
+          ${p.insignia ? `<span class="featured-ribbon">${p.insignia}</span>` : ""}
+          <span class="price-tier">${p.etiqueta}</span>
+          <h3 class="price-name">${p.nombre}</h3>
+          <span class="price-mode-pill">${p.modo}</span>
+          ${p.regalo ? `<div class="price-gift">&#10022; ${p.regalo}</div>` : ""}
+          <p class="price-tagline">${p.descripcion}</p>
+          <ul class="price-features">
+            ${p.beneficios.map(b => `<li>${CHECK_SVG}<span>${b}</span></li>`).join("")}
+          </ul>
+          <a class="btn ${p.destacado ? "btn-gold" : "btn-dark"} btn-block" href="${buildWaLink(pkg.waMsg(p))}" target="_blank" rel="noopener noreferrer">
+            ${pkg.ctaPrefix} ${p.nombre}
+          </a>
+        </article>
+      `).join("");
 
-      document.getElementById("catalogGrid").addEventListener("click", (e) => {
-        const btn = e.target.closest("[data-preview-idx]");
-        if (!btn) return;
-        const item = STUDIO_CONFIG.catalogo[Number(btn.dataset.previewIdx)];
-        if (!item) return;
-        document.getElementById("previewImg").src = item.imagen;
-        document.getElementById("previewTag").textContent = `${item.formato} · ${item.precio}`;
-        document.getElementById("previewTitle").textContent = item.titulo;
-        document.getElementById("previewDesc").textContent = item.descripcion;
-        document.getElementById("previewWaBtn").href = buildWaLink(
-          `¡Hola! Me gustaría cotizar el estilo "${item.titulo}" (${item.formato} - ${item.precio}).`
-        );
-        previewModal.classList.add("open");
-      });
-
-      document.getElementById("previewClose").addEventListener("click", () => previewModal.classList.remove("open"));
-      previewModal.addEventListener("click", (e) => { if (e.target === previewModal) previewModal.classList.remove("open"); });
-    }
-
-    // Paquetes y Comparativa
-    function initPricing() {
-      document.getElementById("pricingGrid").innerHTML = STUDIO_CONFIG.paquetes.map(p => {
-        const waMsg = `¡Hola ${STUDIO_CONFIG.marca.nombre}! Me interesa el ${p.etiqueta}: "${p.nombre}" ($${p.precio} ${p.moneda}). ¿Me das más información para apartar mi fecha?`;
-        return `
-          <article class="price-card ${p.destacado ? "featured" : ""}">
-            ${p.insignia ? `<span class="featured-ribbon">${p.insignia}</span>` : ""}
-            <span class="price-tier">${p.etiqueta}</span>
-            <h3 class="price-name">${p.nombre}</h3>
-            <div class="price-amount">
-              ${p.precioAnterior ? `<span class="price-old">$${p.precioAnterior}</span>` : ""}
-              <span class="price-number">$${p.precio}</span>
-              <span class="price-currency">${p.moneda}</span>
-            </div>
-            ${p.regalo ? `<div class="price-gift">&#10022; ${p.regalo}</div>` : ""}
-            <p class="price-tagline">${p.descripcion}</p>
-            <ul class="price-features">
-              ${p.beneficios.map(b => `<li>${CHECK_SVG}<span>${b}</span></li>`).join("")}
-            </ul>
-            <a class="btn ${p.destacado ? "btn-gold" : "btn-dark"} btn-block" href="${buildWaLink(waMsg)}" target="_blank" rel="noopener noreferrer">
-              Elegir ${p.nombre}
-            </a>
-          </article>
-        `;
-      }).join("");
+      $("cmpColFeat").textContent = pkg.compareHead.feat;
+      $("cmpColPdf").textContent = pkg.compareHead.pdf;
+      $("cmpColPro").textContent = pkg.compareHead.pro;
+      $("cmpColVip").textContent = pkg.compareHead.vip;
 
       const mark = (val) => val ? '<span class="check-yes">&#10003;</span>' : '<span class="check-no">&mdash;</span>';
-      document.getElementById("compareBody").innerHTML = STUDIO_CONFIG.comparativa.map(row => `
+      $("compareBody").innerHTML = pkg.compareRows.map(row => `
         <tr>
           <th>${row.concepto}</th>
           <td>${mark(row.pdf)}</td>
@@ -2755,157 +3212,252 @@
       `).join("");
     }
 
-    // Complementos exclusivos con filtros y vista previa en vivo
-    function initAddons() {
-      const grid = document.getElementById("addonGrid");
-      const preview = document.getElementById("addonPreviewCard");
-      const waBtn = document.getElementById("addonWaBtn");
-      let currentCat = "todos";
-      let selectedId = STUDIO_CONFIG.complementos[0].id;
+    function renderAddons() {
+      const add = L().addons;
+      $("addonEyebrow").textContent = add.eyebrow;
+      $("addonTitle").textContent = add.title;
+      $("addonSubtitle").textContent = add.subtitle;
+      $("addonPreviewLabel").textContent = add.previewLabel;
+      $("addonWaBtn").textContent = add.waBtn;
 
-      function renderPreview(addon) {
-        preview.innerHTML = `
-          <span class="addon-preview-kicker">${addon.previewKicker}</span>
-          <h3 class="addon-preview-heading">${addon.previewTitulo}</h3>
-          <div class="addon-preview-content">${addon.previewHtml}</div>
-          <div style="margin-top:14px; font-size:0.72rem; font-weight:700; color:#9A7B3E;">Extra individual: ${addon.precio}</div>
-        `;
-        const msg = `¡Hola ${STUDIO_CONFIG.marca.nombre}! Me gustaría cotizar mi invitación agregando el complemento "${addon.titulo}" (${addon.precio}).`;
-        waBtn.href = buildWaLink(msg);
-      }
-
-      function renderGrid() {
-        const list = currentCat === "todos"
-          ? STUDIO_CONFIG.complementos
-          : STUDIO_CONFIG.complementos.filter(a => a.categoria === currentCat);
-
-        if (!list.some(a => a.id === selectedId) && list.length > 0) {
-          selectedId = list[0].id;
-        }
-
-        grid.innerHTML = list.map(a => `
-          <button type="button" class="addon-chip ${a.id === selectedId ? "active" : ""}" data-addon-id="${a.id}">
-            <div class="addon-chip-title">${a.titulo}</div>
-            <div class="addon-chip-desc">${a.resumen}</div>
-          </button>
-        `).join("");
-
-        const activeAddon = STUDIO_CONFIG.complementos.find(a => a.id === selectedId) || list[0];
-        if (activeAddon) renderPreview(activeAddon);
-      }
-
-      document.getElementById("addonFilterBar").addEventListener("click", (e) => {
-        const btn = e.target.closest("[data-addon-cat]");
-        if (!btn) return;
-        document.querySelectorAll("[data-addon-cat]").forEach(b => b.classList.remove("active"));
-        btn.classList.add("active");
-        currentCat = btn.dataset.addonCat;
-        renderGrid();
-      });
-
-      grid.addEventListener("click", (e) => {
-        const card = e.target.closest("[data-addon-id]");
-        if (!card) return;
-        selectedId = card.dataset.addonId;
-        renderGrid();
-      });
-
-      renderGrid();
-    }
-
-    // Beneficios y Pasos
-    function initBenefitsAndSteps() {
-      const benefitsEl = document.getElementById("benefitsGrid");
-      const stepsEl = document.getElementById("stepsGrid");
-
-      if (benefitsEl) {
-        benefitsEl.innerHTML = STUDIO_CONFIG.beneficios.map(b => `
-          <article class="benefit-card">
-            <div class="benefit-icon">${BENEFIT_ICONS[b.icono] || BENEFIT_ICONS.estrella}</div>
-            <h3 class="benefit-title">${b.titulo}</h3>
-            <p class="benefit-desc">${b.desc}</p>
-          </article>
-        `).join("");
-      }
-
-      if (stepsEl) {
-        stepsEl.innerHTML = STUDIO_CONFIG.pasos.map(s => `
-          <article class="step-card">
-            <span class="step-num">${s.num}</span>
-            <h3 class="step-title">${s.titulo}</h3>
-            <p class="step-desc">${s.desc}</p>
-          </article>
-        `).join("");
-      }
-    }
-
-    // Cotizador Rápido Interactivo
-    function initQuoteCalculator() {
-      const selectFormato = document.getElementById("qFormato");
-      const selectEvento = document.getElementById("qEvento");
-      const inputFecha = document.getElementById("qFecha");
-      const inputNombre = document.getElementById("qNombre");
-      const elPrecio = document.getElementById("qPrecio");
-      const elResumen = document.getElementById("qResumen");
-      const elFeedback = document.getElementById("quoteFeedback");
-
-      selectFormato.innerHTML = STUDIO_CONFIG.paquetes.map(p =>
-        `<option value="${p.id}" ${p.destacado ? "selected" : ""}>${p.nombre} ($${p.precio} ${p.moneda})</option>`
+      $("addonFilterBar").innerHTML = add.filters.map(f =>
+        `<button class="filter-btn ${f.id === appState.addonCat ? "active" : ""}" type="button" data-addon-cat="${f.id}">${f.label}</button>`
       ).join("");
 
-      function updateSummary() {
-        const pkg = STUDIO_CONFIG.paquetes.find(p => p.id === selectFormato.value) || STUDIO_CONFIG.paquetes[1];
-        const evento = selectEvento.value;
-        const fecha = inputFecha.value.trim() || "Fecha por definir";
-        elPrecio.textContent = `$${pkg.precio} ${pkg.moneda}`;
-        elResumen.textContent = `${evento} · Formato ${pkg.nombre} · ${fecha} · Pago único.`;
+      const list = appState.addonCat === "todos"
+        ? add.items
+        : add.items.filter(a => a.categoria === appState.addonCat);
+
+      if (!list.some(a => a.id === appState.addonId) && list.length) {
+        appState.addonId = list[0].id;
       }
 
-      selectFormato.addEventListener("change", updateSummary);
-      selectEvento.addEventListener("change", updateSummary);
-      inputFecha.addEventListener("input", updateSummary);
-      updateSummary();
-
-      document.getElementById("quoteForm").addEventListener("submit", (e) => {
-        e.preventDefault();
-        const pkg = STUDIO_CONFIG.paquetes.find(p => p.id === selectFormato.value) || STUDIO_CONFIG.paquetes[1];
-        const nombre = inputNombre.value.trim();
-        const evento = selectEvento.value;
-        const fecha = inputFecha.value.trim() || "Aún por definir";
-
-        const msg = [
-          `¡Hola ${STUDIO_CONFIG.marca.nombre}! Quiero cotizar mi invitación digital:`,
-          `• Nombre: ${nombre}`,
-          `• Evento: ${evento}`,
-          `• Formato: ${pkg.nombre} ($${pkg.precio} ${pkg.moneda})`,
-          `• Fecha aproximada: ${fecha}`
-        ].join("\n");
-
-        elFeedback.textContent = `¡Listo, ${nombre}! Abriendo WhatsApp con tu cotización...`;
-        elFeedback.classList.add("show");
-        window.open(buildWaLink(msg), "_blank", "noopener,noreferrer");
-      });
-    }
-
-    // Preguntas Frecuentes (Acordeón)
-    function initFaqs() {
-      const list = document.getElementById("faqList");
-      list.innerHTML = STUDIO_CONFIG.faqs.map((f, idx) => `
-        <div class="faq-item ${idx === 0 ? "open" : ""}">
-          <button class="faq-trigger" type="button" aria-expanded="${idx === 0}">
-            <span>${f.pregunta}</span>
-            <span class="faq-icon">+</span>
-          </button>
-          <div class="faq-panel">${f.respuesta}</div>
-        </div>
+      $("addonGrid").innerHTML = list.map(a => `
+        <button type="button" class="addon-chip ${a.id === appState.addonId ? "active" : ""}" data-addon-id="${a.id}">
+          <div class="addon-chip-title">${a.titulo}</div>
+          <div class="addon-chip-desc">${a.resumen}</div>
+        </button>
       `).join("");
 
-      list.addEventListener("click", (e) => {
+      const active = add.items.find(a => a.id === appState.addonId) || list[0];
+      if (active) {
+        $("addonPreviewCard").innerHTML = `
+          <span class="addon-preview-kicker">${active.previewKicker}</span>
+          <h3 class="addon-preview-heading">${active.previewTitulo}</h3>
+          <div class="addon-preview-content">${active.previewHtml}</div>
+        `;
+        $("addonWaBtn").href = buildWaLink(add.waMsg(active));
+      }
+    }
+
+    function renderBenefitsAndSteps() {
+      const b = L().benefits;
+      $("benEyebrow").textContent = b.eyebrow;
+      $("benTitle").textContent = b.title;
+      $("benSubtitle").textContent = b.subtitle;
+      $("benefitsGrid").innerHTML = b.items.map(item => `
+        <article class="benefit-card">
+          <div class="benefit-icon">${BENEFIT_ICONS[item.icono] || BENEFIT_ICONS.estrella}</div>
+          <h3 class="benefit-title">${item.titulo}</h3>
+          <p class="benefit-desc">${item.desc}</p>
+        </article>
+      `).join("");
+
+      const p = L().process;
+      $("procEyebrow").textContent = p.eyebrow;
+      $("procTitle").textContent = p.title;
+      $("procSubtitle").textContent = p.subtitle;
+      $("stepsGrid").innerHTML = p.items.map(s => `
+        <article class="step-card">
+          <span class="step-num">${s.num}</span>
+          <h3 class="step-title">${s.titulo}</h3>
+          <p class="step-desc">${s.desc}</p>
+        </article>
+      `).join("");
+    }
+
+    function updateQuoteSummary() {
+      const q = L().quote;
+      const pkg = L().packages.items.find(x => x.id === $("qFormato").value) || L().packages.items[2];
+      const evento = $("qEvento").value;
+      const idioma = $("qIdioma").value;
+      const pais = $("qPais").value;
+      const fecha = $("qFecha").value.trim() || q.noDate;
+
+      $("qResumen").textContent = `${evento} · ${pkg.nombre} · ${idioma} · ${fecha}`;
+      $("qResumenSub").textContent = `${pais} — ${q.summarySub}`;
+    }
+
+    function renderQuoteForm() {
+      const q = L().quote;
+      const pkgs = L().packages.items;
+
+      $("quoteEyebrow").textContent = q.eyebrow;
+      $("quoteTitle").textContent = q.title;
+      $("quoteSubtitle").textContent = q.subtitle;
+      $("qLblEvento").textContent = q.lblEvento;
+      $("qLblFormato").textContent = q.lblFormato;
+      $("qLblIdioma").textContent = q.lblIdioma;
+      $("qLblPais").textContent = q.lblPais;
+      $("qLblFecha").textContent = q.lblFecha;
+      $("qFecha").placeholder = q.phFecha;
+      $("qLblNombre").textContent = q.lblNombre;
+      $("qNombre").placeholder = q.phNombre;
+      $("qSummaryLabel").textContent = q.summaryLabel;
+      $("qSummaryBadge").textContent = q.summaryBadge;
+      $("qSubmitBtn").textContent = q.submitBtn;
+
+      $("qEvento").innerHTML = q.eventos.map(ev => `<option value="${ev}">${ev}</option>`).join("");
+      $("qFormato").innerHTML = pkgs.map(p => `<option value="${p.id}" ${p.destacado ? "selected" : ""}>${p.nombre}</option>`).join("");
+      $("qIdioma").innerHTML = q.idiomas.map(id => `<option value="${id}">${id}</option>`).join("");
+      $("qPais").innerHTML = q.paises.map(pa => `<option value="${pa}">${pa}</option>`).join("");
+
+      updateQuoteSummary();
+    }
+
+    function renderFaqs() {
+      const f = L().faq;
+      $("faqEyebrow").textContent = f.eyebrow;
+      $("faqTitle").textContent = f.title;
+      $("faqList").innerHTML = f.items.map((item, idx) => `
+        <div class="faq-item ${idx === 0 ? "open" : ""}">
+          <button class="faq-trigger" type="button" aria-expanded="${idx === 0}">
+            <span>${item.pregunta}</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-panel">${item.respuesta}</div>
+        </div>
+      `).join("");
+    }
+
+    function renderSocials() {
+      const socialSvg = {
+        instagram: '<svg viewBox="0 0 24 24"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2zm-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6zm9.65 1.5a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/></svg>',
+        facebook: '<svg viewBox="0 0 24 24"><path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z"/></svg>',
+        tiktok: '<svg viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>'
+      };
+      $("socialRow").innerHTML = Object.entries(STUDIO_CONFIG.redes)
+        .filter(([, url]) => url && url.trim() !== "")
+        .map(([net, url]) => `<a class="social-btn" href="${url}" target="_blank" rel="noopener noreferrer" aria-label="${net}">${socialSvg[net]}</a>`)
+        .join("");
+    }
+
+    function renderAll() {
+      renderStaticAndHero();
+      renderHeroPhone();
+      renderCustomizer();
+      renderCatalog();
+      renderPackages();
+      renderAddons();
+      renderBenefitsAndSteps();
+      renderQuoteForm();
+      renderFaqs();
+    }
+
+    function bindEvents() {
+      document.querySelectorAll("[data-lang]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const next = btn.dataset.lang;
+          if (next && next !== appState.lang) {
+            appState.lang = next;
+            renderAll();
+          }
+        });
+      });
+
+      const toggle = $("menuToggle");
+      const drawer = $("mobileDrawer");
+      toggle.addEventListener("click", () => drawer.classList.toggle("open"));
+      drawer.addEventListener("click", (e) => {
+        if (e.target.tagName === "A") drawer.classList.remove("open");
+      });
+
+      $("heroPhoneTabs").addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-slide]");
+        if (!btn) return;
+        appState.heroSlide = Number(btn.dataset.slide);
+        renderHeroPhone();
+      });
+      $("heroPhonePrev").addEventListener("click", () => { appState.heroSlide--; renderHeroPhone(); });
+      $("heroPhoneNext").addEventListener("click", () => { appState.heroSlide++; renderHeroPhone(); });
+
+      $("custEventBtns").addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-ev]");
+        if (!btn) return;
+        appState.custEventId = btn.dataset.ev;
+        renderCustomizer();
+      });
+      $("custPaletteBtns").addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-pal]");
+        if (!btn) return;
+        appState.custPaletteId = btn.dataset.pal;
+        renderCustomizer();
+      });
+      $("custBtnColorBtns").addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-btn]");
+        if (!btn) return;
+        appState.custBtnId = btn.dataset.btn;
+        renderCustomizer();
+      });
+      $("custFontBtns").addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-font]");
+        if (!btn) return;
+        appState.custFontId = btn.dataset.font;
+        renderCustomizer();
+      });
+
+      $("filterBar").addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-filter]");
+        if (!btn) return;
+        appState.catFilter = btn.dataset.filter;
+        renderCatalog();
+      });
+
+      $("addonFilterBar").addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-addon-cat]");
+        if (!btn) return;
+        appState.addonCat = btn.dataset.addonCat;
+        renderAddons();
+      });
+      $("addonGrid").addEventListener("click", (e) => {
+        const card = e.target.closest("[data-addon-id]");
+        if (!card) return;
+        appState.addonId = card.dataset.addonId;
+        renderAddons();
+      });
+
+      ["qEvento", "qFormato", "qIdioma", "qPais"].forEach(id => {
+        $(id).addEventListener("change", updateQuoteSummary);
+      });
+      $("qFecha").addEventListener("input", updateQuoteSummary);
+      $("quoteForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const q = L().quote;
+        const pkg = L().packages.items.find(x => x.id === $("qFormato").value) || L().packages.items[2];
+        const nombre = $("qNombre").value.trim();
+        if (!nombre) return;
+
+        const msg = q.waMsg({
+          nombre,
+          evento: $("qEvento").value,
+          paquete: pkg.nombre,
+          idioma: $("qIdioma").value,
+          pais: $("qPais").value,
+          fecha: $("qFecha").value.trim() || q.noDate
+        });
+
+        const fb = $("quoteFeedback");
+        fb.textContent = q.feedback(nombre);
+        fb.classList.add("show");
+        window.open(buildWaLink(msg), "_blank", "noopener,noreferrer");
+      });
+
+      $("faqList").addEventListener("click", (e) => {
         const btn = e.target.closest(".faq-trigger");
         if (!btn) return;
         const item = btn.parentElement;
         const isOpen = item.classList.contains("open");
-        list.querySelectorAll(".faq-item").forEach(el => {
+        $("faqList").querySelectorAll(".faq-item").forEach(el => {
           el.classList.remove("open");
           el.querySelector(".faq-trigger").setAttribute("aria-expanded", "false");
         });
@@ -2913,31 +3465,6 @@
           item.classList.add("open");
           btn.setAttribute("aria-expanded", "true");
         }
-      });
-    }
-
-    // Redes sociales en Footer
-    function initSocials() {
-      const socialSvg = {
-        instagram: '<svg viewBox="0 0 24 24"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2zm-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6zm9.65 1.5a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/></svg>',
-        facebook: '<svg viewBox="0 0 24 24"><path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z"/></svg>',
-        tiktok: '<svg viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>'
-      };
-
-      const row = document.getElementById("socialRow");
-      row.innerHTML = Object.entries(STUDIO_CONFIG.redes)
-        .filter(([, url]) => url && url.trim() !== "")
-        .map(([net, url]) => `<a class="social-btn" href="${url}" target="_blank" rel="noopener noreferrer" aria-label="${net}">${socialSvg[net]}</a>`)
-        .join("");
-    }
-
-    // Menú móvil y animaciones al hacer scroll
-    function initUI() {
-      const toggle = document.getElementById("menuToggle");
-      const drawer = document.getElementById("mobileDrawer");
-      toggle.addEventListener("click", () => drawer.classList.toggle("open"));
-      drawer.addEventListener("click", (e) => {
-        if (e.target.tagName === "A") drawer.classList.remove("open");
       });
 
       const observer = new IntersectionObserver((entries) => {
@@ -2947,22 +3474,20 @@
             observer.unobserve(entry.target);
           }
         });
-      }, { threshold: 0.1 });
-
+      }, { threshold: 0.08 });
       document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
     }
 
-    initBrandAndHero();
-    initHeroPhone();
-    initCustomizer();
-    initCatalog();
-    initPricing();
-    initAddons();
-    initBenefitsAndSteps();
-    initQuoteCalculator();
-    initFaqs();
-    initSocials();
-    initUI();
+    try {
+      const p = new URLSearchParams(window.location.search);
+      if ((p.get("lang") || "").toLowerCase() === "en") appState.lang = "en";
+    } catch (_) {}
+
+    renderEmblem("navEmblem");
+    renderEmblem("footerEmblem");
+    renderSocials();
+    renderAll();
+    bindEvents();
   </script>
 </body>
 </html>
