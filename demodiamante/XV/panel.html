@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>Panel de Anfitriones · E-Vite Studio</title>
+  <title>Panel de Anfitriones · XV Años de Valentina</title>
   <link id="favicon-link" rel="icon" type="image/png" href="">
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
@@ -12,14 +12,15 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-page: #F6F2EC;
-      --bg-shell: #FBF9F6;
+      --bg-page: #F5F1FA;
+      --bg-shell: #FBF9FD;
       --bg-card: #FFFFFF;
-      --ink: #231F1D;
-      --muted: #726860;
-      --accent:#7B5EA7;
+      --ink: #2B2233;
+      --muted: #6D6278;
+      --accent: #7B5EA7;
+      --accent-dark: #563D7C;
       --accent-soft: #F3EDF9;
-      --border: #E8E0D4;
+      --border: #E5DCF0;
       --ok: #2D6A4F;
       --ok-bg: #EBF5F0;
       --warn: #A66E29;
@@ -51,7 +52,7 @@
       position: relative;
       display: flex;
       flex-direction: column;
-      box-shadow: 0 0 50px rgba(35, 31, 29, 0.08);
+      box-shadow: 0 0 50px rgba(43, 34, 51, 0.08);
     }
 
     .stat-grid {
@@ -113,43 +114,43 @@
 <body>
 
   <div id="toast"
-    class="fixed top-5 left-1/2 -translate-x-1/2 z-[120] hidden max-w-[92vw] px-4 py-2.5 rounded-full bg-[#231F1D] text-[#FAF8F5] text-xs font-medium shadow-xl border border-[#9C7D4C]/40 whitespace-nowrap">
+    class="fixed top-5 left-1/2 -translate-x-1/2 z-[120] hidden max-w-[92vw] px-4 py-2.5 rounded-full bg-[#2B2233] text-[#FBF9FD] text-xs font-medium shadow-xl border border-[#7B5EA7]/40 whitespace-nowrap">
   </div>
 
   <div id="pin-screen" class="app-frame items-center justify-center px-7 py-10 text-center">
     <div class="w-full max-w-xs">
-      <div id="pin-logo-box" class="w-16 h-16 rounded-2xl mx-auto mb-5 flex items-center justify-center border border-[#E8E0D4] bg-white shadow-sm overflow-hidden">
+      <div id="pin-logo-box" class="w-16 h-16 rounded-2xl mx-auto mb-5 flex items-center justify-center border border-[#E5DCF0] bg-white shadow-sm overflow-hidden">
         <img id="pin-logo-img" src="" alt="Logo del evento" class="hidden w-full h-full object-contain">
-        <span id="pin-logo-monogram" class="font-editorial text-2xl font-semibold text-[#9C7D4C]">✦</span>
+        <span id="pin-logo-monogram" class="font-editorial text-2xl font-semibold text-[#7B5EA7]">V</span>
       </div>
 
-      <p class="text-[10px] uppercase tracking-[0.28em] font-semibold text-[#9C7D4C] mb-1.5">Panel de Anfitriones</p>
-      <h1 id="pin-event-title" class="font-editorial text-3xl font-semibold text-[#231F1D] leading-tight mb-1"></h1>
-      <p id="pin-event-date" class="text-xs text-[#726860] mb-7"></p>
+      <p class="text-[10px] uppercase tracking-[0.28em] font-semibold text-[#7B5EA7] mb-1.5">Panel de Anfitriones</p>
+      <h1 id="pin-event-title" class="font-editorial text-3xl font-semibold text-[#2B2233] leading-tight mb-1"></h1>
+      <p id="pin-event-date" class="text-xs text-[#6D6278] mb-7"></p>
 
-      <form id="pin-form" class="bg-white rounded-2xl border border-[#E8E0D4] p-5 shadow-sm space-y-4">
+      <form id="pin-form" class="bg-white rounded-2xl border border-[#E5DCF0] p-5 shadow-sm space-y-4">
         <div class="text-left">
-          <label for="pin-input" class="block text-[11px] font-semibold uppercase tracking-[0.14em] text-[#726860] mb-1.5">
+          <label for="pin-input" class="block text-[11px] font-semibold uppercase tracking-[0.14em] text-[#6D6278] mb-1.5">
             Ingresa tu PIN de acceso
           </label>
           <input id="pin-input" type="password" inputmode="numeric" maxlength="10" autocomplete="off"
             placeholder="••••"
-            class="w-full px-4 py-3 text-center text-xl tracking-[0.45em] font-semibold rounded-xl border border-[#E8E0D4] bg-[#FBF9F6] focus:outline-none focus:border-[#9C7D4C]">
+            class="w-full px-4 py-3 text-center text-xl tracking-[0.45em] font-semibold rounded-xl border border-[#E5DCF0] bg-[#FBF9FD] focus:outline-none focus:border-[#7B5EA7]">
         </div>
 
         <p id="pin-error" class="hidden text-xs text-[#9B3636] font-medium"></p>
 
         <button id="pin-submit" type="submit"
-          class="w-full py-3 rounded-xl bg-[#231F1D] text-[#FAF8F5] text-xs uppercase tracking-[0.18em] font-semibold hover:bg-[#38322E] transition">
+          class="w-full py-3 rounded-xl bg-[#2B2233] text-[#FBF9FD] text-xs uppercase tracking-[0.18em] font-semibold hover:bg-[#563D7C] transition">
           Entrar al Panel
         </button>
 
-        <p id="pin-demo-hint" class="text-[11px] text-[#726860] pt-1">
-          PIN de prueba: <span class="font-mono font-semibold text-[#9C7D4C]">1234</span>
+        <p id="pin-demo-hint" class="text-[11px] text-[#6D6278] pt-1">
+          PIN de prueba: <span class="font-mono font-semibold text-[#7B5EA7]">1234</span>
         </p>
       </form>
 
-      <p class="mt-6 text-[10px] uppercase tracking-[0.22em] text-[#9A8F85]">
+      <p class="mt-6 text-[10px] uppercase tracking-[0.22em] text-[#8E829B]">
         E-Vite Studio · Gestión en Tiempo Real
       </p>
     </div>
@@ -157,23 +158,23 @@
 
   <div id="app-shell" class="app-frame hidden">
 
-    <header class="sticky top-0 z-30 bg-[#FBF9F6]/95 backdrop-blur-md border-b border-[#E8E0D4] px-5 pt-4 pb-3.5 no-print">
+    <header class="sticky top-0 z-30 bg-[#FBF9FD]/95 backdrop-blur-md border-b border-[#E5DCF0] px-5 pt-4 pb-3.5 no-print">
       <div class="flex items-start justify-between gap-3">
         <div class="min-w-0">
-          <h1 id="header-event-title" class="font-editorial text-[24px] font-semibold leading-tight text-[#231F1D] truncate"></h1>
-          <p id="header-event-date" class="text-[12px] text-[#726860] mt-0.5"></p>
-          <p id="header-org-line" class="text-[11px] text-[#726860] mt-0.5 truncate"></p>
+          <h1 id="header-event-title" class="font-editorial text-[24px] font-semibold leading-tight text-[#2B2233] truncate"></h1>
+          <p id="header-event-date" class="text-[12px] text-[#6D6278] mt-0.5"></p>
+          <p id="header-org-line" class="text-[11px] text-[#6D6278] mt-0.5 truncate"></p>
         </div>
 
         <div class="flex items-center gap-1.5 shrink-0 pt-0.5">
           <button id="btn-sync" type="button" title="Actualizar datos ahora"
-            class="w-9 h-9 rounded-xl border border-[#E8E0D4] bg-white text-[#231F1D] hover:bg-[#F3ECE0] flex items-center justify-center transition">
+            class="w-9 h-9 rounded-xl border border-[#E5DCF0] bg-white text-[#2B2233] hover:bg-[#F3EDF9] flex items-center justify-center transition">
             <svg id="sync-icon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
             </svg>
           </button>
           <button id="btn-logout" type="button"
-            class="px-3 h-9 rounded-xl border border-[#E8E0D4] bg-white text-xs font-medium text-[#231F1D] hover:bg-[#F3ECE0] transition">
+            class="px-3 h-9 rounded-xl border border-[#E5DCF0] bg-white text-xs font-medium text-[#2B2233] hover:bg-[#F3EDF9] transition">
             Salir
           </button>
         </div>
@@ -189,23 +190,23 @@
 
       <section id="view-resumen" class="panel-view space-y-5">
         <div>
-          <div class="flex items-center gap-2 text-[10px] uppercase tracking-[0.24em] font-semibold text-[#726860] mb-1">
-            <span class="w-3.5 h-[1px] bg-[#9C7D4C]"></span>
+          <div class="flex items-center gap-2 text-[10px] uppercase tracking-[0.24em] font-semibold text-[#6D6278] mb-1">
+            <span class="w-3.5 h-[1px] bg-[#7B5EA7]"></span>
             Tu evento de un vistazo
           </div>
-          <h2 class="font-editorial text-[34px] font-semibold leading-none text-[#231F1D] mb-1.5">Resumen</h2>
-          <p class="text-xs text-[#726860]">Se actualiza automáticamente cada vez que un invitado confirma.</p>
+          <h2 class="font-editorial text-[34px] font-semibold leading-none text-[#2B2233] mb-1.5">Resumen</h2>
+          <p class="text-xs text-[#6D6278]">Se actualiza automáticamente cada vez que un invitado confirma.</p>
         </div>
 
-        <div class="flex flex-wrap items-center gap-4 text-xs font-medium text-[#231F1D] pt-1">
-          <button id="btn-backup-day" type="button" class="inline-flex items-center gap-1.5 hover:text-[#9C7D4C] transition">
-            <svg class="w-4 h-4 text-[#726860]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+        <div class="flex flex-wrap items-center gap-4 text-xs font-medium text-[#2B2233] pt-1">
+          <button id="btn-backup-day" type="button" class="inline-flex items-center gap-1.5 hover:text-[#7B5EA7] transition">
+            <svg class="w-4 h-4 text-[#6D6278]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5 5-5M12 15V3"/>
             </svg>
             Respaldo del día
           </button>
-          <button id="btn-report-event" type="button" class="inline-flex items-center gap-1.5 hover:text-[#9C7D4C] transition">
-            <svg class="w-4 h-4 text-[#726860]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <button id="btn-report-event" type="button" class="inline-flex items-center gap-1.5 hover:text-[#7B5EA7] transition">
+            <svg class="w-4 h-4 text-[#6D6278]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
             </svg>
             Reporte del evento
@@ -214,65 +215,65 @@
 
         <div class="stat-grid shadow-sm">
           <div class="stat-cell">
-            <span class="text-[10px] uppercase tracking-[0.16em] font-semibold text-[#726860]">Confirmados</span>
+            <span class="text-[10px] uppercase tracking-[0.16em] font-semibold text-[#6D6278]">Confirmados</span>
             <div>
-              <div id="stat-confirmed-passes" class="text-3xl font-light tracking-tight text-[#231F1D]">0</div>
-              <div id="stat-total-passes" class="text-[11px] text-[#726860] mt-0.5">de 0 pases</div>
+              <div id="stat-confirmed-passes" class="text-3xl font-light tracking-tight text-[#2B2233]">0</div>
+              <div id="stat-total-passes" class="text-[11px] text-[#6D6278] mt-0.5">de 0 pases</div>
             </div>
           </div>
 
           <div class="stat-cell">
-            <span class="text-[10px] uppercase tracking-[0.16em] font-semibold text-[#726860]">Sin responder</span>
+            <span class="text-[10px] uppercase tracking-[0.16em] font-semibold text-[#6D6278]">Sin responder</span>
             <div>
               <div id="stat-pending-inv" class="text-3xl font-light tracking-tight text-[#A66E29]">0</div>
-              <div class="text-[11px] text-[#726860] mt-0.5">invitaciones</div>
+              <div class="text-[11px] text-[#6D6278] mt-0.5">invitaciones</div>
             </div>
           </div>
 
           <div class="stat-cell">
-            <span class="text-[10px] uppercase tracking-[0.16em] font-semibold text-[#726860]">No asisten</span>
+            <span class="text-[10px] uppercase tracking-[0.16em] font-semibold text-[#6D6278]">No asisten</span>
             <div>
-              <div id="stat-declined-inv" class="text-3xl font-light tracking-tight text-[#231F1D]">0</div>
-              <div class="text-[11px] text-[#726860] mt-0.5">invitaciones</div>
+              <div id="stat-declined-inv" class="text-3xl font-light tracking-tight text-[#2B2233]">0</div>
+              <div class="text-[11px] text-[#6D6278] mt-0.5">invitaciones</div>
             </div>
           </div>
 
           <div class="stat-cell">
-            <span class="text-[10px] uppercase tracking-[0.16em] font-semibold text-[#726860]">Respondió</span>
+            <span class="text-[10px] uppercase tracking-[0.16em] font-semibold text-[#6D6278]">Respondió</span>
             <div>
-              <div id="stat-response-pct" class="text-3xl font-light tracking-tight text-[#231F1D]">0 %</div>
-              <div id="stat-responded-ratio" class="text-[11px] text-[#726860] mt-0.5">0 de 0 invitaciones</div>
+              <div id="stat-response-pct" class="text-3xl font-light tracking-tight text-[#2B2233]">0 %</div>
+              <div id="stat-responded-ratio" class="text-[11px] text-[#6D6278] mt-0.5">0 de 0 invitaciones</div>
             </div>
           </div>
 
           <div class="stat-cell">
-            <span class="text-[10px] uppercase tracking-[0.16em] font-semibold text-[#726860]">Enviadas</span>
+            <span class="text-[10px] uppercase tracking-[0.16em] font-semibold text-[#6D6278]">Enviadas</span>
             <div>
-              <div id="stat-sent-inv" class="text-3xl font-light tracking-tight text-[#231F1D]">0</div>
-              <div id="stat-sent-total" class="text-[11px] text-[#726860] mt-0.5">de 0 por WhatsApp</div>
+              <div id="stat-sent-inv" class="text-3xl font-light tracking-tight text-[#2B2233]">0</div>
+              <div id="stat-sent-total" class="text-[11px] text-[#6D6278] mt-0.5">de 0 por WhatsApp</div>
             </div>
           </div>
 
           <div class="stat-cell">
-            <span class="text-[10px] uppercase tracking-[0.16em] font-semibold text-[#726860]">Faltan</span>
+            <span class="text-[10px] uppercase tracking-[0.16em] font-semibold text-[#6D6278]">Faltan</span>
             <div>
-              <div id="stat-days-left" class="text-3xl font-light tracking-tight text-[#231F1D]">0</div>
-              <div id="stat-days-label" class="text-[11px] text-[#726860] mt-0.5">días</div>
+              <div id="stat-days-left" class="text-3xl font-light tracking-tight text-[#2B2233]">0</div>
+              <div id="stat-days-label" class="text-[11px] text-[#6D6278] mt-0.5">días</div>
             </div>
           </div>
         </div>
 
-        <div class="bg-white rounded-2xl border border-[#E8E0D4] p-4 shadow-sm">
+        <div class="bg-white rounded-2xl border border-[#E5DCF0] p-4 shadow-sm">
           <div class="flex items-center justify-between text-xs mb-2">
-            <span class="font-medium text-[#231F1D]">Avance de pases confirmados</span>
-            <span id="progress-passes-label" class="font-semibold text-[#9C7D4C]">0%</span>
+            <span class="font-medium text-[#2B2233]">Avance de pases confirmados</span>
+            <span id="progress-passes-label" class="font-semibold text-[#7B5EA7]">0%</span>
           </div>
-          <div class="w-full h-2 rounded-full bg-[#F3ECE0] overflow-hidden">
-            <div id="progress-passes-bar" class="h-full rounded-full bg-[#9C7D4C] transition-all duration-500" style="width: 0%;"></div>
+          <div class="w-full h-2 rounded-full bg-[#F3EDF9] overflow-hidden">
+            <div id="progress-passes-bar" class="h-full rounded-full bg-[#7B5EA7] transition-all duration-500" style="width: 0%;"></div>
           </div>
-          <div class="flex items-center justify-between text-[11px] text-[#726860] mt-2.5">
+          <div class="flex items-center justify-between text-[11px] text-[#6D6278] mt-2.5">
             <span id="stat-checked-in-summary">Check-in en puerta: 0 ingresos</span>
-            <button id="btn-quick-checkin" type="button" class="font-semibold text-[#9C7D4C] hover:underline">
+            <button id="btn-quick-checkin" type="button" class="font-semibold text-[#7B5EA7] hover:underline">
               Abrir Escáner QR →
             </button>
           </div>
@@ -280,8 +281,8 @@
 
         <div class="space-y-2.5">
           <div class="flex items-center justify-between">
-            <h3 class="text-xs font-semibold uppercase tracking-[0.16em] text-[#726860]">Actividad reciente</h3>
-            <button type="button" data-jump-view="invitados" class="text-xs font-medium text-[#9C7D4C] hover:underline">Ver todos</button>
+            <h3 class="text-xs font-semibold uppercase tracking-[0.16em] text-[#6D6278]">Actividad reciente</h3>
+            <button type="button" data-jump-view="invitados" class="text-xs font-medium text-[#7B5EA7] hover:underline">Ver todos</button>
           </div>
           <div id="recent-activity-list" class="space-y-2"></div>
         </div>
@@ -290,29 +291,29 @@
       <section id="view-invitados" class="panel-view hidden space-y-4">
         <div class="flex items-end justify-between gap-2">
           <div>
-            <p class="text-[10px] uppercase tracking-[0.22em] font-semibold text-[#726860]">Control de pases</p>
-            <h2 class="font-editorial text-3xl font-semibold leading-tight text-[#231F1D]">Invitados</h2>
+            <p class="text-[10px] uppercase tracking-[0.22em] font-semibold text-[#6D6278]">Control de pases</p>
+            <h2 class="font-editorial text-3xl font-semibold leading-tight text-[#2B2233]">Invitados</h2>
           </div>
           <button id="btn-open-add-guest" type="button"
-            class="px-3.5 py-2 rounded-xl bg-[#231F1D] text-white text-xs font-semibold hover:bg-[#3A3430] transition inline-flex items-center gap-1.5 shadow-sm">
+            class="px-3.5 py-2 rounded-xl bg-[#2B2233] text-white text-xs font-semibold hover:bg-[#563D7C] transition inline-flex items-center gap-1.5 shadow-sm">
             <span>＋</span> Agregar
           </button>
         </div>
 
         <div class="relative">
-          <svg class="w-4 h-4 text-[#8D8279] absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <svg class="w-4 h-4 text-[#8E829B] absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <circle cx="11" cy="11" r="8"/><path stroke-linecap="round" d="M21 21l-4.35-4.35"/>
           </svg>
           <input id="guest-search" type="search" placeholder="Buscar por nombre, código o mesa..."
-            class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white border border-[#E8E0D4] text-sm focus:outline-none focus:border-[#9C7D4C]">
+            class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white border border-[#E5DCF0] text-sm focus:outline-none focus:border-[#7B5EA7]">
         </div>
 
         <div class="flex gap-1.5 overflow-x-auto no-scrollbar pb-1">
-          <button type="button" data-filter="todos" class="filter-chip chip-active shrink-0 px-3 py-1.5 rounded-full text-xs font-medium border border-[#E8E0D4] bg-white text-[#726860]">Todos</button>
-          <button type="button" data-filter="Confirmado" class="filter-chip shrink-0 px-3 py-1.5 rounded-full text-xs font-medium border border-[#E8E0D4] bg-white text-[#726860]">Confirmados</button>
-          <button type="button" data-filter="Pendiente" class="filter-chip shrink-0 px-3 py-1.5 rounded-full text-xs font-medium border border-[#E8E0D4] bg-white text-[#726860]">Pendientes</button>
-          <button type="button" data-filter="No asiste" class="filter-chip shrink-0 px-3 py-1.5 rounded-full text-xs font-medium border border-[#E8E0D4] bg-white text-[#726860]">No asisten</button>
-          <button type="button" data-filter="sin-enviar" class="filter-chip shrink-0 px-3 py-1.5 rounded-full text-xs font-medium border border-[#E8E0D4] bg-white text-[#726860]">Sin enviar</button>
+          <button type="button" data-filter="todos" class="filter-chip chip-active shrink-0 px-3 py-1.5 rounded-full text-xs font-medium border border-[#E5DCF0] bg-white text-[#6D6278]">Todos</button>
+          <button type="button" data-filter="Confirmado" class="filter-chip shrink-0 px-3 py-1.5 rounded-full text-xs font-medium border border-[#E5DCF0] bg-white text-[#6D6278]">Confirmados</button>
+          <button type="button" data-filter="Pendiente" class="filter-chip shrink-0 px-3 py-1.5 rounded-full text-xs font-medium border border-[#E5DCF0] bg-white text-[#6D6278]">Pendientes</button>
+          <button type="button" data-filter="No asiste" class="filter-chip shrink-0 px-3 py-1.5 rounded-full text-xs font-medium border border-[#E5DCF0] bg-white text-[#6D6278]">No asisten</button>
+          <button type="button" data-filter="sin-enviar" class="filter-chip shrink-0 px-3 py-1.5 rounded-full text-xs font-medium border border-[#E5DCF0] bg-white text-[#6D6278]">Sin enviar</button>
         </div>
 
         <div id="guests-list" class="space-y-3"></div>
@@ -320,15 +321,15 @@
 
       <section id="view-mensajes" class="panel-view hidden space-y-4">
         <div>
-          <p class="text-[10px] uppercase tracking-[0.22em] font-semibold text-[#726860]">Buzón del evento</p>
-          <h2 class="font-editorial text-3xl font-semibold leading-tight text-[#231F1D]">Mensajes y Música</h2>
+          <p class="text-[10px] uppercase tracking-[0.22em] font-semibold text-[#6D6278]">Buzón del evento</p>
+          <h2 class="font-editorial text-3xl font-semibold leading-tight text-[#2B2233]">Mensajes y Música</h2>
         </div>
 
         <div class="flex gap-1.5 overflow-x-auto no-scrollbar">
-          <button type="button" data-msg-filter="todos" class="msg-chip chip-active shrink-0 px-3 py-1.5 rounded-full text-xs font-medium border border-[#E8E0D4] bg-white text-[#726860]">Todo</button>
-          <button type="button" data-msg-filter="mensajes" class="msg-chip shrink-0 px-3 py-1.5 rounded-full text-xs font-medium border border-[#E8E0D4] bg-white text-[#726860]">Buenos deseos</button>
-          <button type="button" data-msg-filter="canciones" class="msg-chip shrink-0 px-3 py-1.5 rounded-full text-xs font-medium border border-[#E8E0D4] bg-white text-[#726860]">♪ Canciones</button>
-          <button type="button" data-msg-filter="alergias" class="msg-chip shrink-0 px-3 py-1.5 rounded-full text-xs font-medium border border-[#E8E0D4] bg-white text-[#726860]">Alergias / Dietas</button>
+          <button type="button" data-msg-filter="todos" class="msg-chip chip-active shrink-0 px-3 py-1.5 rounded-full text-xs font-medium border border-[#E5DCF0] bg-white text-[#6D6278]">Todo</button>
+          <button type="button" data-msg-filter="mensajes" class="msg-chip shrink-0 px-3 py-1.5 rounded-full text-xs font-medium border border-[#E5DCF0] bg-white text-[#6D6278]">Buenos deseos</button>
+          <button type="button" data-msg-filter="canciones" class="msg-chip shrink-0 px-3 py-1.5 rounded-full text-xs font-medium border border-[#E5DCF0] bg-white text-[#6D6278]">♪ Canciones</button>
+          <button type="button" data-msg-filter="alergias" class="msg-chip shrink-0 px-3 py-1.5 rounded-full text-xs font-medium border border-[#E5DCF0] bg-white text-[#6D6278]">Alergias / Dietas</button>
         </div>
 
         <div id="messages-list" class="space-y-3"></div>
@@ -337,16 +338,16 @@
       <section id="view-mesas" class="panel-view hidden space-y-5">
         <div class="flex items-end justify-between gap-2">
           <div>
-            <p class="text-[10px] uppercase tracking-[0.22em] font-semibold text-[#726860]">Acomodo de invitados</p>
-            <h2 class="font-editorial text-3xl font-semibold leading-tight text-[#231F1D]">Mesas</h2>
+            <p class="text-[10px] uppercase tracking-[0.22em] font-semibold text-[#6D6278]">Acomodo de invitados</p>
+            <h2 class="font-editorial text-3xl font-semibold leading-tight text-[#2B2233]">Mesas</h2>
           </div>
-          <span id="tables-summary" class="text-xs font-medium text-[#9C7D4C] bg-[#F3ECE0] px-3 py-1 rounded-full"></span>
+          <span id="tables-summary" class="text-xs font-medium text-[#7B5EA7] bg-[#F3EDF9] px-3 py-1 rounded-full"></span>
         </div>
 
-        <div class="bg-white rounded-2xl border border-[#E8E0D4] p-4 shadow-sm space-y-3">
+        <div class="bg-white rounded-2xl border border-[#E5DCF0] p-4 shadow-sm space-y-3">
           <div class="flex items-center justify-between">
             <h3 class="text-xs font-semibold uppercase tracking-[0.14em] text-[#A66E29]">Confirmados sin mesa</h3>
-            <span id="unassigned-count" class="text-xs font-semibold text-[#726860]">0</span>
+            <span id="unassigned-count" class="text-xs font-semibold text-[#6D6278]">0</span>
           </div>
           <div id="unassigned-list" class="space-y-2"></div>
         </div>
@@ -356,69 +357,69 @@
 
       <section id="view-mas" class="panel-view hidden space-y-4">
         <div>
-          <p class="text-[10px] uppercase tracking-[0.22em] font-semibold text-[#726860]">Herramientas PRO</p>
-          <h2 class="font-editorial text-3xl font-semibold leading-tight text-[#231F1D]">Más opciones</h2>
+          <p class="text-[10px] uppercase tracking-[0.22em] font-semibold text-[#6D6278]">Herramientas PRO</p>
+          <h2 class="font-editorial text-3xl font-semibold leading-tight text-[#2B2233]">Más opciones</h2>
         </div>
 
         <button id="btn-open-scanner" type="button"
-          class="w-full text-left bg-[#231F1D] text-white rounded-2xl p-4 shadow-sm flex items-center justify-between gap-3 hover:bg-[#352F2C] transition">
+          class="w-full text-left bg-[#2B2233] text-white rounded-2xl p-4 shadow-sm flex items-center justify-between gap-3 hover:bg-[#3F2E52] transition">
           <div class="flex items-center gap-3.5">
-            <div class="w-11 h-11 rounded-xl bg-[#9C7D4C]/25 border border-[#9C7D4C]/50 flex items-center justify-center text-[#E7CFA2] shrink-0">
+            <div class="w-11 h-11 rounded-xl bg-[#7B5EA7]/30 border border-[#C5A059]/50 flex items-center justify-center text-[#E6CE9A] shrink-0">
               <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M3 7V5a2 2 0 012-2h2M17 3h2a2 2 0 012 2v2M21 17v2a2 2 0 01-2 2h-2M7 21H5a2 2 0 01-2-2v-2M7 12h10"/>
               </svg>
             </div>
             <div>
               <p class="text-sm font-semibold">Escáner QR de Recepción</p>
-              <p class="text-[11px] text-stone-300">Valida pases y mesa en la entrada del evento</p>
+              <p class="text-[11px] text-purple-200/80">Valida pases y mesa en la entrada del evento</p>
             </div>
           </div>
-          <span class="text-stone-400 text-lg">›</span>
+          <span class="text-purple-200/70 text-lg">›</span>
         </button>
 
-        <div class="bg-white rounded-2xl border border-[#E8E0D4] divide-y divide-[#E8E0D4] overflow-hidden shadow-sm">
-          <button id="btn-export-csv" type="button" class="w-full px-4 py-3.5 flex items-center justify-between hover:bg-[#FBF9F6] transition text-left">
+        <div class="bg-white rounded-2xl border border-[#E5DCF0] divide-y divide-[#E5DCF0] overflow-hidden shadow-sm">
+          <button id="btn-export-csv" type="button" class="w-full px-4 py-3.5 flex items-center justify-between hover:bg-[#FBF9FD] transition text-left">
             <div>
-              <p class="text-sm font-medium text-[#231F1D]">Exportar lista a Excel (.CSV)</p>
-              <p class="text-[11px] text-[#726860]">Descarga todos los invitados, pases, mesas y dietas</p>
+              <p class="text-sm font-medium text-[#2B2233]">Exportar lista a Excel (.CSV)</p>
+              <p class="text-[11px] text-[#6D6278]">Descarga todos los invitados, pases, mesas y dietas</p>
             </div>
-            <span class="text-xs font-semibold text-[#9C7D4C]">Descargar</span>
+            <span class="text-xs font-semibold text-[#7B5EA7]">Descargar</span>
           </button>
 
-          <button id="btn-open-report-more" type="button" class="w-full px-4 py-3.5 flex items-center justify-between hover:bg-[#FBF9F6] transition text-left">
+          <button id="btn-open-report-more" type="button" class="w-full px-4 py-3.5 flex items-center justify-between hover:bg-[#FBF9FD] transition text-left">
             <div>
-              <p class="text-sm font-medium text-[#231F1D]">Reporte ejecutivo imprimible</p>
-              <p class="text-[11px] text-[#726860]">Resumen listo para entregar al salón o banquete</p>
+              <p class="text-sm font-medium text-[#2B2233]">Reporte ejecutivo imprimible</p>
+              <p class="text-[11px] text-[#6D6278]">Resumen listo para entregar al salón o banquete</p>
             </div>
-            <span class="text-xs font-semibold text-[#9C7D4C]">Abrir</span>
+            <span class="text-xs font-semibold text-[#7B5EA7]">Abrir</span>
           </button>
 
-          <button id="btn-export-json" type="button" class="w-full px-4 py-3.5 flex items-center justify-between hover:bg-[#FBF9F6] transition text-left">
+          <button id="btn-export-json" type="button" class="w-full px-4 py-3.5 flex items-center justify-between hover:bg-[#FBF9FD] transition text-left">
             <div>
-              <p class="text-sm font-medium text-[#231F1D]">Respaldo del día (.JSON)</p>
-              <p class="text-[11px] text-[#726860]">Copia de seguridad completa de la base actual</p>
+              <p class="text-sm font-medium text-[#2B2233]">Respaldo del día (.JSON)</p>
+              <p class="text-[11px] text-[#6D6278]">Copia de seguridad completa de la base actual</p>
             </div>
-            <span class="text-xs font-semibold text-[#9C7D4C]">Guardar</span>
+            <span class="text-xs font-semibold text-[#7B5EA7]">Guardar</span>
           </button>
 
           <button id="btn-reset-demo" type="button" class="w-full px-4 py-3.5 flex items-center justify-between hover:bg-[#FCEEEE]/50 transition text-left">
             <div>
               <p class="text-sm font-medium text-[#9B3636]">Restablecer datos de prueba</p>
-              <p class="text-[11px] text-[#726860]">Reinicia los registros de ejemplo</p>
+              <p class="text-[11px] text-[#6D6278]">Reinicia los registros de ejemplo</p>
             </div>
             <span class="text-xs font-semibold text-[#9B3636]">Reiniciar</span>
           </button>
         </div>
 
-        <div class="bg-white rounded-2xl border border-[#E8E0D4] p-4 shadow-sm space-y-1.5">
-          <p class="text-xs font-semibold uppercase tracking-[0.14em] text-[#726860]">Estado del servicio</p>
-          <p id="connection-status-box" class="text-xs leading-relaxed text-[#231F1D]"></p>
+        <div class="bg-white rounded-2xl border border-[#E5DCF0] p-4 shadow-sm space-y-1.5">
+          <p class="text-xs font-semibold uppercase tracking-[0.14em] text-[#6D6278]">Estado del servicio</p>
+          <p id="connection-status-box" class="text-xs leading-relaxed text-[#2B2233]"></p>
         </div>
       </section>
 
     </main>
 
-    <nav class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[480px] z-30 bg-white/95 backdrop-blur-md border-t border-[#E8E0D4] px-2 pt-1.5 pb-2.5 grid grid-cols-5 no-print">
+    <nav class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[480px] z-30 bg-white/95 backdrop-blur-md border-t border-[#E5DCF0] px-2 pt-1.5 pb-2.5 grid grid-cols-5 no-print">
       <button type="button" data-view="resumen" class="nav-btn active flex flex-col items-center gap-0.5 py-1 relative">
         <span class="nav-indicator absolute -top-1.5 w-8 h-[2px] rounded-full"></span>
         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
@@ -462,54 +463,54 @@
   </div>
 
   <div id="guest-modal" class="fixed inset-0 z-50 hidden bg-black/50 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4 no-print">
-    <div class="bg-white w-full max-w-md rounded-t-3xl sm:rounded-3xl border border-[#E8E0D4] shadow-2xl overflow-hidden">
-      <div class="px-5 py-4 border-b border-[#E8E0D4] flex items-center justify-between">
-        <h3 id="gm-title" class="font-editorial text-2xl font-semibold text-[#231F1D]">Nuevo Invitado</h3>
-        <button id="gm-close-x" type="button" class="w-8 h-8 rounded-full hover:bg-[#F3ECE0] flex items-center justify-center text-[#726860]">✕</button>
+    <div class="bg-white w-full max-w-md rounded-t-3xl sm:rounded-3xl border border-[#E5DCF0] shadow-2xl overflow-hidden">
+      <div class="px-5 py-4 border-b border-[#E5DCF0] flex items-center justify-between">
+        <h3 id="gm-title" class="font-editorial text-2xl font-semibold text-[#2B2233]">Nuevo Invitado</h3>
+        <button id="gm-close-x" type="button" class="w-8 h-8 rounded-full hover:bg-[#F3EDF9] flex items-center justify-center text-[#6D6278]">✕</button>
       </div>
 
       <form id="guest-form" class="p-5 space-y-3.5 max-h-[80svh] overflow-y-auto">
         <input id="gm-id" type="hidden">
 
         <div>
-          <label for="gm-name" class="block text-[11px] font-semibold uppercase tracking-[0.12em] text-[#726860] mb-1">Nombre o Familia *</label>
+          <label for="gm-name" class="block text-[11px] font-semibold uppercase tracking-[0.12em] text-[#6D6278] mb-1">Nombre o Familia *</label>
           <input id="gm-name" type="text" required placeholder="Ej. Familia Pérez López"
-            class="w-full px-3.5 py-2.5 rounded-xl border border-[#E8E0D4] text-sm focus:outline-none focus:border-[#9C7D4C]">
+            class="w-full px-3.5 py-2.5 rounded-xl border border-[#E5DCF0] text-sm focus:outline-none focus:border-[#7B5EA7]">
         </div>
 
         <div class="grid grid-cols-2 gap-3">
           <div>
-            <label for="gm-phone" class="block text-[11px] font-semibold uppercase tracking-[0.12em] text-[#726860] mb-1">WhatsApp (10 o 13 díg.)</label>
+            <label for="gm-phone" class="block text-[11px] font-semibold uppercase tracking-[0.12em] text-[#6D6278] mb-1">WhatsApp (10 o 13 díg.)</label>
             <input id="gm-phone" type="tel" placeholder="5215512345678"
-              class="w-full px-3.5 py-2.5 rounded-xl border border-[#E8E0D4] text-sm focus:outline-none focus:border-[#9C7D4C]">
+              class="w-full px-3.5 py-2.5 rounded-xl border border-[#E5DCF0] text-sm focus:outline-none focus:border-[#7B5EA7]">
           </div>
           <div>
-            <label for="gm-passes" class="block text-[11px] font-semibold uppercase tracking-[0.12em] text-[#726860] mb-1">Pases asignados *</label>
+            <label for="gm-passes" class="block text-[11px] font-semibold uppercase tracking-[0.12em] text-[#6D6278] mb-1">Pases asignados *</label>
             <input id="gm-passes" type="number" min="1" max="20" value="2" required
-              class="w-full px-3.5 py-2.5 rounded-xl border border-[#E8E0D4] text-sm focus:outline-none focus:border-[#9C7D4C]">
+              class="w-full px-3.5 py-2.5 rounded-xl border border-[#E5DCF0] text-sm focus:outline-none focus:border-[#7B5EA7]">
           </div>
         </div>
 
         <div class="grid grid-cols-2 gap-3">
           <div>
-            <label for="gm-status" class="block text-[11px] font-semibold uppercase tracking-[0.12em] text-[#726860] mb-1">Estatus</label>
-            <select id="gm-status" class="w-full px-3 py-2.5 rounded-xl border border-[#E8E0D4] bg-white text-sm focus:outline-none focus:border-[#9C7D4C]">
+            <label for="gm-status" class="block text-[11px] font-semibold uppercase tracking-[0.12em] text-[#6D6278] mb-1">Estatus</label>
+            <select id="gm-status" class="w-full px-3 py-2.5 rounded-xl border border-[#E5DCF0] bg-white text-sm focus:outline-none focus:border-[#7B5EA7]">
               <option value="Pendiente">Pendiente</option>
               <option value="Confirmado">Confirmado</option>
               <option value="No asiste">No asiste</option>
             </select>
           </div>
           <div>
-            <label for="gm-confirmed" class="block text-[11px] font-semibold uppercase tracking-[0.12em] text-[#726860] mb-1">Pases confirmados</label>
+            <label for="gm-confirmed" class="block text-[11px] font-semibold uppercase tracking-[0.12em] text-[#6D6278] mb-1">Pases confirmados</label>
             <input id="gm-confirmed" type="number" min="0" max="20" value="0"
-              class="w-full px-3.5 py-2.5 rounded-xl border border-[#E8E0D4] text-sm focus:outline-none focus:border-[#9C7D4C]">
+              class="w-full px-3.5 py-2.5 rounded-xl border border-[#E5DCF0] text-sm focus:outline-none focus:border-[#7B5EA7]">
           </div>
         </div>
 
         <div>
-          <label for="gm-table" class="block text-[11px] font-semibold uppercase tracking-[0.12em] text-[#726860] mb-1">Mesa asignada (opcional)</label>
+          <label for="gm-table" class="block text-[11px] font-semibold uppercase tracking-[0.12em] text-[#6D6278] mb-1">Mesa asignada (opcional)</label>
           <input id="gm-table" type="text" placeholder="Ej. Mesa 1, Mesa Principal, Mesa VIP"
-            class="w-full px-3.5 py-2.5 rounded-xl border border-[#E8E0D4] text-sm focus:outline-none focus:border-[#9C7D4C]">
+            class="w-full px-3.5 py-2.5 rounded-xl border border-[#E5DCF0] text-sm focus:outline-none focus:border-[#7B5EA7]">
         </div>
 
         <div class="pt-2 flex items-center justify-between gap-2">
@@ -517,10 +518,10 @@
             Eliminar
           </button>
           <div class="flex items-center gap-2 ml-auto">
-            <button id="gm-cancel-btn" type="button" class="px-4 py-2.5 rounded-xl text-xs font-semibold text-[#726860] border border-[#E8E0D4] hover:bg-[#FBF9F6]">
+            <button id="gm-cancel-btn" type="button" class="px-4 py-2.5 rounded-xl text-xs font-semibold text-[#6D6278] border border-[#E5DCF0] hover:bg-[#FBF9FD]">
               Cancelar
             </button>
-            <button id="gm-save-btn" type="submit" class="px-5 py-2.5 rounded-xl text-xs font-semibold text-white bg-[#231F1D] hover:bg-[#3A3430] transition">
+            <button id="gm-save-btn" type="submit" class="px-5 py-2.5 rounded-xl text-xs font-semibold text-white bg-[#2B2233] hover:bg-[#563D7C] transition">
               Guardar
             </button>
           </div>
@@ -530,38 +531,38 @@
   </div>
 
   <div id="scanner-modal" class="fixed inset-0 z-50 hidden bg-black/65 backdrop-blur-xs flex items-center justify-center p-4 no-print">
-    <div class="bg-white w-full max-w-md rounded-3xl border border-[#E8E0D4] shadow-2xl overflow-hidden">
-      <div class="px-5 py-4 border-b border-[#E8E0D4] flex items-center justify-between">
+    <div class="bg-white w-full max-w-md rounded-3xl border border-[#E5DCF0] shadow-2xl overflow-hidden">
+      <div class="px-5 py-4 border-b border-[#E5DCF0] flex items-center justify-between">
         <div>
-          <h3 class="font-editorial text-2xl font-semibold text-[#231F1D]">Control de Acceso QR</h3>
-          <p class="text-[11px] text-[#726860]">Escanea el pase del invitado o escribe su código</p>
+          <h3 class="font-editorial text-2xl font-semibold text-[#2B2233]">Control de Acceso QR</h3>
+          <p class="text-[11px] text-[#6D6278]">Escanea el pase del invitado o escribe su código</p>
         </div>
-        <button id="btn-close-scanner" type="button" class="w-8 h-8 rounded-full hover:bg-[#F3ECE0] flex items-center justify-center text-[#726860]">✕</button>
+        <button id="btn-close-scanner" type="button" class="w-8 h-8 rounded-full hover:bg-[#F3EDF9] flex items-center justify-center text-[#6D6278]">✕</button>
       </div>
 
       <div class="p-5 space-y-4">
-        <div id="qr-reader" class="w-full rounded-2xl overflow-hidden bg-[#1D1A18] min-h-[180px] flex items-center justify-center text-stone-400 text-xs">
+        <div id="qr-reader" class="w-full rounded-2xl overflow-hidden bg-[#1D1526] min-h-[180px] flex items-center justify-center text-purple-200/70 text-xs">
           Toca "Activar cámara" para escanear un Pase QR
         </div>
 
         <div class="flex gap-2">
-          <button id="btn-start-cam" type="button" class="flex-1 py-2.5 rounded-xl bg-[#231F1D] text-white text-xs font-semibold hover:bg-[#3A3430] transition">
+          <button id="btn-start-cam" type="button" class="flex-1 py-2.5 rounded-xl bg-[#2B2233] text-white text-xs font-semibold hover:bg-[#563D7C] transition">
             Activar cámara
           </button>
-          <button id="btn-stop-cam" type="button" class="hidden flex-1 py-2.5 rounded-xl border border-[#E8E0D4] text-xs font-semibold text-[#726860] hover:bg-[#FBF9F6]">
+          <button id="btn-stop-cam" type="button" class="hidden flex-1 py-2.5 rounded-xl border border-[#E5DCF0] text-xs font-semibold text-[#6D6278] hover:bg-[#FBF9FD]">
             Detener cámara
           </button>
         </div>
 
-        <div class="border-t border-[#E8E0D4] pt-3.5">
-          <label for="manual-qr-input" class="block text-[11px] font-semibold uppercase tracking-[0.12em] text-[#726860] mb-1.5">
+        <div class="border-t border-[#E5DCF0] pt-3.5">
+          <label for="manual-qr-input" class="block text-[11px] font-semibold uppercase tracking-[0.12em] text-[#6D6278] mb-1.5">
             O valida por código manual (ej. VAL01)
           </label>
           <div class="flex gap-2">
             <input id="manual-qr-input" type="text" placeholder="Ej. VAL01"
-              class="flex-1 px-3.5 py-2.5 rounded-xl border border-[#E8E0D4] text-sm uppercase focus:outline-none focus:border-[#9C7D4C]">
+              class="flex-1 px-3.5 py-2.5 rounded-xl border border-[#E5DCF0] text-sm uppercase focus:outline-none focus:border-[#7B5EA7]">
             <button id="btn-manual-checkin" type="button"
-              class="px-4 py-2.5 rounded-xl bg-[#9C7D4C] text-white text-xs font-semibold hover:bg-[#82663B] transition">
+              class="px-4 py-2.5 rounded-xl bg-[#7B5EA7] text-white text-xs font-semibold hover:bg-[#563D7C] transition">
               Validar
             </button>
           </div>
@@ -573,17 +574,17 @@
   </div>
 
   <div id="report-modal" class="fixed inset-0 z-50 hidden bg-black/55 backdrop-blur-xs flex items-center justify-center p-4">
-    <div id="report-card" class="bg-white w-full max-w-lg rounded-3xl border border-[#E8E0D4] shadow-2xl overflow-hidden flex flex-col max-h-[86svh]">
-      <div class="px-5 py-4 border-b border-[#E8E0D4] flex items-center justify-between no-print">
-        <h3 class="font-editorial text-2xl font-semibold text-[#231F1D]">Reporte del Evento</h3>
-        <button id="btn-close-report" type="button" class="w-8 h-8 rounded-full hover:bg-[#F3ECE0] flex items-center justify-center text-[#726860]">✕</button>
+    <div id="report-card" class="bg-white w-full max-w-lg rounded-3xl border border-[#E5DCF0] shadow-2xl overflow-hidden flex flex-col max-h-[86svh]">
+      <div class="px-5 py-4 border-b border-[#E5DCF0] flex items-center justify-between no-print">
+        <h3 class="font-editorial text-2xl font-semibold text-[#2B2233]">Reporte del Evento</h3>
+        <button id="btn-close-report" type="button" class="w-8 h-8 rounded-full hover:bg-[#F3EDF9] flex items-center justify-center text-[#6D6278]">✕</button>
       </div>
       <div id="report-content" class="p-5 overflow-y-auto space-y-4 text-sm"></div>
-      <div class="px-5 py-3.5 border-t border-[#E8E0D4] bg-[#FBF9F6] flex justify-end gap-2 no-print">
-        <button id="btn-report-csv" type="button" class="px-4 py-2 rounded-xl border border-[#E8E0D4] bg-white text-xs font-semibold text-[#231F1D] hover:bg-[#F3ECE0]">
+      <div class="px-5 py-3.5 border-t border-[#E5DCF0] bg-[#FBF9FD] flex justify-end gap-2 no-print">
+        <button id="btn-report-csv" type="button" class="px-4 py-2 rounded-xl border border-[#E5DCF0] bg-white text-xs font-semibold text-[#2B2233] hover:bg-[#F3EDF9]">
           Descargar Excel (.CSV)
         </button>
-        <button id="btn-print-report" type="button" class="px-4 py-2 rounded-xl bg-[#231F1D] text-white text-xs font-semibold hover:bg-[#3A3430]">
+        <button id="btn-print-report" type="button" class="px-4 py-2 rounded-xl bg-[#2B2233] text-white text-xs font-semibold hover:bg-[#563D7C]">
           Imprimir / Guardar PDF
         </button>
       </div>
@@ -595,7 +596,7 @@
       apiUrl: "https://script.google.com/macros/s/AKfycbyYnqbmIIZfHpJhy55-tEUHqS7UqrKIBV7rdysQbs1zjnM7CtvvqSolJKnpU8TLpUgM/exec",
       pinAcceso: "1234",
       tituloEvento: "XV Años de Valentina",
-      fechaTexto: Sábado, 23 de Octubre de 2027",
+      fechaTexto: "Sábado, 23 de Octubre de 2027",
       fechaEventoISO: "2027-10-23T17:00:00",
       organizadoPor: "E-Vite Studio",
       logoUrl: "",
@@ -603,19 +604,13 @@
       logoEstilo: "recuadro",
       logoFondo: "#F9F6FC",
       urlInvitacionPublica: "https://evitestudio.github.io/demodiamante/XV/",
-      plantillaWhatsApp: "¡Hola {nombre}! ✨ Con mucha alegría te compartimos nuestra invitación digital para la Boda de Sofía y Alejandro. Hemos reservado {pases} para ti.\n\nPor favor abre tu invitación aquí y confirma tu asistencia:\n{link}"
+      plantillaWhatsApp: "¡Hola {nombre}! ✨ Con mucha alegría te compartimos la invitación digital para los XV Años de Valentina. Hemos reservado {pases} para ti.\n\nPor favor abre tu invitación aquí y confirma tu asistencia:\n{link}"
     };
 
-    const DEMO_STORAGE_KEY = "evite_panel_demo_guests_v1";
+    const DEMO_STORAGE_KEY = "evite_panel_xv_valentina_v1";
     const INITIAL_DEMO_GUESTS = [
-      { id: "VAL01", nombre: "Valeria Paz", telefono: "5215511112222", pasesAsignados: 2, enviada: "Sí", estatus: "Confirmado", pasesConfirmados: 2, mesa: "Mesa 1", alergias: "Ninguna", cancion: "Perfect - Ed Sheeran", mensaje: "¡Qué alegría celebrar con ustedes!", fechaRespuesta: "2026-12-18T18:20:00Z", checkIn: "No", horaCheckIn: "" },
-      { id: "MEN02", nombre: "Familia Mendoza Ruiz", telefono: "5215533334444", pasesAsignados: 4, enviada: "Sí", estatus: "Confirmado", pasesConfirmados: 4, mesa: "Mesa 1", alergias: "1 menú vegetariano", cancion: "Suavemente - Elvis Crespo", mensaje: "Ahí estaremos con todo el cariño.", fechaRespuesta: "2026-12-19T14:05:00Z", checkIn: "No", horaCheckIn: "" },
-      { id: "GAR03", nombre: "Andrés y Lucía García", telefono: "5215544445555", pasesAsignados: 2, enviada: "Sí", estatus: "Confirmado", pasesConfirmados: 2, mesa: "Mesa 2", alergias: "Sin mariscos", cancion: "La Bikina - Luis Miguel", mensaje: "¡No nos lo perderíamos por nada!", fechaRespuesta: "2026-12-20T09:40:00Z", checkIn: "No", horaCheckIn: "" },
-      { id: "TOR04", nombre: "Familia Torres León", telefono: "5215566667777", pasesAsignados: 3, enviada: "Sí", estatus: "Confirmado", pasesConfirmados: 3, mesa: "", alergias: "", cancion: "Nunca Es Suficiente", mensaje: "Listos para la fiesta 🎉", fechaRespuesta: "2026-12-21T11:15:00Z", checkIn: "No", horaCheckIn: "" },
-      { id: "CAR05", nombre: "Carlos y Daniela Vega", telefono: "5215555556666", pasesAsignados: 2, enviada: "Sí", estatus: "Pendiente", pasesConfirmados: 0, mesa: "", alergias: "", cancion: "", mensaje: "", fechaRespuesta: "", checkIn: "No", horaCheckIn: "" },
-      { id: "SOF06", nombre: "Sofía Morales", telefono: "5215577778888", pasesAsignados: 1, enviada: "No", estatus: "Pendiente", pasesConfirmados: 0, mesa: "", alergias: "", cancion: "", mensaje: "", fechaRespuesta: "", checkIn: "No", horaCheckIn: "" },
-      { id: "FER07", nombre: "Ing. Fernando Castillo", telefono: "5215588889999", pasesAsignados: 2, enviada: "No", estatus: "Pendiente", pasesConfirmados: 0, mesa: "", alergias: "", cancion: "", mensaje: "", fechaRespuesta: "", checkIn: "No", horaCheckIn: "" },
-      { id: "ROB08", nombre: "Roberto Herrera", telefono: "5215599990000", pasesAsignados: 2, enviada: "Sí", estatus: "No asiste", pasesConfirmados: 0, mesa: "", alergias: "", cancion: "", mensaje: "Estaré fuera del país, les deseo lo mejor siempre.", fechaRespuesta: "2026-12-20T20:10:00Z", checkIn: "No", horaCheckIn: "" }
+      { id: "VAL01", nombre: "Valeria Paz", telefono: "5215511112222", pasesAsignados: 2, enviada: "Sí", estatus: "Confirmado", pasesConfirmados: 2, mesa: "Mesa 1", alergias: "Ninguna", cancion: "Just the Way You Are - Bruno Mars", mensaje: "¡Qué alegría celebrar tus XV con ustedes!", fechaRespuesta: "2026-12-18T18:20:00Z", checkIn: "No", horaCheckIn: "" },
+      { id: "MEN02", nombre: "Familia Mendoza Ruiz", telefono: "5215533334444", pasesAsignados: 4, enviada: "Sí", estatus: "Confirmado", pasesConfirmados: 4, mesa: "Mesa 1", alergias: "1 menú vegetariano", cancion: "17 Años - Los Ángeles Azules", mensaje: "Ahí estaremos con todo el cariño.", fechaRespuesta: "2026-12-19T14:05:00Z", checkIn: "No", horaCheckIn: "" }
     ];
 
     const $ = (id) => document.getElementById(id);
@@ -869,7 +864,7 @@
 
       const container = $("recent-activity-list");
       if (!recent.length) {
-        container.innerHTML = `<div class="bg-white rounded-2xl border border-[#E8E0D4] p-4 text-xs text-[#726860] text-center">Aún no hay confirmaciones registradas.</div>`;
+        container.innerHTML = `<div class="bg-white rounded-2xl border border-[#E5DCF0] p-4 text-xs text-[#6D6278] text-center">Aún no hay confirmaciones registradas.</div>`;
         return;
       }
 
@@ -879,10 +874,10 @@
           ? "bg-[#EBF5F0] text-[#2D6A4F]"
           : "bg-[#FCEEEE] text-[#9B3636]";
         return `
-          <div class="bg-white rounded-2xl border border-[#E8E0D4] px-4 py-3 flex items-center justify-between gap-3">
+          <div class="bg-white rounded-2xl border border-[#E5DCF0] px-4 py-3 flex items-center justify-between gap-3">
             <div class="min-w-0">
-              <p class="text-sm font-medium text-[#231F1D] truncate">${escapeHtml(g.nombre)}</p>
-              <p class="text-[11px] text-[#726860] truncate">
+              <p class="text-sm font-medium text-[#2B2233] truncate">${escapeHtml(g.nombre)}</p>
+              <p class="text-[11px] text-[#6D6278] truncate">
                 ${isOk ? `${g.pasesConfirmados} de ${g.pasesAsignados} pases` : "Declinó asistencia"}${g.mesa ? ` · ${escapeHtml(g.mesa)}` : ""}
               </p>
             </div>
@@ -908,7 +903,7 @@
 
       const listEl = $("guests-list");
       if (!filtered.length) {
-        listEl.innerHTML = `<div class="bg-white rounded-2xl border border-[#E8E0D4] p-6 text-center text-xs text-[#726860]">No hay invitados que coincidan con este filtro.</div>`;
+        listEl.innerHTML = `<div class="bg-white rounded-2xl border border-[#E5DCF0] p-6 text-center text-xs text-[#6D6278]">No hay invitados que coincidan con este filtro.</div>`;
         return;
       }
 
@@ -923,14 +918,14 @@
           : `<span class="text-[10px] font-medium text-[#A66E29]">• Sin enviar</span>`;
 
         return `
-          <article class="bg-white rounded-2xl border border-[#E8E0D4] p-4 shadow-xs space-y-3">
+          <article class="bg-white rounded-2xl border border-[#E5DCF0] p-4 shadow-xs space-y-3">
             <div class="flex items-start justify-between gap-2">
               <div class="min-w-0">
                 <div class="flex items-center gap-2 flex-wrap">
-                  <h3 class="text-sm font-semibold text-[#231F1D]">${escapeHtml(g.nombre)}</h3>
-                  <span class="font-mono text-[10px] px-1.5 py-0.5 rounded bg-[#F3ECE0] text-[#726860]">${escapeHtml(g.id)}</span>
+                  <h3 class="text-sm font-semibold text-[#2B2233]">${escapeHtml(g.nombre)}</h3>
+                  <span class="font-mono text-[10px] px-1.5 py-0.5 rounded bg-[#F3EDF9] text-[#563D7C]">${escapeHtml(g.id)}</span>
                 </div>
-                <div class="flex items-center gap-2.5 flex-wrap text-[11px] text-[#726860] mt-1">
+                <div class="flex items-center gap-2.5 flex-wrap text-[11px] text-[#6D6278] mt-1">
                   <span>${g.estatus === "Confirmado" ? `${g.pasesConfirmados}/${g.pasesAsignados} pases` : `${g.pasesAsignados} ${g.pasesAsignados === 1 ? "pase" : "pases"}`}</span>
                   ${g.mesa ? `<span>· <strong>${escapeHtml(g.mesa)}</strong></span>` : ""}
                   <span>· ${sentBadge}</span>
@@ -942,17 +937,17 @@
               </span>
             </div>
 
-            <div class="flex items-center gap-2 pt-2 border-t border-[#F0EAE0]">
+            <div class="flex items-center gap-2 pt-2 border-t border-[#EFE8F6]">
               <button type="button" data-action="send-wa" data-id="${escapeHtml(g.id)}"
-                class="flex-1 py-2 px-3 rounded-xl text-[11px] font-semibold transition inline-flex items-center justify-center gap-1.5 ${g.enviada === "Sí" ? "bg-[#FBF9F6] border border-[#E8E0D4] text-[#231F1D] hover:bg-[#F3ECE0]" : "bg-[#231F1D] text-white hover:bg-[#3A3430]"}">
+                class="flex-1 py-2 px-3 rounded-xl text-[11px] font-semibold transition inline-flex items-center justify-center gap-1.5 ${g.enviada === "Sí" ? "bg-[#FBF9FD] border border-[#E5DCF0] text-[#2B2233] hover:bg-[#F3EDF9]" : "bg-[#2B2233] text-white hover:bg-[#563D7C]"}">
                 <span>${g.enviada === "Sí" ? "Reenviar WhatsApp" : "Enviar WhatsApp"}</span>
               </button>
               <button type="button" data-action="copy-link" data-id="${escapeHtml(g.id)}" title="Copiar link único"
-                class="py-2 px-3 rounded-xl border border-[#E8E0D4] text-[11px] font-medium text-[#231F1D] hover:bg-[#F3ECE0] transition">
+                class="py-2 px-3 rounded-xl border border-[#E5DCF0] text-[11px] font-medium text-[#2B2233] hover:bg-[#F3EDF9] transition">
                 Link
               </button>
               <button type="button" data-action="edit-guest" data-id="${escapeHtml(g.id)}" title="Editar invitado"
-                class="py-2 px-3 rounded-xl border border-[#E8E0D4] text-[11px] font-medium text-[#726860] hover:bg-[#F3ECE0] transition">
+                class="py-2 px-3 rounded-xl border border-[#E5DCF0] text-[11px] font-medium text-[#6D6278] hover:bg-[#F3EDF9] transition">
                 Editar
               </button>
             </div>
@@ -971,19 +966,19 @@
 
       const box = $("messages-list");
       if (!items.length) {
-        box.innerHTML = `<div class="bg-white rounded-2xl border border-[#E8E0D4] p-6 text-center text-xs text-[#726860]">Aún no hay registros en esta categoría.</div>`;
+        box.innerHTML = `<div class="bg-white rounded-2xl border border-[#E5DCF0] p-6 text-center text-xs text-[#6D6278]">Aún no hay registros en esta categoría.</div>`;
         return;
       }
 
       box.innerHTML = items.map(g => `
-        <article class="bg-white rounded-2xl border border-[#E8E0D4] p-4 shadow-xs space-y-2.5">
+        <article class="bg-white rounded-2xl border border-[#E5DCF0] p-4 shadow-xs space-y-2.5">
           <div class="flex items-center justify-between gap-2">
-            <h3 class="text-sm font-semibold text-[#231F1D]">${escapeHtml(g.nombre)}</h3>
-            <span class="text-[10px] px-2 py-0.5 rounded-full bg-[#F3ECE0] text-[#726860] font-medium">${escapeHtml(g.estatus)}</span>
+            <h3 class="text-sm font-semibold text-[#2B2233]">${escapeHtml(g.nombre)}</h3>
+            <span class="text-[10px] px-2 py-0.5 rounded-full bg-[#F3EDF9] text-[#563D7C] font-medium">${escapeHtml(g.estatus)}</span>
           </div>
-          ${g.mensaje ? `<p class="font-editorial italic text-lg leading-snug text-[#231F1D]">“${escapeHtml(g.mensaje)}”</p>` : ""}
+          ${g.mensaje ? `<p class="font-editorial italic text-lg leading-snug text-[#2B2233]">“${escapeHtml(g.mensaje)}”</p>` : ""}
           <div class="flex flex-wrap gap-2 pt-1">
-            ${g.cancion ? `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] bg-[#FBF9F6] border border-[#E8E0D4] text-[#231F1D]">♪ ${escapeHtml(g.cancion)}</span>` : ""}
+            ${g.cancion ? `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] bg-[#FBF9FD] border border-[#E5DCF0] text-[#2B2233]">♪ ${escapeHtml(g.cancion)}</span>` : ""}
             ${g.alergias && g.alergias.toLowerCase() !== "ninguna" ? `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] bg-[#FDF5E8] text-[#A66E29] font-medium">🍽 ${escapeHtml(g.alergias)}</span>` : ""}
           </div>
         </article>
@@ -1013,16 +1008,16 @@
         unassignedEl.innerHTML = `<p class="text-xs text-[#2D6A4F]">¡Excelente! Todos los invitados confirmados ya tienen mesa.</p>`;
       } else {
         unassignedEl.innerHTML = unassigned.map(g => `
-          <div class="flex items-center justify-between gap-2 py-2 border-t border-[#F0EAE0] first:border-t-0">
+          <div class="flex items-center justify-between gap-2 py-2 border-t border-[#EFE8F6] first:border-t-0">
             <div class="min-w-0">
-              <p class="text-xs font-semibold text-[#231F1D] truncate">${escapeHtml(g.nombre)}</p>
-              <p class="text-[11px] text-[#726860]">${g.pasesConfirmados} lugares confirmados</p>
+              <p class="text-xs font-semibold text-[#2B2233] truncate">${escapeHtml(g.nombre)}</p>
+              <p class="text-[11px] text-[#6D6278]">${g.pasesConfirmados} lugares confirmados</p>
             </div>
             <div class="flex items-center gap-1.5 shrink-0">
               <input type="text" data-table-input="${escapeHtml(g.id)}" placeholder="Mesa 2"
-                class="w-24 px-2.5 py-1.5 rounded-lg border border-[#E8E0D4] text-xs focus:outline-none focus:border-[#9C7D4C]">
+                class="w-24 px-2.5 py-1.5 rounded-lg border border-[#E5DCF0] text-xs focus:outline-none focus:border-[#7B5EA7]">
               <button type="button" data-assign-table="${escapeHtml(g.id)}"
-                class="px-2.5 py-1.5 rounded-lg bg-[#231F1D] text-white text-[11px] font-semibold hover:bg-[#3A3430]">
+                class="px-2.5 py-1.5 rounded-lg bg-[#2B2233] text-white text-[11px] font-semibold hover:bg-[#563D7C]">
                 Asignar
               </button>
             </div>
@@ -1032,7 +1027,7 @@
 
       const gridEl = $("tables-grid");
       if (!tableNames.length) {
-        gridEl.innerHTML = `<div class="bg-white rounded-2xl border border-[#E8E0D4] p-5 text-center text-xs text-[#726860]">Asigna una mesa arriba para empezar a organizar tu croquis.</div>`;
+        gridEl.innerHTML = `<div class="bg-white rounded-2xl border border-[#E5DCF0] p-5 text-center text-xs text-[#6D6278]">Asigna una mesa arriba para empezar a organizar tu croquis.</div>`;
         return;
       }
 
@@ -1040,18 +1035,18 @@
         const members = tableMap[tName];
         const seats = members.reduce((s, g) => s + (Number(g.pasesConfirmados) || 0), 0);
         return `
-          <div class="bg-white rounded-2xl border border-[#E8E0D4] p-4 shadow-xs space-y-2.5">
-            <div class="flex items-center justify-between border-b border-[#F0EAE0] pb-2">
-              <h3 class="font-editorial text-2xl font-semibold text-[#231F1D]">${escapeHtml(tName)}</h3>
-              <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-[#F3ECE0] text-[#9C7D4C]">
+          <div class="bg-white rounded-2xl border border-[#E5DCF0] p-4 shadow-xs space-y-2.5">
+            <div class="flex items-center justify-between border-b border-[#EFE8F6] pb-2">
+              <h3 class="font-editorial text-2xl font-semibold text-[#2B2233]">${escapeHtml(tName)}</h3>
+              <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-[#F3EDF9] text-[#563D7C]">
                 ${seats} ${seats === 1 ? "lugar" : "lugares"}
               </span>
             </div>
             <div class="space-y-1.5">
               ${members.map(m => `
                 <div class="flex items-center justify-between text-xs py-1">
-                  <span class="text-[#231F1D]">${escapeHtml(m.nombre)} <span class="text-[#726860]">(${m.pasesConfirmados})</span></span>
-                  <button type="button" data-action="edit-guest" data-id="${escapeHtml(m.id)}" class="text-[11px] text-[#9C7D4C] hover:underline">Cambiar</button>
+                  <span class="text-[#2B2233]">${escapeHtml(m.nombre)} <span class="text-[#6D6278]">(${m.pasesConfirmados})</span></span>
+                  <button type="button" data-action="edit-guest" data-id="${escapeHtml(m.id)}" class="text-[11px] text-[#7B5EA7] hover:underline">Cambiar</button>
                 </div>
               `).join("")}
             </div>
@@ -1114,7 +1109,7 @@
           g.pasesConfirmados, g.mesa, g.alergias, g.cancion, g.mensaje, g.checkIn
         ].map(esc).join(","))
       ];
-      downloadFile("\uFEFF" + rows.join("\r\n"), "lista-invitados-evento.csv", "text/csv;charset=utf-8;");
+      downloadFile("\uFEFF" + rows.join("\r\n"), "lista-invitados-xv-valentina.csv", "text/csv;charset=utf-8;");
       showToast("Archivo Excel (.CSV) descargado.");
     }
 
@@ -1125,7 +1120,7 @@
         resumen: computeStats(),
         invitados: state.guests
       };
-      downloadFile(JSON.stringify(payload, null, 2), "respaldo-evento.json", "application/json;charset=utf-8;");
+      downloadFile(JSON.stringify(payload, null, 2), "respaldo-xv-valentina.json", "application/json;charset=utf-8;");
       showToast("Respaldo del día descargado.");
     }
 
@@ -1135,43 +1130,43 @@
       const diets = confirmed.filter(g => g.alergias && g.alergias.toLowerCase() !== "ninguna");
 
       $("report-content").innerHTML = `
-        <div class="border-b border-[#E8E0D4] pb-3">
-          <p class="text-[10px] uppercase tracking-[0.22em] text-[#9C7D4C] font-semibold">Reporte Ejecutivo</p>
-          <h4 class="font-editorial text-2xl font-semibold text-[#231F1D]">${escapeHtml(CONFIG.tituloEvento)}</h4>
-          <p class="text-xs text-[#726860]">${escapeHtml(CONFIG.fechaTexto)} · Generado el ${new Date().toLocaleDateString("es-MX")}</p>
+        <div class="border-b border-[#E5DCF0] pb-3">
+          <p class="text-[10px] uppercase tracking-[0.22em] text-[#7B5EA7] font-semibold">Reporte Ejecutivo</p>
+          <h4 class="font-editorial text-2xl font-semibold text-[#2B2233]">${escapeHtml(CONFIG.tituloEvento)}</h4>
+          <p class="text-xs text-[#6D6278]">${escapeHtml(CONFIG.fechaTexto)} · Generado el ${new Date().toLocaleDateString("es-MX")}</p>
         </div>
 
         <div class="grid grid-cols-3 gap-2 text-center">
-          <div class="rounded-xl bg-[#FBF9F6] border border-[#E8E0D4] p-2.5">
+          <div class="rounded-xl bg-[#FBF9FD] border border-[#E5DCF0] p-2.5">
             <p class="text-xl font-semibold text-[#2D6A4F]">${st.confirmedPasses}</p>
-            <p class="text-[10px] uppercase text-[#726860]">Pases confirmados</p>
+            <p class="text-[10px] uppercase text-[#6D6278]">Pases confirmados</p>
           </div>
-          <div class="rounded-xl bg-[#FBF9F6] border border-[#E8E0D4] p-2.5">
+          <div class="rounded-xl bg-[#FBF9FD] border border-[#E5DCF0] p-2.5">
             <p class="text-xl font-semibold text-[#A66E29]">${st.pendingInv}</p>
-            <p class="text-[10px] uppercase text-[#726860]">Pendientes</p>
+            <p class="text-[10px] uppercase text-[#6D6278]">Pendientes</p>
           </div>
-          <div class="rounded-xl bg-[#FBF9F6] border border-[#E8E0D4] p-2.5">
+          <div class="rounded-xl bg-[#FBF9FD] border border-[#E5DCF0] p-2.5">
             <p class="text-xl font-semibold text-[#9B3636]">${st.declinedInv}</p>
-            <p class="text-[10px] uppercase text-[#726860]">No asisten</p>
+            <p class="text-[10px] uppercase text-[#6D6278]">No asisten</p>
           </div>
         </div>
 
         <div>
-          <h5 class="text-xs font-semibold uppercase tracking-[0.14em] text-[#726860] mb-2">Confirmados (${confirmed.length} familias)</h5>
-          <div class="border border-[#E8E0D4] rounded-xl divide-y divide-[#F0EAE0]">
+          <h5 class="text-xs font-semibold uppercase tracking-[0.14em] text-[#6D6278] mb-2">Confirmados (${confirmed.length} familias)</h5>
+          <div class="border border-[#E5DCF0] rounded-xl divide-y divide-[#EFE8F6]">
             ${confirmed.length ? confirmed.map(g => `
               <div class="px-3 py-2 flex items-center justify-between text-xs">
                 <span><strong>${escapeHtml(g.nombre)}</strong> (${g.pasesConfirmados} pases)</span>
-                <span class="text-[#726860]">${escapeHtml(g.mesa || "Sin mesa")}</span>
+                <span class="text-[#6D6278]">${escapeHtml(g.mesa || "Sin mesa")}</span>
               </div>
-            `).join("") : `<p class="p-3 text-xs text-[#726860]">Sin confirmados aún.</p>`}
+            `).join("") : `<p class="p-3 text-xs text-[#6D6278]">Sin confirmados aún.</p>`}
           </div>
         </div>
 
         ${diets.length ? `
           <div>
             <h5 class="text-xs font-semibold uppercase tracking-[0.14em] text-[#A66E29] mb-2">Alergias / Menús especiales</h5>
-            <ul class="space-y-1 text-xs text-[#231F1D]">
+            <ul class="space-y-1 text-xs text-[#2B2233]">
               ${diets.map(g => `<li>• <strong>${escapeHtml(g.nombre)}:</strong> ${escapeHtml(g.alergias)}</li>`).join("")}
             </ul>
           </div>
@@ -1204,7 +1199,7 @@
 
       const resultBox = $("checkin-result");
       resultBox.classList.remove("hidden");
-      resultBox.className = "rounded-2xl p-4 border text-sm bg-[#FBF9F6] border-[#E8E0D4] text-[#726860]";
+      resultBox.className = "rounded-2xl p-4 border text-sm bg-[#FBF9FD] border-[#E5DCF0] text-[#6D6278]";
       resultBox.textContent = "Validando pase...";
 
       try {
@@ -1303,8 +1298,8 @@
       const applyFallbackStyle = () => {
         img.classList.add("hidden");
         mono.classList.remove("hidden");
-        box.className = "w-16 h-16 rounded-2xl mx-auto mb-5 flex items-center justify-center border border-[#E8E0D4] bg-white shadow-sm overflow-hidden";
-        box.style.backgroundColor = "#FFFFFF";
+        box.className = "w-16 h-16 rounded-2xl mx-auto mb-5 flex items-center justify-center border border-[#E5DCF0] bg-white shadow-sm overflow-hidden";
+        box.style.backgroundColor = fondo;
       };
 
       if (!logoUrl) {
@@ -1313,11 +1308,11 @@
       }
 
       if (estilo === "foto") {
-        box.className = "w-20 h-20 rounded-full mx-auto mb-5 flex items-center justify-center border-2 border-[#9C7D4C] shadow-md overflow-hidden";
+        box.className = "w-20 h-20 rounded-full mx-auto mb-5 flex items-center justify-center border-2 border-[#7B5EA7] shadow-md overflow-hidden";
         box.style.backgroundColor = fondo;
         img.className = "w-full h-full object-cover";
       } else if (estilo === "circulo") {
-        box.className = "w-20 h-20 rounded-full mx-auto mb-5 flex items-center justify-center border border-[#E8E0D4] shadow-sm overflow-hidden p-2.5";
+        box.className = "w-20 h-20 rounded-full mx-auto mb-5 flex items-center justify-center border border-[#E5DCF0] shadow-sm overflow-hidden p-2.5";
         box.style.backgroundColor = fondo;
         img.className = "w-full h-full object-contain";
       } else if (estilo === "libre") {
@@ -1325,7 +1320,7 @@
         box.style.backgroundColor = "transparent";
         img.className = "max-h-full max-w-full object-contain";
       } else {
-        box.className = "w-16 h-16 rounded-2xl mx-auto mb-5 flex items-center justify-center border border-[#E8E0D4] shadow-sm overflow-hidden p-1.5";
+        box.className = "w-16 h-16 rounded-2xl mx-auto mb-5 flex items-center justify-center border border-[#E5DCF0] shadow-sm overflow-hidden p-1.5";
         box.style.backgroundColor = fondo;
         img.className = "w-full h-full object-contain";
       }
