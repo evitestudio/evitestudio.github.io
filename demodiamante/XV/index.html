@@ -1,3 +1,1014 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mis XV Años · Valentina</title>
+  <meta name="description" content="Invitación digital interactiva Diamante VIP para los XV Años de Valentina. Diseñada por E-Vite Studio.">
+  <meta property="og:title" content="Mis XV Años · Valentina" />
+  <meta property="og:description" content="Con la bendición de Dios y el amor de mis padres, te invito a celebrar mis XV Años." />
+  <meta property="og:image" content="https://evitestudio.github.io/demodiamante/XV/DemoXV_VIP/portadaXVvip.jpg" />
+  <meta property="og:type" content="website" />
+  <link id="favicon-link" rel="icon" type="image/png" href="">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Generador de código QR para Pase de Acceso VIP -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrious/4.0.2/qrious.min.js"></script>
+
+  <!-- Google Fonts: Tipografías editoriales juveniles de alta gama -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* =========================================================================
+       PALETA LAVANDA REAL + DORADO CANDELABRO (EXTRAÍDA DEL VESTIDO DE VALENTINA)
+       ========================================================================= */
+    :root {
+      --color-fondo: #F9F6FC;
+      --color-superficie: #FFFFFF;
+      --color-acento: #7B5EA7;
+      --color-acento-oscuro: #563D7C;
+      --color-oro: #C5A059;
+      --color-oro-claro: #E6CE9A;
+      --color-texto: #2B2233;
+      --color-secundario: #6D6278;
+      --color-borde: rgba(123, 94, 167, 0.24);
+      --color-borde-oro: rgba(197, 160, 89, 0.36);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background-color: var(--color-fondo);
+      color: var(--color-texto);
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+    }
+
+    .font-script {
+      font-family: 'Great Vibes', cursive;
+    }
+
+    .font-serif-luxury {
+      font-family: 'Cormorant Garamond', serif;
+    }
+
+    /* Animaciones suaves al hacer scroll */
+    .reveal {
+      opacity: 0;
+      transform: translateY(26px);
+      transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Sobre de bienvenida */
+    #splash-screen {
+      transition: opacity 0.8s ease, visibility 0.8s ease, transform 0.8s ease;
+    }
+    #splash-screen.closed {
+      opacity: 0;
+      visibility: hidden;
+      transform: scale(1.04);
+      pointer-events: none;
+    }
+
+    /* Selector flotante de idioma ES | EN */
+    .lang-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px;
+      border-radius: 999px;
+      background-color: rgba(34, 23, 46, 0.78);
+      border: 1px solid rgba(230, 206, 154, 0.42);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      box-shadow: 0 10px 25px -8px rgba(24, 12, 38, 0.45);
+    }
+    .lang-opt {
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: rgba(246, 238, 255, 0.8);
+      transition: background-color 0.22s ease, color 0.22s ease;
+      cursor: pointer;
+    }
+    .lang-opt:hover {
+      color: #FFFFFF;
+    }
+    .lang-opt.active {
+      background: linear-gradient(135deg, var(--color-acento), var(--color-acento-oscuro));
+      color: #FFFFFF;
+    }
+
+    /* Pulso mágico del sello de lacre lavanda y oro */
+    @keyframes waxPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(197, 160, 89, 0.45), 0 12px 30px rgba(18, 9, 31, 0.48); }
+      50% { box-shadow: 0 0 0 14px rgba(197, 160, 89, 0), 0 12px 30px rgba(18, 9, 31, 0.48); }
+    }
+    .wax-seal-btn {
+      animation: waxPulse 2.6s infinite;
+    }
+
+    /* Destellos sutiles en la portada */
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.25; transform: scale(0.85); }
+      50% { opacity: 0.9; transform: scale(1.15); }
+    }
+    .sparkle-dot {
+      animation: twinkle 3.2s ease-in-out infinite;
+    }
+
+    /* Barras del botón de música */
+    @keyframes eqBar {
+      0%, 100% { height: 5px; }
+      50% { height: 15px; }
+    }
+    .eq-bar {
+      width: 2.5px;
+      border-radius: 999px;
+      background-color: currentColor;
+      transition: height 0.2s ease;
+    }
+    .music-playing .eq-bar-1 { animation: eqBar 0.7s infinite ease-in-out; }
+    .music-playing .eq-bar-2 { animation: eqBar 0.55s infinite ease-in-out 0.15s; }
+    .music-playing .eq-bar-3 { animation: eqBar 0.8s infinite ease-in-out 0.3s; }
+
+    /* =========================================================================
+       TARJETA BANCARIA INTERACTIVA 3D (VIOLETA IMPERIAL + DORADO METÁLICO)
+       ========================================================================= */
+    .bank-card-scene {
+      perspective: 1200px;
+      -webkit-perspective: 1200px;
+      width: 100%;
+      max-width: 380px;
+      margin: 0 auto;
+    }
+
+    .bank-card-inner {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1.586 / 1;
+      min-height: 218px;
+      transition: transform 0.64s cubic-bezier(0.45, 0.05, 0.55, 0.95);
+      transform-style: preserve-3d;
+      -webkit-transform-style: preserve-3d;
+      cursor: pointer;
+    }
+
+    .bank-card-inner.is-flipped {
+      transform: rotateY(180deg);
+      -webkit-transform: rotateY(180deg);
+    }
+
+    .bank-card-face {
+      position: absolute;
+      inset: 0;
+      border-radius: 20px;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      overflow: hidden;
+      box-shadow: 0 22px 45px -12px rgba(42, 24, 66, 0.45);
+      border: 1px solid rgba(230, 206, 154, 0.38);
+      transition: opacity 0.01s linear 0.32s, visibility 0.01s linear 0.32s;
+    }
+
+    .bank-card-front {
+      transform: rotateY(0deg) translateZ(1px);
+      -webkit-transform: rotateY(0deg) translateZ(1px);
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      background:
+        radial-gradient(circle at 18% 15%, rgba(230, 206, 154, 0.34) 0%, transparent 48%),
+        radial-gradient(circle at 86% 85%, rgba(160, 124, 212, 0.36) 0%, transparent 52%),
+        linear-gradient(135deg, #27193B 0%, #442B66 48%, #1D132B 100%);
+      color: #FBF8FF;
+    }
+
+    .bank-card-back {
+      transform: rotateY(180deg) translateZ(1px);
+      -webkit-transform: rotateY(180deg) translateZ(1px);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 80% 15%, rgba(230, 206, 154, 0.24) 0%, transparent 46%),
+        linear-gradient(135deg, #211533 0%, #3A2557 55%, #180F24 100%);
+      color: #FBF8FF;
+    }
+
+    .bank-card-inner.is-flipped .bank-card-front {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .bank-card-inner.is-flipped .bank-card-back {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    .bank-card-shine {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        115deg,
+        transparent 20%,
+        rgba(255, 244, 224, 0.14) 42%,
+        rgba(232, 214, 255, 0.05) 50%,
+        transparent 68%
+      );
+      pointer-events: none;
+    }
+
+    /* Botones dinámicos lavanda y oro */
+    .btn-accent {
+      background: linear-gradient(135deg, var(--color-acento) 0%, var(--color-acento-oscuro) 100%);
+      color: #FFFFFF;
+      transition: filter 0.25s ease, transform 0.2s ease, box-shadow 0.25s ease;
+    }
+    .btn-accent:hover {
+      filter: brightness(1.07);
+      transform: translateY(-1px);
+      box-shadow: 0 12px 24px -8px rgba(86, 61, 124, 0.55);
+    }
+
+    .btn-outline-accent {
+      border: 1.5px solid var(--color-acento);
+      color: var(--color-acento-oscuro);
+      background-color: transparent;
+      transition: all 0.25s ease;
+    }
+    .btn-outline-accent:hover {
+      background-color: var(--color-acento);
+      color: #FFFFFF;
+    }
+
+    .gallery-item img {
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .gallery-item:hover img {
+      transform: scale(1.06);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-purple-200 selection:text-purple-950">
+
+  <!-- =========================================================================
+       NOTIFICACIÓN FLOTANTE (TOAST)
+       ========================================================================= -->
+  <div id="toast"
+    class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[100] hidden px-5 py-3 rounded-full bg-[#241833]/95 text-[#FAF5FF] text-xs sm:text-sm font-medium shadow-2xl border border-[#E6CE9A]/40 backdrop-blur-md max-w-[90vw] text-center">
+  </div>
+
+  <!-- =========================================================================
+       SELECTOR FLOTANTE DE IDIOMA (ES | EN)
+       ========================================================================= -->
+  <div id="lang-switcher-wrap" class="hidden fixed top-4 right-4 z-[60]">
+    <div class="lang-pill" role="group" aria-label="Cambiar idioma / Switch language">
+      <button type="button" data-set-lang="es" class="lang-opt active">ES</button>
+      <button type="button" data-set-lang="en" class="lang-opt">EN</button>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       PANTALLA DE BIENVENIDA / SOBRE INTERACTIVO CON CORONA Y SELLO DE LACRE
+       ========================================================================= -->
+  <div id="splash-screen"
+    class="fixed inset-0 z-50 flex flex-col items-center justify-center p-6 text-center bg-[#1A1026] text-[#FBF7FF]">
+    <div id="splash-bg" class="absolute inset-0 bg-cover bg-center opacity-35 scale-105"></div>
+    <div class="absolute inset-0 bg-gradient-to-b from-[#1E112E]/80 via-[#251538]/65 to-[#160C21]/92"></div>
+
+    <div class="relative z-10 max-w-md w-full rounded-3xl border border-[#E6CE9A]/35 bg-[#231534]/60 backdrop-blur-md px-7 py-10 shadow-2xl">
+      <!-- Tiara minimalista editorial -->
+      <div class="flex justify-center mb-3 text-[#E6CE9A]">
+        <svg class="w-10 h-7" viewBox="0 0 64 40" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M8 32 L14 14 L24 23 L32 8 L40 23 L50 14 L56 32 Z"/>
+          <path d="M10 36 H54"/>
+          <circle cx="32" cy="5" r="2" fill="currentColor"/>
+          <circle cx="14" cy="11" r="1.5" fill="currentColor"/>
+          <circle cx="50" cy="11" r="1.5" fill="currentColor"/>
+        </svg>
+      </div>
+
+      <p id="splash-etiqueta" class="text-[11px] uppercase tracking-[0.32em] text-[#E6CE9A] mb-2"></p>
+      <h1 id="splash-nombres" class="font-script text-6xl sm:text-7xl text-white leading-tight mb-4 drop-shadow-[0_2px_18px_rgba(0,0,0,0.45)]"></h1>
+
+      <!-- Saludo personalizado VIP (?id=VAL01) -->
+      <div id="splash-guest-badge"
+        class="hidden mx-auto mb-5 inline-flex flex-col items-center gap-0.5 px-5 py-2.5 rounded-2xl bg-[#E6CE9A]/15 border border-[#E6CE9A]/40">
+        <span id="splash-guest-label" class="text-[10px] uppercase tracking-[0.22em] text-[#E6CE9A]">Invitación exclusiva para</span>
+        <span id="splash-guest-name" class="font-serif-luxury text-xl font-semibold text-white"></span>
+        <span id="splash-guest-passes" class="text-[11px] text-purple-100/90"></span>
+      </div>
+
+      <p id="splash-mensaje" class="text-xs sm:text-sm text-purple-100/85 leading-relaxed mb-8 max-w-xs mx-auto"></p>
+
+      <!-- Sello de lacre lavanda + oro -->
+      <button id="btn-open-invitation" type="button"
+        class="wax-seal-btn group mx-auto inline-flex flex-col items-center justify-center gap-2 focus:outline-none">
+        <span class="w-20 h-20 rounded-full flex flex-col items-center justify-center border-2 border-[#E6CE9A]/80 transition-transform duration-300 group-hover:scale-105"
+          style="background: radial-gradient(circle at 32% 28%, #A584D1, #6E4E9E 68%, #472E6E 100%);">
+          <span id="splash-monograma" class="font-serif-luxury text-2xl font-semibold tracking-wider text-[#FFF8E8] leading-none"></span>
+          <span class="text-[8px] uppercase tracking-[0.26em] text-[#E6CE9A] mt-0.5">XV</span>
+        </span>
+        <span class="mt-2 inline-flex items-center gap-2 px-6 py-2.5 rounded-full text-[11px] uppercase tracking-[0.24em] font-semibold bg-[#E6CE9A]/18 border border-[#E6CE9A]/50 text-[#FFF8E8] group-hover:bg-[#E6CE9A]/28 transition">
+          <span id="ui-open-btn">Abrir Invitación</span>
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+          </svg>
+        </span>
+      </button>
+
+      <p id="splash-music-hint" class="mt-5 text-[10px] tracking-widest uppercase text-purple-200/70">
+        ♪ Incluye música de fondo
+      </p>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       REPRODUCTOR DE MÚSICA FLOTANTE
+       ========================================================================= -->
+  <audio id="bg-audio" loop preload="none"></audio>
+
+  <button id="btn-music" type="button" aria-label="Reproducir o pausar música"
+    class="hidden fixed bottom-5 right-5 z-40 w-12 h-12 rounded-full shadow-xl border border-[#E6CE9A]/50 flex items-center justify-center text-white backdrop-blur-md transition-transform hover:scale-105"
+    style="background-color: rgba(66, 44, 98, 0.9);">
+    <span id="music-eq" class="flex items-end gap-[3px] h-4">
+      <span class="eq-bar eq-bar-1 h-2"></span>
+      <span class="eq-bar eq-bar-2 h-3.5"></span>
+      <span class="eq-bar eq-bar-3 h-1.5"></span>
+    </span>
+  </button>
+
+  <!-- =========================================================================
+       CONTENEDOR PRINCIPAL DE LA INVITACIÓN
+       ========================================================================= -->
+  <main class="w-full">
+
+    <!-- =======================================================================
+         1. PORTADA / HERO A PANTALLA COMPLETA
+         ======================================================================= -->
+    <section id="sec-hero" class="relative min-h-[100svh] flex flex-col items-center justify-between text-center px-6 py-12 text-white overflow-hidden">
+      <div id="hero-bg" class="absolute inset-0 bg-cover bg-center" style="background-position: center 22%;"></div>
+      <div class="absolute inset-0 bg-gradient-to-b from-[#211333]/65 via-[#251738]/28 to-[#1C102B]/88"></div>
+
+      <!-- Marco interior editorial fino dorado -->
+      <div class="pointer-events-none absolute inset-4 sm:inset-7 rounded-2xl border border-[#E6CE9A]/35"></div>
+
+      <!-- Destellos sutiles en esquinas -->
+      <span class="sparkle-dot pointer-events-none absolute top-14 left-9 text-[#E6CE9A] text-xs">✦</span>
+      <span class="sparkle-dot pointer-events-none absolute top-24 right-10 text-[#E6CE9A] text-[10px]" style="animation-delay:1.1s;">✦</span>
+      <span class="sparkle-dot pointer-events-none absolute bottom-28 left-12 text-[#E6CE9A] text-[10px]" style="animation-delay:0.6s;">✦</span>
+
+      <!-- Frase superior -->
+      <div class="relative z-10 pt-8 sm:pt-4">
+        <p id="hero-frase-sup" class="text-[11px] sm:text-xs uppercase tracking-[0.28em] text-[#F5E9CE] max-w-md mx-auto"></p>
+      </div>
+
+      <!-- Centro: Corona, Título, Nombre y Fecha -->
+      <div class="relative z-10 my-auto py-8 max-w-xl mx-auto">
+        <div class="flex justify-center mb-2 text-[#E6CE9A]">
+          <svg class="w-11 h-7" viewBox="0 0 64 40" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M8 32 L14 14 L24 23 L32 8 L40 23 L50 14 L56 32 Z"/>
+            <path d="M10 36 H54"/>
+            <circle cx="32" cy="5" r="2" fill="currentColor"/>
+          </svg>
+        </div>
+
+        <p id="hero-tipo" class="text-xs sm:text-sm uppercase tracking-[0.4em] font-medium text-[#E6CE9A] mb-2"></p>
+        <h2 id="hero-nombres" class="font-script text-7xl sm:text-8xl md:text-9xl leading-[1.04] text-white drop-shadow-[0_6px_26px_rgba(18,8,31,0.55)] mb-5"></h2>
+
+        <div class="flex items-center justify-center gap-4 mb-5">
+          <span class="h-[1px] w-12 sm:w-20 bg-[#E6CE9A]/75"></span>
+          <span id="hero-fecha-texto" class="font-serif-luxury text-lg sm:text-2xl tracking-[0.18em] uppercase text-[#FFF5DE]"></span>
+          <span class="h-[1px] w-12 sm:w-20 bg-[#E6CE9A]/75"></span>
+        </div>
+
+        <p id="hero-cita" class="font-serif-luxury italic text-lg sm:text-xl text-purple-50/92 max-w-md mx-auto leading-relaxed"></p>
+      </div>
+
+      <!-- Indicador desliza -->
+      <a href="#sec-countdown" class="relative z-10 inline-flex flex-col items-center gap-1.5 text-[#F5E9CE]/85 hover:text-white transition pb-2">
+        <span id="ui-scroll-down" class="text-[10px] uppercase tracking-[0.28em]">Desliza</span>
+        <svg class="w-5 h-5 animate-bounce" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+        </svg>
+      </a>
+    </section>
+
+    <!-- =======================================================================
+         2. CUENTA REGRESIVA + GUARDAR EN CALENDARIO
+         ======================================================================= -->
+    <section id="sec-countdown" class="py-16 sm:py-20 px-5">
+      <div class="max-w-3xl mx-auto text-center reveal">
+        <p id="ui-cd-eyebrow" class="text-[11px] uppercase tracking-[0.3em] font-semibold mb-2" style="color: var(--color-oro);">Falta muy poco</p>
+        <h3 id="ui-cd-title" class="font-serif-luxury text-3xl sm:text-4xl font-semibold mb-8">Cuenta Regresiva</h3>
+
+        <div id="countdown-grid" class="grid grid-cols-4 gap-2.5 sm:gap-5 max-w-xl mx-auto mb-8">
+          <div class="rounded-2xl bg-white py-4 sm:py-6 px-2 shadow-sm border" style="border-color: var(--color-borde);">
+            <div id="cd-days" class="font-serif-luxury text-3xl sm:text-5xl font-semibold" style="color: var(--color-acento);">00</div>
+            <div id="ui-cd-days" class="text-[10px] sm:text-xs uppercase tracking-[0.18em] mt-1" style="color: var(--color-secundario);">Días</div>
+          </div>
+          <div class="rounded-2xl bg-white py-4 sm:py-6 px-2 shadow-sm border" style="border-color: var(--color-borde);">
+            <div id="cd-hours" class="font-serif-luxury text-3xl sm:text-5xl font-semibold" style="color: var(--color-acento);">00</div>
+            <div id="ui-cd-hours" class="text-[10px] sm:text-xs uppercase tracking-[0.18em] mt-1" style="color: var(--color-secundario);">Horas</div>
+          </div>
+          <div class="rounded-2xl bg-white py-4 sm:py-6 px-2 shadow-sm border" style="border-color: var(--color-borde);">
+            <div id="cd-mins" class="font-serif-luxury text-3xl sm:text-5xl font-semibold" style="color: var(--color-acento);">00</div>
+            <div id="ui-cd-mins" class="text-[10px] sm:text-xs uppercase tracking-[0.18em] mt-1" style="color: var(--color-secundario);">Min</div>
+          </div>
+          <div class="rounded-2xl bg-white py-4 sm:py-6 px-2 shadow-sm border" style="border-color: var(--color-borde);">
+            <div id="cd-secs" class="font-serif-luxury text-3xl sm:text-5xl font-semibold" style="color: var(--color-acento);">00</div>
+            <div id="ui-cd-secs" class="text-[10px] sm:text-xs uppercase tracking-[0.18em] mt-1" style="color: var(--color-secundario);">Seg</div>
+          </div>
+        </div>
+
+        <p id="cd-finished-msg" class="hidden font-serif-luxury italic text-2xl mb-6" style="color: var(--color-acento);">
+          ¡Hoy es el gran día!
+        </p>
+
+        <div class="flex flex-wrap items-center justify-center gap-3">
+          <a id="btn-google-calendar" href="#" target="_blank" rel="noopener noreferrer"
+            class="btn-accent inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs uppercase tracking-[0.16em] font-semibold">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>
+            </svg>
+            <span id="ui-gcal-btn">Agendar en Google</span>
+          </a>
+          <button id="btn-ics-calendar" type="button"
+            class="btn-outline-accent inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs uppercase tracking-[0.16em] font-semibold">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5 5-5M12 15V3"/>
+            </svg>
+            <span id="ui-ics-btn">Apple / Outlook (.ics)</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         3. BENDICIÓN, MIS PADRES Y MIS PADRINOS
+         ======================================================================= -->
+    <section id="sec-familias" class="py-14 px-5">
+      <div class="max-w-3xl mx-auto rounded-3xl bg-white p-7 sm:p-12 shadow-sm border text-center reveal" style="border-color: var(--color-borde);">
+        <div class="text-sm mb-3" style="color: var(--color-oro);">✦</div>
+        <p id="fam-intro" class="font-serif-luxury italic text-xl sm:text-2xl mb-8 leading-relaxed" style="color: var(--color-secundario);"></p>
+        <div id="fam-grid" class="grid grid-cols-1 md:grid-cols-2 gap-8 items-start"></div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         4. PRONÓSTICO DEL CLIMA EN TIEMPO REAL
+         ======================================================================= -->
+    <section id="sec-clima" class="py-14 px-5">
+      <div class="max-w-3xl mx-auto reveal">
+        <div class="text-center mb-7">
+          <p id="ui-weather-eyebrow" class="text-[11px] uppercase tracking-[0.3em] font-semibold mb-2" style="color: var(--color-oro);">Prepárate para el día</p>
+          <h3 id="ui-weather-title" class="font-serif-luxury text-3xl sm:text-4xl font-semibold">Clima en el Evento</h3>
+        </div>
+
+        <div class="rounded-3xl bg-white p-6 sm:p-8 shadow-sm border overflow-hidden relative" style="border-color: var(--color-borde);">
+          <div class="flex flex-col sm:flex-row items-center justify-between gap-6">
+            <div class="flex items-center gap-4 text-left">
+              <div id="weather-icon-wrap"
+                class="w-16 h-16 rounded-2xl flex items-center justify-center text-3xl shrink-0"
+                style="background-color: rgba(123, 94, 167, 0.12); color: var(--color-acento);">
+                ☀️
+              </div>
+              <div>
+                <span id="weather-mode-badge"
+                  class="inline-block text-[10px] uppercase tracking-[0.18em] font-semibold px-2.5 py-0.5 rounded-full mb-1"
+                  style="background-color: rgba(123, 94, 167, 0.12); color: var(--color-acento-oscuro);">
+                  Consultando clima...
+                </span>
+                <div class="flex items-baseline gap-2">
+                  <span id="weather-temp" class="font-serif-luxury text-4xl font-bold">--°C</span>
+                  <span id="weather-range" class="text-xs font-medium" style="color: var(--color-secundario);"></span>
+                </div>
+                <p id="weather-desc" class="text-xs sm:text-sm font-medium mt-0.5" style="color: var(--color-secundario);"></p>
+              </div>
+            </div>
+
+            <div class="w-full sm:w-auto sm:max-w-xs text-center sm:text-right border-t sm:border-t-0 sm:border-l pt-4 sm:pt-0 sm:pl-6" style="border-color: var(--color-borde);">
+              <p id="weather-city" class="text-xs font-semibold uppercase tracking-[0.16em] mb-1"></p>
+              <p id="weather-extra" class="text-xs mb-2" style="color: var(--color-secundario);"></p>
+              <p id="weather-tip" class="text-xs italic leading-relaxed" style="color: var(--color-acento-oscuro);"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         5. UBICACIONES (MISA DE ACCIÓN DE GRACIAS Y RECEPCIÓN)
+         ======================================================================= -->
+    <section id="sec-ubicaciones" class="py-14 px-5">
+      <div class="max-w-4xl mx-auto reveal">
+        <div class="text-center mb-10">
+          <p id="ui-loc-eyebrow" class="text-[11px] uppercase tracking-[0.3em] font-semibold mb-2" style="color: var(--color-oro);">Cuándo y dónde</p>
+          <h3 id="ui-loc-title" class="font-serif-luxury text-3xl sm:text-4xl font-semibold">Ubicaciones</h3>
+        </div>
+        <div id="locations-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         6. ITINERARIO DE XV AÑOS
+         ======================================================================= -->
+    <section id="sec-itinerario" class="py-14 px-5">
+      <div class="max-w-2xl mx-auto reveal">
+        <div class="text-center mb-10">
+          <p id="ui-itin-eyebrow" class="text-[11px] uppercase tracking-[0.3em] font-semibold mb-2" style="color: var(--color-oro);">Minuto a minuto</p>
+          <h3 id="ui-itin-title" class="font-serif-luxury text-3xl sm:text-4xl font-semibold">Itinerario</h3>
+        </div>
+        <div id="itinerary-list" class="relative space-y-5"></div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         7. CÓDIGO DE VESTIMENTA (CON TONOS LILA Y LAVANDA RESERVADOS)
+         ======================================================================= -->
+    <section id="sec-vestimenta" class="py-14 px-5">
+      <div class="max-w-3xl mx-auto rounded-3xl bg-white p-7 sm:p-10 shadow-sm border text-center reveal" style="border-color: var(--color-borde);">
+        <p id="ui-dress-eyebrow" class="text-[11px] uppercase tracking-[0.3em] font-semibold mb-2" style="color: var(--color-oro);">Código de Vestimenta</p>
+        <h3 id="dress-title" class="font-serif-luxury text-3xl sm:text-4xl font-semibold mb-3"></h3>
+        <p id="dress-desc" class="text-xs sm:text-sm max-w-lg mx-auto leading-relaxed mb-7" style="color: var(--color-secundario);"></p>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-7 text-left">
+          <div class="rounded-2xl p-4 border" style="background-color: var(--color-fondo); border-color: var(--color-borde);">
+            <p id="ui-dress-women" class="text-[11px] uppercase tracking-[0.2em] font-semibold mb-1" style="color: var(--color-acento);">Mujeres</p>
+            <p id="dress-women" class="text-xs sm:text-sm leading-relaxed" style="color: var(--color-secundario);"></p>
+          </div>
+          <div class="rounded-2xl p-4 border" style="background-color: var(--color-fondo); border-color: var(--color-borde);">
+            <p id="ui-dress-men" class="text-[11px] uppercase tracking-[0.2em] font-semibold mb-1" style="color: var(--color-acento);">Hombres</p>
+            <p id="dress-men" class="text-xs sm:text-sm leading-relaxed" style="color: var(--color-secundario);"></p>
+          </div>
+        </div>
+
+        <div id="dress-colors-wrap" class="space-y-4">
+          <div>
+            <p id="ui-dress-palette" class="text-[10px] uppercase tracking-[0.22em] font-semibold mb-2.5" style="color: var(--color-secundario);">Paleta de colores sugerida</p>
+            <div id="dress-suggested-swatches" class="flex flex-wrap items-center justify-center gap-3"></div>
+          </div>
+          <div class="inline-block px-4 py-2 rounded-full border text-xs font-medium mt-2"
+            style="background-color: rgba(123, 94, 167, 0.08); border-color: var(--color-borde); color: var(--color-acento-oscuro);">
+            <span id="dress-reserved-note"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         8. MESA DE REGALOS + LLUVIA DE SOBRES CON TARJETA 3D VIOLETA Y ORO
+         ======================================================================= -->
+    <section id="sec-regalos" class="py-16 px-5">
+      <div class="max-w-4xl mx-auto reveal">
+        <div class="text-center mb-10">
+          <p id="ui-gifts-eyebrow" class="text-[11px] uppercase tracking-[0.3em] font-semibold mb-2" style="color: var(--color-oro);">Sugerencia de obsequio</p>
+          <h3 id="ui-gifts-title" class="font-serif-luxury text-3xl sm:text-4xl font-semibold mb-3">Mesa de Regalos</h3>
+          <p id="gifts-intro" class="text-xs sm:text-sm max-w-xl mx-auto leading-relaxed" style="color: var(--color-secundario);"></p>
+        </div>
+
+        <div id="stores-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 mb-12"></div>
+
+        <!-- Tarjeta Bancaria 3D Interactiva -->
+        <div id="bank-section-wrap" class="rounded-3xl bg-white p-6 sm:p-10 shadow-sm border" style="border-color: var(--color-borde);">
+          <div class="text-center max-w-lg mx-auto mb-7">
+            <span id="ui-bank-eyebrow" class="inline-flex items-center gap-1.5 text-[11px] uppercase tracking-[0.26em] font-semibold mb-2" style="color: var(--color-acento);">
+              ✉ Lluvia de Sobres &amp; Transferencia
+            </span>
+            <h4 id="ui-bank-heading" class="font-serif-luxury text-2xl sm:text-3xl font-semibold mb-2">Si prefieres tener un detalle en efectivo o transferencia</h4>
+            <p id="bank-desc" class="text-xs sm:text-sm leading-relaxed" style="color: var(--color-secundario);"></p>
+          </div>
+
+          <div class="bank-card-scene mb-5">
+            <div id="interactive-bank-card" class="bank-card-inner" role="button" tabindex="0" aria-label="Girar tarjeta bancaria para ver CLABE">
+
+              <!-- Frente -->
+              <div class="bank-card-face bank-card-front p-5 sm:p-6 flex flex-col justify-between text-left">
+                <div class="bank-card-shine"></div>
+
+                <div class="relative z-10 flex items-center justify-between">
+                  <div>
+                    <p id="ui-card-tag" class="text-[9px] uppercase tracking-[0.28em] text-[#E6CE9A]/85">Lluvia de Sobres · XV</p>
+                    <p id="card-bank-name" class="font-serif-luxury text-xl sm:text-2xl font-semibold tracking-wide text-white leading-none mt-0.5"></p>
+                  </div>
+                  <svg class="w-6 h-6 text-[#E6CE9A]/80" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" d="M8.5 14.5a3.5 3.5 0 010-5"/>
+                    <path stroke-linecap="round" d="M11.5 16.5a6.5 6.5 0 010-9"/>
+                    <path stroke-linecap="round" d="M14.5 18.5a9.5 9.5 0 010-13"/>
+                  </svg>
+                </div>
+
+                <div class="relative z-10 flex items-center justify-between my-2">
+                  <div class="w-11 h-8 rounded-md border border-[#E6CE9A]/60 relative overflow-hidden"
+                    style="background: linear-gradient(135deg, #F6E2A8 0%, #C5A059 50%, #EAD08B 100%);">
+                    <div class="absolute inset-x-0 top-1/2 h-[1px] bg-purple-950/30"></div>
+                    <div class="absolute inset-y-0 left-1/3 w-[1px] bg-purple-950/30"></div>
+                    <div class="absolute inset-y-0 right-1/3 w-[1px] bg-purple-950/30"></div>
+                  </div>
+                  <span id="ui-card-tap-flip" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[9px] uppercase tracking-[0.16em] bg-white/10 text-[#FFF2D4] border border-[#E6CE9A]/35">
+                    Toca para girar ↻
+                  </span>
+                </div>
+
+                <div class="relative z-10">
+                  <p id="card-number-display" class="font-mono text-base sm:text-lg tracking-[0.18em] text-white mb-3"></p>
+                  <div class="flex items-end justify-between gap-2">
+                    <div class="min-w-0">
+                      <p id="ui-card-holder-lbl" class="text-[8px] uppercase tracking-[0.22em] text-purple-200/75">Titular</p>
+                      <p id="card-holder-front" class="text-xs sm:text-sm font-medium uppercase tracking-[0.12em] text-[#FFF2D4] truncate"></p>
+                    </div>
+                    <div class="text-right shrink-0">
+                      <p id="ui-card-event-lbl" class="text-[8px] uppercase tracking-[0.22em] text-purple-200/75">Evento</p>
+                      <p id="card-event-year" class="text-xs font-mono text-[#E6CE9A]"></p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Reverso -->
+              <div class="bank-card-face bank-card-back flex flex-col justify-between text-left">
+                <div class="bank-card-shine"></div>
+                <div class="w-full h-9 sm:h-10 bg-[#120A1C]/90 mt-4 border-y border-[#E6CE9A]/20"></div>
+
+                <div class="relative z-10 px-5 sm:px-6 pb-5 pt-2 space-y-2.5">
+                  <div>
+                    <p id="ui-card-clabe-lbl" class="text-[9px] uppercase tracking-[0.22em] text-[#E6CE9A]/85">CLABE Interbancaria</p>
+                    <p id="card-clabe-back" class="font-mono text-xs sm:text-sm tracking-[0.14em] text-white font-semibold select-all"></p>
+                  </div>
+
+                  <div class="grid grid-cols-2 gap-3">
+                    <div>
+                      <p id="ui-card-acct-lbl" class="text-[9px] uppercase tracking-[0.2em] text-[#E6CE9A]/85">No. de Cuenta</p>
+                      <p id="card-account-back" class="font-mono text-[11px] sm:text-xs text-purple-100 select-all"></p>
+                    </div>
+                    <div>
+                      <p id="ui-card-concept-lbl" class="text-[9px] uppercase tracking-[0.2em] text-[#E6CE9A]/85">Concepto</p>
+                      <p id="card-concept-back" class="text-[11px] sm:text-xs text-purple-100 truncate"></p>
+                    </div>
+                  </div>
+
+                  <div class="flex items-center justify-between pt-1 border-t border-white/10">
+                    <span id="card-holder-back" class="text-[10px] uppercase tracking-[0.12em] text-purple-200/85 truncate"></span>
+                    <span id="ui-card-back-flip" class="text-[9px] uppercase tracking-[0.16em] text-[#E6CE9A] shrink-0">Volver ↺</span>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-center gap-2.5">
+            <button id="btn-flip-card" type="button"
+              class="px-4 py-2 rounded-full text-[11px] uppercase tracking-[0.14em] font-semibold border transition hover:bg-purple-50"
+              style="border-color: var(--color-borde); color: var(--color-texto);">
+              ↻ Girar tarjeta
+            </button>
+            <button id="btn-copy-clabe" type="button"
+              class="btn-accent px-4 py-2 rounded-full text-[11px] uppercase tracking-[0.14em] font-semibold inline-flex items-center gap-1.5">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/>
+              </svg>
+              <span id="ui-copy-clabe-btn">Copiar CLABE</span>
+            </button>
+            <button id="btn-copy-card" type="button"
+              class="btn-outline-accent px-4 py-2 rounded-full text-[11px] uppercase tracking-[0.14em] font-semibold inline-flex items-center gap-1.5">
+              Copiar Tarjeta
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         9. GALERÍA DE SESIÓN PRE-XV CON LIGHTBOX
+         ======================================================================= -->
+    <section id="sec-galeria" class="py-14 px-5">
+      <div class="max-w-4xl mx-auto reveal">
+        <div class="text-center mb-9">
+          <p id="ui-gal-eyebrow" class="text-[11px] uppercase tracking-[0.3em] font-semibold mb-2" style="color: var(--color-oro);">Sesión Pre-XV</p>
+          <h3 id="ui-gal-title" class="font-serif-luxury text-3xl sm:text-4xl font-semibold">Galería</h3>
+        </div>
+        <div id="gallery-grid" class="grid grid-cols-2 md:grid-cols-3 gap-3 sm:gap-4"></div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         10. HOSPEDAJE SUGERIDO, NOTAS IMPORTANTES Y HASHTAG
+         ======================================================================= -->
+    <section id="sec-extras" class="py-14 px-5">
+      <div class="max-w-4xl mx-auto space-y-10 reveal">
+
+        <div id="hotels-wrap">
+          <div class="text-center mb-7">
+            <p id="ui-hotels-eyebrow" class="text-[11px] uppercase tracking-[0.3em] font-semibold mb-2" style="color: var(--color-oro);">Para familia foránea</p>
+            <h3 id="ui-hotels-title" class="font-serif-luxury text-3xl sm:text-4xl font-semibold">Sugerencias de Hospedaje</h3>
+          </div>
+          <div id="hotels-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+        </div>
+
+        <div id="notes-wrap" class="rounded-3xl bg-white p-7 sm:p-9 shadow-sm border" style="border-color: var(--color-borde);">
+          <div class="text-center mb-6">
+            <p id="ui-notes-eyebrow" class="text-[11px] uppercase tracking-[0.3em] font-semibold mb-1.5" style="color: var(--color-oro);">Información útil</p>
+            <h3 id="ui-notes-title" class="font-serif-luxury text-2xl sm:text-3xl font-semibold">Notas Importantes</h3>
+          </div>
+
+          <div id="notes-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6"></div>
+
+          <div id="hashtag-box" class="text-center pt-5 border-t" style="border-color: var(--color-borde);">
+            <p id="ui-hashtag-hint" class="text-xs mb-2" style="color: var(--color-secundario);">Comparte tus fotos y videos usando mi hashtag</p>
+            <button id="btn-copy-hashtag" type="button"
+              class="inline-flex items-center gap-2 px-5 py-2 rounded-full border font-serif-luxury text-xl sm:text-2xl font-semibold hover:bg-purple-50/70 transition"
+              style="border-color: var(--color-borde); color: var(--color-acento-oscuro);">
+              <span id="hashtag-text"></span>
+              <span id="ui-copy-word" class="text-[10px] font-sans uppercase tracking-widest px-2 py-0.5 rounded-full bg-purple-100/70 text-purple-900">Copiar</span>
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         11. CONFIRMACIÓN DE ASISTENCIA (RSVP VIP EN VIVO + PASE QR + DJ SONG)
+         ======================================================================= -->
+    <section id="sec-rsvp" class="py-16 px-5">
+      <div class="max-w-xl mx-auto rounded-3xl bg-white p-6 sm:p-10 shadow-md border reveal" style="border-color: var(--color-borde);">
+        <div class="text-center mb-7">
+          <p class="text-[11px] uppercase tracking-[0.3em] font-semibold mb-2" style="color: var(--color-oro);">RSVP</p>
+          <h3 id="ui-rsvp-title" class="font-serif-luxury text-3xl sm:text-4xl font-semibold mb-2">Confirma tu Asistencia</h3>
+          <p id="rsvp-deadline-text" class="text-xs sm:text-sm" style="color: var(--color-secundario);"></p>
+
+          <div id="rsvp-guest-banner" class="hidden mt-4 px-4 py-2.5 rounded-2xl text-xs font-medium"
+            style="background-color: rgba(123, 94, 167, 0.11); color: var(--color-acento-oscuro);"></div>
+        </div>
+
+        <!-- Buscador opcional de código VIP -->
+        <div id="rsvp-code-lookup" class="hidden mb-6 p-4 sm:p-5 rounded-2xl border text-center space-y-2.5 overflow-hidden"
+          style="background-color: var(--color-fondo); border-color: var(--color-borde);">
+          <p id="ui-vip-title" class="text-[11px] uppercase tracking-[0.18em] font-semibold" style="color: var(--color-acento);">
+            Acceso con Código VIP y Pase QR
+          </p>
+          <p id="ui-vip-desc" class="text-xs leading-relaxed" style="color: var(--color-secundario);">
+            Si recibiste un código de invitación (ej. <strong class="font-mono">VAL01</strong>), ingrésalo para cargar tus pases exactos y generar tu Pase QR:
+          </p>
+          <div class="flex flex-wrap items-stretch justify-center gap-2 w-full max-w-sm mx-auto pt-1">
+            <input id="rsvp-code-input" type="text" placeholder="Ej. VAL01"
+              class="flex-1 min-w-[130px] w-full px-3.5 py-2.5 rounded-xl border bg-white text-xs sm:text-sm uppercase font-mono tracking-wider outline-none focus:ring-2 focus:ring-purple-500/35"
+              style="border-color: var(--color-borde);">
+            <button id="btn-load-code" type="button"
+              class="btn-accent px-4 py-2.5 rounded-xl text-[11px] uppercase tracking-[0.14em] font-semibold shrink-0 whitespace-nowrap">
+              Buscar
+            </button>
+          </div>
+          <p id="rsvp-code-error" class="hidden text-[11px] text-red-700 font-medium"></p>
+        </div>
+
+        <!-- TARJETA DE PASE QR -->
+        <div id="rsvp-qr-card" class="hidden text-center space-y-5">
+          <div class="rounded-3xl p-6 sm:p-8 border relative overflow-hidden"
+            style="background-color: var(--color-fondo); border-color: var(--color-borde);">
+            <div class="w-10 h-[1.5px] mx-auto mb-3 opacity-80" style="background-color: var(--color-oro);"></div>
+            <p id="ui-qr-for" class="text-[11px] uppercase tracking-[0.24em] font-medium mb-1" style="color: var(--color-secundario);">Pase de Acceso para</p>
+            <h4 id="qr-guest-name" class="font-serif-luxury text-3xl font-semibold leading-tight mb-1" style="color: var(--color-texto);"></h4>
+            <p id="qr-guest-passes" class="text-xs sm:text-sm font-medium mb-4" style="color: var(--color-acento-oscuro);"></p>
+
+            <div class="flex items-center justify-center gap-3 my-3">
+              <span class="h-[1px] w-10 opacity-45" style="background-color: var(--color-oro);"></span>
+              <span class="text-xs" style="color: var(--color-oro);">✦</span>
+              <span class="h-[1px] w-10 opacity-45" style="background-color: var(--color-oro);"></span>
+            </div>
+
+            <p id="ui-qr-thanks" class="font-serif-luxury text-2xl sm:text-3xl font-semibold mb-1" style="color: var(--color-texto);">¡Gracias por confirmar!</p>
+            <p id="ui-qr-sub" class="font-serif-luxury italic text-base sm:text-lg mb-4" style="color: var(--color-secundario);">Te espero para celebrar mis XV años</p>
+            <p id="ui-qr-show" class="text-xs mb-4" style="color: var(--color-secundario);">Muestra este código en la entrada del salón:</p>
+
+            <div class="inline-block p-3.5 rounded-2xl bg-white shadow-sm border mb-3" style="border-color: var(--color-borde);">
+              <canvas id="qr-canvas" width="210" height="210" class="block mx-auto"></canvas>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-center gap-2 text-[11px] mb-5">
+              <span id="qr-guest-code" class="font-mono px-3 py-1 rounded-full bg-white border font-semibold"
+                style="border-color: var(--color-borde); color: var(--color-texto);"></span>
+              <span id="qr-guest-table" class="hidden px-3 py-1 rounded-full font-semibold"
+                style="background-color: rgba(123, 94, 167, 0.14); color: var(--color-acento-oscuro);"></span>
+            </div>
+
+            <button id="btn-download-qr" type="button"
+              class="btn-outline-accent inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-full text-xs uppercase tracking-[0.18em] font-semibold">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5 5-5M12 15V3"/>
+              </svg>
+              <span id="ui-qr-save-btn">Guardar mi QR</span>
+            </button>
+          </div>
+
+          <button id="btn-edit-rsvp-from-qr" type="button"
+            class="text-xs underline underline-offset-4 hover:opacity-80 transition"
+            style="color: var(--color-secundario);">
+            Modificar mi respuesta o pases
+          </button>
+        </div>
+
+        <!-- TARJETA NO ASISTE -->
+        <div id="rsvp-declined-card" class="hidden text-center space-y-4">
+          <div class="rounded-3xl p-6 sm:p-8 border" style="background-color: var(--color-fondo); border-color: var(--color-borde);">
+            <p id="ui-declined-title" class="font-serif-luxury text-3xl font-semibold mb-2" style="color: var(--color-texto);">¡Gracias por avisarnos!</p>
+            <p id="declined-guest-msg" class="text-xs sm:text-sm leading-relaxed" style="color: var(--color-secundario);"></p>
+          </div>
+          <button id="btn-edit-rsvp-from-declined" type="button"
+            class="text-xs underline underline-offset-4 hover:opacity-80 transition"
+            style="color: var(--color-secundario);">
+            ¿Cambiaron tus planes? Actualizar mi respuesta
+          </button>
+        </div>
+
+        <!-- FORMULARIO RSVP -->
+        <form id="rsvp-form" class="space-y-4">
+          <div>
+            <label id="ui-lbl-name" for="rsvp-name" class="block text-xs font-semibold uppercase tracking-[0.14em] mb-1.5" style="color: var(--color-secundario);">Nombre completo *</label>
+            <input id="rsvp-name" type="text" required placeholder="Ej. Familia Ramírez López"
+              class="w-full px-4 py-3 rounded-xl border text-sm outline-none focus:ring-2 focus:ring-purple-500/35 bg-purple-50/25"
+              style="border-color: var(--color-borde);">
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label id="ui-lbl-status" for="rsvp-status" class="block text-xs font-semibold uppercase tracking-[0.14em] mb-1.5" style="color: var(--color-secundario);">¿Nos acompañas? *</label>
+              <select id="rsvp-status"
+                class="w-full px-4 py-3 rounded-xl border text-sm outline-none focus:ring-2 focus:ring-purple-500/35 bg-purple-50/25"
+                style="border-color: var(--color-borde);">
+                <option id="opt-status-yes" value="yes">Sí, ¡ahí estaré!</option>
+                <option id="opt-status-no" value="no">No podré asistir</option>
+              </select>
+            </div>
+
+            <div id="rsvp-guests-wrap">
+              <label id="ui-lbl-guests" for="rsvp-guests" class="block text-xs font-semibold uppercase tracking-[0.14em] mb-1.5" style="color: var(--color-secundario);">No. de personas</label>
+              <select id="rsvp-guests"
+                class="w-full px-4 py-3 rounded-xl border text-sm outline-none focus:ring-2 focus:ring-purple-500/35 bg-purple-50/25"
+                style="border-color: var(--color-borde);">
+                <option value="1">1 persona</option>
+                <option value="2" selected>2 personas</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label id="ui-lbl-diet" for="rsvp-diet" class="block text-xs font-semibold uppercase tracking-[0.14em] mb-1.5" style="color: var(--color-secundario);">Alergias o restricción alimenticia (opcional)</label>
+            <input id="rsvp-diet" type="text" placeholder="Ej. Ninguna / Vegetariano / Sin mariscos"
+              class="w-full px-4 py-3 rounded-xl border text-sm outline-none focus:ring-2 focus:ring-purple-500/35 bg-purple-50/25"
+              style="border-color: var(--color-borde);">
+          </div>
+
+          <div>
+            <label id="ui-lbl-song" for="rsvp-song" class="block text-xs font-semibold uppercase tracking-[0.14em] mb-1.5" style="color: var(--color-secundario);">¿Qué canción le pides al DJ para mis XV? ♪</label>
+            <input id="rsvp-song" type="text" placeholder="Ej. Dancing Queen - ABBA / 17 Años"
+              class="w-full px-4 py-3 rounded-xl border text-sm outline-none focus:ring-2 focus:ring-purple-500/35 bg-purple-50/25"
+              style="border-color: var(--color-borde);">
+          </div>
+
+          <div>
+            <label id="ui-lbl-msg" for="rsvp-message" class="block text-xs font-semibold uppercase tracking-[0.14em] mb-1.5" style="color: var(--color-secundario);">Dedicatoria o buenos deseos para Valentina (opcional)</label>
+            <textarea id="rsvp-message" rows="3" placeholder="Escríbeme un mensajito especial..."
+              class="w-full px-4 py-3 rounded-xl border text-sm outline-none focus:ring-2 focus:ring-purple-500/35 bg-purple-50/25 resize-none"
+              style="border-color: var(--color-borde);"></textarea>
+          </div>
+
+          <button id="rsvp-submit-btn" type="submit"
+            class="btn-accent w-full py-3.5 px-6 rounded-full text-xs sm:text-sm uppercase tracking-[0.2em] font-semibold inline-flex items-center justify-center gap-2.5 shadow-md disabled:opacity-60">
+            <svg id="rsvp-submit-wa-icon" class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M12.031 2C6.51 2 2.02 6.49 2.02 12.01c0 1.76.46 3.48 1.33 4.99L2 22l5.15-1.35a9.97 9.97 0 004.88 1.26h.01c5.52 0 10.01-4.49 10.01-10.01C22.05 6.49 17.55 2 12.031 2zm5.82 14.12c-.25.7-1.44 1.34-2 1.42-.51.08-1.17.11-1.89-.12-.44-.14-1-.33-1.72-.64-3.03-1.31-5.01-4.38-5.16-4.58-.15-.2-1.23-1.64-1.23-3.13 0-1.49.78-2.22 1.06-2.52.28-.3.61-.38.81-.38.2 0 .41.01.58.01.19.01.44-.07.69.53.25.6.86 2.1.94 2.25.08.15.13.33.03.53-.1.2-.15.33-.3.5-.15.18-.32.4-.46.53-.15.15-.31.31-.13.62.18.3.8 1.32 1.72 2.14 1.18 1.05 2.18 1.38 2.48 1.53.3.15.48.13.66-.08.18-.2.76-.88.96-1.18.2-.3.4-.25.68-.15.28.1 1.77.83 2.07.98.3.15.51.23.58.35.08.13.08.73-.17 1.43z"/>
+            </svg>
+            <span id="rsvp-submit-text">Confirmar por WhatsApp</span>
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         12. PIE DE PÁGINA + CRÉDITO COMERCIAL E-VITE STUDIO
+         ======================================================================= -->
+    <footer class="pt-12 pb-24 px-5 text-center border-t" style="border-color: var(--color-borde);">
+      <p id="footer-nombres" class="font-script text-5xl sm:text-6xl mb-2" style="color: var(--color-acento);"></p>
+      <p id="footer-despedida" class="font-serif-luxury italic text-lg mb-7" style="color: var(--color-secundario);"></p>
+
+      <div class="pt-6 border-t max-w-xs mx-auto flex flex-col items-center gap-3.5" style="border-color: var(--color-borde);">
+        <p id="footer-estudio" class="text-[11px] uppercase tracking-[0.24em] font-medium opacity-80" style="color: var(--color-secundario);"></p>
+        <a id="footer-studio-cta" href="#" target="_blank" rel="noopener noreferrer"
+          class="btn-outline-accent inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full text-[11px] uppercase tracking-[0.16em] font-semibold shadow-sm">
+          <svg class="w-4 h-4 shrink-0" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M12.031 2C6.51 2 2.02 6.49 2.02 12.01c0 1.76.46 3.48 1.33 4.99L2 22l5.15-1.35a9.97 9.97 0 004.88 1.26h.01c5.52 0 10.01-4.49 10.01-10.01C22.05 6.49 17.55 2 12.031 2zm5.82 14.12c-.25.7-1.44 1.34-2 1.42-.51.08-1.17.11-1.89-.12-.44-.14-1-.33-1.72-.64-3.03-1.31-5.01-4.38-5.16-4.58-.15-.2-1.23-1.64-1.23-3.13 0-1.49.78-2.22 1.06-2.52.28-.3.61-.38.81-.38.2 0 .41.01.58.01.19.01.44-.07.69.53.25.6.86 2.1.94 2.25.08.15.13.33.03.53-.1.2-.15.33-.3.5-.15.18-.32.4-.46.53-.15.15-.31.31-.13.62.18.3.8 1.32 1.72 2.14 1.18 1.05 2.18 1.38 2.48 1.53.3.15.48.13.66-.08.18-.2.76-.88.96-1.18.2-.3.4-.25.68-.15.28.1 1.77.83 2.07.98.3.15.51.23.58.35.08.13.08.73-.17 1.43z"/>
+          </svg>
+          <span id="footer-studio-cta-text">¡Quiero una invitación así!</span>
+        </a>
+      </div>
+    </footer>
+
+  </main>
+
+  <!-- =========================================================================
+       MODAL LIGHTBOX DE GALERÍA
+       ========================================================================= -->
+  <div id="lightbox" class="fixed inset-0 z-50 hidden bg-[#170E22]/92 backdrop-blur-sm flex items-center justify-center p-4">
+    <button id="lb-close" type="button" aria-label="Cerrar foto"
+      class="absolute top-5 right-5 w-11 h-11 rounded-full bg-white/10 text-white hover:bg-white/20 flex items-center justify-center text-xl transition">
+      ✕
+    </button>
+    <button id="lb-prev" type="button" aria-label="Foto anterior"
+      class="absolute left-3 sm:left-6 w-11 h-11 rounded-full bg-white/10 text-white hover:bg-white/20 flex items-center justify-center text-2xl transition">
+      ‹
+    </button>
+    <img id="lb-img" src="" alt="Foto ampliada" class="max-h-[85vh] max-w-[90vw] rounded-2xl shadow-2xl object-contain">
+    <button id="lb-next" type="button" aria-label="Foto siguiente"
+      class="absolute right-3 sm:right-6 w-11 h-11 rounded-full bg-white/10 text-white hover:bg-white/20 flex items-center justify-center text-2xl transition">
+      ›
+    </button>
+  </div>
+
+  <!-- =========================================================================
+       MODAL DE PASE QR PARA GUARDAR EN GALERÍA (100% COMPATIBLE CON MÓVIL)
+       ========================================================================= -->
+  <div id="qr-save-modal" class="fixed inset-0 z-[70] hidden bg-[#170E22]/85 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="relative w-full max-w-sm rounded-3xl bg-white p-5 sm:p-6 shadow-2xl border text-center max-h-[92svh] overflow-y-auto"
+      style="border-color: var(--color-borde);">
+      <button id="btn-qr-modal-close" type="button" aria-label="Cerrar pase"
+        class="absolute top-3.5 right-3.5 w-9 h-9 rounded-full bg-purple-50 text-purple-900 hover:bg-purple-100 flex items-center justify-center text-base transition">
+        ✕
+      </button>
+
+      <p id="ui-qrmodal-title" class="font-serif-luxury text-2xl font-semibold mb-1 pr-6" style="color: var(--color-texto);">
+        Tu Pase de Acceso QR
+      </p>
+      <p id="ui-qrmodal-hint" class="text-xs leading-relaxed mb-4" style="color: var(--color-secundario);">
+        Mantén presionada la imagen y elige «Guardar en Fotos», o usa los botones de abajo:
+      </p>
+
+      <div class="rounded-2xl overflow-hidden border shadow-md mb-4 bg-purple-50/40" style="border-color: var(--color-borde);">
+        <img id="qr-preview-img" src="" alt="Pase QR descargable" class="w-full h-auto block select-auto" style="-webkit-touch-callout: default;">
+      </div>
+
+      <div class="flex flex-col gap-2.5">
+        <button id="btn-qr-modal-share" type="button"
+          class="hidden btn-accent w-full py-3 px-4 rounded-full text-xs uppercase tracking-[0.16em] font-semibold inline-flex items-center justify-center gap-2">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M12 3v12m0-12l-4 4m4-4l4 4"/>
+          </svg>
+          <span id="ui-qrmodal-share">Guardar en Fotos / Compartir</span>
+        </button>
+
+        <button id="btn-qr-modal-download" type="button"
+          class="btn-outline-accent w-full py-2.5 px-4 rounded-full text-xs uppercase tracking-[0.16em] font-semibold inline-flex items-center justify-center gap-2">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5 5-5M12 15V3"/>
+          </svg>
+          <span id="ui-qrmodal-dl">Descargar archivo (.PNG)</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       CONFIGURACIÓN DEL EVENTO — SOLO EDITA ESTE BLOQUE PARA PERSONALIZAR
+       Nota sobre las fotos:
+       Las rutas apuntan a tu carpeta local "img/" (portada.jpg, sobre.jpg,
+       salon.jpg, gal1.jpg ... gal6.jpg). Mientras no existan en la vista previa,
+       cargan respaldos elegantes automáticamente para que veas el diseño completo.
+       ========================================================================= -->
+  <script>
+    // Rutas directas desde GitHub Pages (evita bloqueos de Safari/iPad con enlaces github.com/blob?raw=true)
+    const ASSET_BASE = (window.location.hostname.includes("github.io") || window.location.hostname.includes("pages.dev"))
+      ? "./DemoXV_VIP/"
+      : "https://evitestudio.github.io/demodiamante/XV/DemoXV_VIP/";
+
+    const FALLBACK_IMAGES = {
+      portada: "https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=1200&q=80",
+      sobre: "https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=1200&q=80",
+      ceremonia: "https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=900&q=80",
+      salon: "https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?auto=format&fit=crop&w=900&q=80",
+      galeria: [
+        "https://placehold.co/800x1000/3D2959/E6CE9A?text=img%2Fgal1.jpg+%C2%B7+Con+Pap%C3%A1",
+        "https://placehold.co/800x1000/563D7C/FAF6FC?text=img%2Fgal2.jpg+%C2%B7+Vestido+Corto",
+        "https://placehold.co/800x1000/6D4F98/FAF6FC?text=img%2Fgal3.jpg+%C2%B7+Jard%C3%ADn+Flores",
+        "https://placehold.co/800x1000/7B5EA7/FFF8E8?text=img%2Fgal4.jpg+%C2%B7+Retrato+Perfil",
+        "https://placehold.co/800x1000/4B346E/E6CE9A?text=img%2Fgal5.jpg+%C2%B7+Jard%C3%ADn+2",
         "https://placehold.co/800x1000/35234E/E6CE9A?text=img%2Fgal6.jpg+%C2%B7+Vestido+Lila"
       ]
     };
@@ -26,7 +1037,7 @@
 
         fechaISO: "2027-10-23T17:00:00",
         duracionHoras: 7,
-        ubicacionCalendario: "Salón Palais Lavanda, Polanco, Ciudad de México"
+        ubicacionCalendario: "Salón Los Candiles, Granada, Miguel Hidalgo, Ciudad de México"
       },
 
       // 2. Paleta Lavanda Real + Dorado Candelabro (extraída del vestido)
@@ -39,18 +1050,16 @@
         secundario: "#6D6278"
       },
 
-      // 3. Fotos principales (solo coloca tus fotos comprimidas dentro de la carpeta img/)
-      //    portada.jpg  -> 17931321.jpg (vestido lila amplio viendo a cámara)
-      //    sobre.jpg    -> 17931231.jpg (retrato perfil/espalda con tiara y luces doradas)
+      // 3. Fotos principales conectadas directo a tu carpeta DemoXV_VIP
       fotos: {
-        portada: "https://github.com/evitestudio/evitestudio.github.io/blob/main/demodiamante/XV/DemoXV_VIP/portadaXVvip.jpg?raw=true",
-        sobreFondo: "https://github.com/evitestudio/evitestudio.github.io/blob/main/demodiamante/XV/DemoXV_VIP/SobreXVvip.jpg?raw=true"
+        portada: ASSET_BASE + "portadaXVvip.jpg",
+        sobreFondo: ASSET_BASE + "SobreXVvip.jpg"
       },
 
-      // 4. Música de fondo
+      // 4. Música de fondo (enlace directo raw sin redirecciones para compatibilidad con iOS/Safari)
       musica: {
         mostrar: true,
-        url: "https://github.com/evitestudio/Canciones/raw/refs/heads/main/Bruno%20Mars%20-%20Just%20the%20way%20you%20are.mp3"
+        url: "https://raw.githubusercontent.com/evitestudio/Canciones/refs/heads/main/Bruno%20Mars%20-%20Just%20the%20way%20you%20are.mp3"
       },
 
       // 5. Padres y Padrinos (estructura oficial de XV Años)
@@ -79,7 +1088,6 @@
       },
 
       // 7. Ubicaciones (Misa y Recepción)
-      //    salon.jpg -> 17931471.jpg (el salón decorado vacío en lila y dorado)
       ubicaciones: [
         {
           tipo: "Misa de Acción de Gracias",
@@ -96,7 +1104,7 @@
           hora: "7:00 P.M.",
           lugar: "Salón Los Candiles",
           direccion: "Av. Ejército Nacional Mexicano 613-Mezzanine, Granada, Miguel Hidalgo, CDMX",
-          foto: "https://github.com/evitestudio/evitestudio.github.io/blob/main/demodiamante/XV/DemoXV_VIP/Sal%C3%B3nXVvip.jpg?raw=true",
+          foto: ASSET_BASE + "Sal%C3%B3nXVvip.jpg",
           fallbackFoto: FALLBACK_IMAGES.salon,
           mapsUrl: "https://maps.app.goo.gl/krtEhX4XBR6yfkANA",
           wazeUrl: "https://ul.waze.com/ul?place=ChIJb4QgVAQC0oUR94T5lqVU-Is&ll=19.43902090%2C-99.19751840&navigate=yes&utm_campaign=live_map&utm_source=waze_website&utm_medium=lm_share_location"
@@ -172,16 +1180,16 @@
       //     gal3.jpg -> 17894277.jpg (Sesión jardín con canasta viendo a cámara)
       //     gal4.jpg -> 17931231.jpg (Perfil con tiara)
       //     gal5.jpg -> 17894275.jpg (Sesión jardín mirando flor)
-      //     gal6.jpg -> 17931321.jpg (Vestido princesa lila)
+      // 11. Galería Pre-XV conectada directo a tu carpeta DemoXV_VIP
       galeria: {
         mostrar: true,
         imagenes: [
-          "https://github.com/evitestudio/evitestudio.github.io/blob/main/demodiamante/XV/DemoXV_VIP/GF1.jpg?raw=true",
-          "https://github.com/evitestudio/evitestudio.github.io/blob/main/demodiamante/XV/DemoXV_VIP/GF2.jpg?raw=true",
-          "https://github.com/evitestudio/evitestudio.github.io/blob/main/demodiamante/XV/DemoXV_VIP/GF3.jpg?raw=true",
-          "https://github.com/evitestudio/evitestudio.github.io/blob/main/demodiamante/XV/DemoXV_VIP/GF4.jpg?raw=true",
-          "https://github.com/evitestudio/evitestudio.github.io/blob/main/demodiamante/XV/DemoXV_VIP/GF5.jpg?raw=true",
-          "https://github.com/evitestudio/evitestudio.github.io/blob/main/demodiamante/XV/DemoXV_VIP/GF7.jpg?raw=true"
+          ASSET_BASE + "GF1.jpg",
+          ASSET_BASE + "GF2.jpg",
+          ASSET_BASE + "GF3.jpg",
+          ASSET_BASE + "GF4.jpg",
+          ASSET_BASE + "GF5.jpg",
+          ASSET_BASE + "GF7.jpg"
         ]
       },
 
