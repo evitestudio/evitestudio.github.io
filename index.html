@@ -2025,6 +2025,7 @@
       },
       fotos: {
         bodaDiamante: ASSET_BASE + "ImagenesinvitacionBoda/BodaPremium/portada2.jpg",
+        xvValentina: ASSET_BASE + "demodiamante/XV/DemoXV_VIP/portadaXVvip.jpg",
         xvSofia: ASSET_BASE + "Imagenesdeinvitacionde15/DemoSofia/portada.jpg",
         bodaOswaldo: ASSET_BASE + "ImagenesinvitacionBoda/DemoBoda/portadabodademo.jpg",
         pdfXv: ASSET_BASE + "InvitacionesPDF/FOTO_XV.jpeg",
@@ -2109,13 +2110,13 @@
               boton: "Copiar datos"
             },
             {
-              tab: "XV Años",
-              eyebrow: "100% adaptable",
-              titulo: "Mis XV · Sofía",
-              sub: "Galería deslizable, cuenta regresiva y GPS",
-              extra: "Personalizamos colores, tipografía, fotos y música para Bodas, XV Años o Bautizos.",
-              foto: STUDIO_CONFIG.fotos.xvSofia,
-              boton: "Explorar galería"
+              tab: "XV VIP",
+              eyebrow: "Ecosistema XV Años",
+              titulo: "Mis XV · Valentina",
+              sub: "Paleta a tu vestido, Pase QR, Panel y ES | EN",
+              extra: "Personalizamos colores, música, galería y pases exactos por familia para XV Años y Bodas.",
+              foto: STUDIO_CONFIG.fotos.xvValentina,
+              boton: "Ver Demo XV VIP"
             }
           ],
           slideOf: "de"
@@ -2186,6 +2187,19 @@
               panelUrl: "https://evitestudio.github.io/demodiamante/panel.html",
               accessNoteHtml: "Prueba en vivo: código QR <code>VAL01</code> en la invitación · PIN del Panel: <code>1234</code>",
               descripcion: "Nuestra experiencia más completa: sobre con lacre, música, clima en vivo, tarjeta bancaria 3D, botón bilingüe ES/EN, Pase QR descargable y Panel de Novios en tiempo real con organizador de mesas y escáner en puerta."
+            },
+            {
+              titulo: "XV Años Valentina — Ecosistema Diamante VIP",
+              categorias: ["vip", "xv"],
+              esVip: true,
+              formato: "DIAMANTE VIP · ES | EN",
+              nivel: "★ Edición XV Años",
+              imagen: STUDIO_CONFIG.fotos.xvValentina,
+              imgPos: "center 20%",
+              demoUrl: "https://evitestudio.github.io/demodiamante/XV/",
+              panelUrl: "https://evitestudio.github.io/demodiamante/XV/panel.html",
+              accessNoteHtml: "Prueba en vivo: código QR <code>VAL01</code> en la invitación · PIN del Panel: <code>1234</code>",
+              descripcion: "Diseñada en paleta Lavanda Real y Dorado inspirada en el vestido: sobre con corona y música, clima en vivo, tarjeta 3D, petición de canción al DJ, botón bilingüe ES/EN, Pase QR y Panel de Anfitriones con control de mesas y puerta."
             },
             {
               titulo: "XV Años Sofía",
@@ -2540,13 +2554,13 @@
               boton: "Copy details"
             },
             {
-              tab: "Quinceañera",
-              eyebrow: "100% Custom",
-              titulo: "Sofía's XV",
-              sub: "Photo gallery, live countdown & GPS maps",
-              extra: "We tailor every palette, font, song, and layout for Weddings, Quinceañeras, and Baptisms.",
-              foto: STUDIO_CONFIG.fotos.xvSofia,
-              boton: "View gallery"
+              tab: "XV VIP",
+              eyebrow: "Quinceañera VIP",
+              titulo: "Valentina's XV",
+              sub: "Dress-matched palette, QR Pass, Panel & ES | EN",
+              extra: "We tailor every palette, song, gallery, and exact family pass for Quinceañeras and Weddings.",
+              foto: STUDIO_CONFIG.fotos.xvValentina,
+              boton: "View XV VIP Demo"
             }
           ],
           slideOf: "of"
@@ -2617,6 +2631,19 @@
               panelUrl: "https://evitestudio.github.io/demodiamante/panel.html",
               accessNoteHtml: "Try it live: enter VIP code <code>VAL01</code> in RSVP · Host Panel PIN: <code>1234</code>",
               descripcion: "Our flagship experience: wax-seal envelope, music, live weather, 3D flipping gift card, bilingual ES/EN switch, downloadable QR Pass, and a real-time Host Dashboard with seating planner & QR scanner."
+            },
+            {
+              titulo: "Valentina's Quinceañera — Diamond VIP Ecosystem",
+              categorias: ["vip", "xv"],
+              esVip: true,
+              formato: "DIAMOND VIP · ES | EN",
+              nivel: "★ Quinceañera VIP",
+              imagen: STUDIO_CONFIG.fotos.xvValentina,
+              imgPos: "center 20%",
+              demoUrl: "https://evitestudio.github.io/demodiamante/XV/?lang=en",
+              panelUrl: "https://evitestudio.github.io/demodiamante/XV/panel.html",
+              accessNoteHtml: "Try it live: enter VIP code <code>VAL01</code> in RSVP · Host Panel PIN: <code>1234</code>",
+              descripcion: "Crafted in Royal Lavender & Gold matched to the gown: crown wax-seal envelope with music, live weather, 3D gift card, DJ song requests, bilingual ES/EN switch, offline QR Pass & Live Host Dashboard."
             },
             {
               titulo: "Sofía's Quinceañera",
@@ -3022,7 +3049,7 @@
 
       let visualHtml = "";
       if (s.foto) {
-        visualHtml = `<img src="${s.foto}" alt="${s.titulo}" onerror="this.src='https://placehold.co/600x400/1C1C1C/DFC58B?text=E-Vite+Studio'" style="width:100%; height:148px; object-fit:cover; border-radius:14px; margin-bottom:12px; border:1px solid rgba(198,167,105,0.42);" />`;
+        visualHtml = `<img src="${s.foto}" alt="${s.titulo}" onerror="this.src='https://placehold.co/600x400/1C1C1C/DFC58B?text=E-Vite+Studio'" style="width:100%; height:148px; object-fit:cover; object-position:center 20%; border-radius:14px; margin-bottom:12px; border:1px solid rgba(198,167,105,0.42);" />`;
       } else if (s.qrDemo) {
         visualHtml = `
           <div style="width:118px; height:118px; margin:4px auto 12px; background:#FFFFFF; border-radius:14px; border:1px solid rgba(198,167,105,0.45); display:flex; align-items:center; justify-content:center; padding:10px; box-shadow:0 8px 18px rgba(0,0,0,0.06);">
@@ -3164,7 +3191,7 @@
         return `
           <article class="demo-card ${item.esVip ? "demo-vip" : ""}">
             <div class="demo-media">
-              <img src="${item.imagen}" alt="${item.titulo}" onerror="this.src='https://placehold.co/800x600/1C1C1C/DFC58B?text=${encodeURIComponent(item.titulo)}'" />
+              <img src="${item.imagen}" alt="${item.titulo}" style="object-position:${item.imgPos || "center center"};" onerror="this.src='https://placehold.co/800x600/1C1C1C/DFC58B?text=${encodeURIComponent(item.titulo)}'" />
               <span class="demo-badge">${item.formato}</span>
               <span class="demo-tier-tag">${item.nivel}</span>
             </div>
