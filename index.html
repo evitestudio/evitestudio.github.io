@@ -8,9 +8,9 @@
 
   <meta property="og:title" content="E-Vite Studio | Invitaciones Digitales de Alta Gama" />
   <meta property="og:description" content="Invitaciones Web interactivas, versión bilingüe ES/EN, Pase QR y Panel de Control en tiempo real. México y EE. UU." />
-  <meta property="og:image" content="https://github.com/evitestudio/evitestudio.github.io/blob/main/Marca/Logo.jpeg?raw=true" />
+  <meta property="og:image" content="https://evitestudio.github.io/Marca/Logo.jpeg" />
   <meta property="og:type" content="website" />
-  <link rel="icon" type="image/jpeg" href="https://github.com/evitestudio/evitestudio.github.io/blob/main/Marca/Logo.jpeg?raw=true" />
+  <link rel="icon" type="image/jpeg" href="https://evitestudio.github.io/Marca/Logo.jpeg" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -2006,10 +2006,16 @@
   </div>
 
   <script>
+    // Carga las imágenes directamente desde GitHub Pages (mismo origen, sin redirecciones de github.com/blob?raw=true
+    // que Safari en iOS/iPadOS y otros navegadores bloquean o limitan).
+    const ASSET_BASE = (window.location.hostname.includes("github.io") || window.location.hostname.includes("pages.dev"))
+      ? "./"
+      : "https://evitestudio.github.io/";
+
     const STUDIO_CONFIG = {
       marca: {
         nombre: "E-Vite Studio",
-        logoUrl: "https://github.com/evitestudio/evitestudio.github.io/blob/main/Marca/Logo.jpeg?raw=true"
+        logoUrl: ASSET_BASE + "Marca/Logo.jpeg"
       },
       whatsapp: "525566287099",
       redes: {
@@ -2018,11 +2024,11 @@
         tiktok: ""
       },
       fotos: {
-        bodaDiamante: "https://github.com/evitestudio/evitestudio.github.io/blob/main/ImagenesinvitacionBoda/BodaPremium/portada2.jpg?raw=true",
-        xvSofia: "https://github.com/evitestudio/evitestudio.github.io/blob/main/Imagenesdeinvitacionde15/DemoSofia/portada.jpg?raw=true",
-        bodaOswaldo: "https://github.com/evitestudio/evitestudio.github.io/blob/main/ImagenesinvitacionBoda/DemoBoda/portadabodademo.jpg?raw=true",
-        pdfXv: "https://github.com/evitestudio/evitestudio.github.io/blob/0736ceda3f70b311774d87fda99d995d7edcd94e/InvitacionesPDF/FOTO_XV.jpeg?raw=true",
-        pdfBoda: "https://github.com/evitestudio/evitestudio.github.io/blob/main/InvitacionesPDF/FOTO_BODA.jpeg?raw=true"
+        bodaDiamante: ASSET_BASE + "ImagenesinvitacionBoda/BodaPremium/portada2.jpg",
+        xvSofia: ASSET_BASE + "Imagenesdeinvitacionde15/DemoSofia/portada.jpg",
+        bodaOswaldo: ASSET_BASE + "ImagenesinvitacionBoda/DemoBoda/portadabodademo.jpg",
+        pdfXv: ASSET_BASE + "InvitacionesPDF/FOTO_XV.jpeg",
+        pdfBoda: ASSET_BASE + "InvitacionesPDF/FOTO_BODA.jpeg"
       }
     };
 
