@@ -1,0 +1,2017 @@
+        "https://placehold.co/800x1000/35234E/E6CE9A?text=img%2Fgal6.jpg+%C2%B7+Vestido+Lila"
+      ]
+    };
+
+    const CONFIG = {
+      // 0. Configuración bilingüe
+      idioma: {
+        habilitarBilingue: true,
+        porDefecto: "es",
+        detectarNavegador: false
+      },
+
+      // 1. Datos generales de los XV Años (Español)
+      evento: {
+        tituloPestana: "Mis XV Años · Valentina",
+        faviconUrl: "",
+        etiquetaSobre: "Te invito a celebrar",
+        tipoEvento: "MIS XV AÑOS",
+        nombres: "Valentina",
+        monograma: "V",
+        fraseSuperior: "Con la bendición de Dios y el amor de mis padres",
+        fechaTexto: "23 de Octubre de 2027",
+        cita: "“Hoy comienza una nueva etapa llena de sueños, magia y alegría; nada me hará más feliz que compartirla contigo.”",
+        mensajeSobre: "Una noche mágica está por comenzar y deseo de corazón que seas parte de este gran sueño.",
+        despedida: "¡Gracias por acompañarme en la noche más especial de mi vida!",
+
+        fechaISO: "2027-10-23T17:00:00",
+        duracionHoras: 7,
+        ubicacionCalendario: "Salón Palais Lavanda, Polanco, Ciudad de México"
+      },
+
+      // 2. Paleta Lavanda Real + Dorado Candelabro (extraída del vestido)
+      colores: {
+        fondo: "#F9F6FC",
+        acento: "#7B5EA7",
+        acentoOscuro: "#563D7C",
+        oro: "#C5A059",
+        texto: "#2B2233",
+        secundario: "#6D6278"
+      },
+
+      // 3. Fotos principales (solo coloca tus fotos comprimidas dentro de la carpeta img/)
+      //    portada.jpg  -> 17931321.jpg (vestido lila amplio viendo a cámara)
+      //    sobre.jpg    -> 17931231.jpg (retrato perfil/espalda con tiara y luces doradas)
+      fotos: {
+        portada: "img/portada.jpg",
+        sobreFondo: "img/sobre.jpg"
+      },
+
+      // 4. Música de fondo
+      musica: {
+        mostrar: true,
+        url: "https://github.com/evitestudio/Canciones/raw/refs/heads/main/Ed%20Sheeran%20-%20Perfect.mp3"
+      },
+
+      // 5. Padres y Padrinos (estructura oficial de XV Años)
+      familias: {
+        mostrar: true,
+        intro: "Con el amor incondicional que me han dado y la bendición de Dios, celebramos juntos este sueño:",
+        grupos: [
+          {
+            titulo: "Mis Padres",
+            nombres: ["Ing. Carlos Eduardo Mendoza", "Sra. Mariana Delgado de Mendoza"]
+          },
+          {
+            titulo: "Mis Padrinos de Honor",
+            nombres: ["Lic. Alejandro Navarro Ruiz", "Sra. Valeria Torres de Navarro"]
+          }
+        ]
+      },
+
+      // 6. Clima en vivo (Open-Meteo · Ciudad de México)
+      clima: {
+        mostrar: true,
+        ciudad: "Polanco, Ciudad de México",
+        latitud: 19.4336,
+        longitud: -99.1908,
+        notaTemporada: "Clima esperado en Octubre: tarde templada (22°C) y noche fresca (11°C). Sugerimos llevar chal o saco ligero para la salida."
+      },
+
+      // 7. Ubicaciones (Misa y Recepción)
+      //    salon.jpg -> 17931471.jpg (el salón decorado vacío en lila y dorado)
+      ubicaciones: [
+        {
+          tipo: "Misa de Acción de Gracias",
+          hora: "5:00 P.M.",
+          lugar: "Parroquia de San Agustín",
+          direccion: "Av. Horacio 921, Polanco III Sección, Miguel Hidalgo, CDMX",
+          foto: "img/ceremonia.jpg",
+          fallbackFoto: FALLBACK_IMAGES.ceremonia,
+          mapsUrl: "https://www.google.com/maps/search/?api=1&query=Parroquia+de+San+Agustin+Polanco+CDMX",
+          wazeUrl: "https://waze.com/ul?q=Parroquia+de+San+Agustin+Polanco+CDMX"
+        },
+        {
+          tipo: "Recepción y Fiesta",
+          hora: "7:00 P.M.",
+          lugar: "Salón Palais Lavanda",
+          direccion: "Av. Ejército Nacional 843, Granada, Miguel Hidalgo, CDMX",
+          foto: "img/salon.jpg",
+          fallbackFoto: FALLBACK_IMAGES.salon,
+          mapsUrl: "https://www.google.com/maps/search/?api=1&query=Polanco+Ciudad+de+Mexico",
+          wazeUrl: "https://waze.com/ul?q=Polanco+Ciudad+de+Mexico"
+        }
+      ],
+
+      // 8. Itinerario oficial de XV Años
+      itinerario: {
+        mostrar: true,
+        pasos: [
+          { hora: "5:00 P.M.", titulo: "Misa de Acción de Gracias", detalle: "Acompáñame a agradecer por estos 15 años de vida.", icono: "church" },
+          { hora: "7:00 P.M.", titulo: "Recepción y Cóctel", detalle: "Bienvenida, fotos en el jardín y bebidas sin alcohol.", icono: "cocktail" },
+          { hora: "8:30 P.M.", titulo: "Entrada, Vals y Zapatilla", detalle: "El momento más esperado junto a mis papás y chambelanes.", icono: "crown" },
+          { hora: "9:30 P.M.", titulo: "Cena y Brindis", detalle: "Menú de gala de tres tiempos y palabras de mi familia.", icono: "dinner" },
+          { hora: "10:30 P.M.", titulo: "Baile Sorpresa y ¡Fiesta!", detalle: "DJ en vivo, pista iluminada y celebración toda la noche.", icono: "party" }
+        ]
+      },
+
+      // 9. Código de Vestimenta + Paleta sugerida + Lila/Lavanda reservado
+      vestimenta: {
+        mostrar: true,
+        titulo: "Formal / Gala",
+        descripcion: "Queremos que brilles y te sientas increíble celebrando conmigo esta noche tan especial.",
+        mujeres: "Vestido largo o midi de noche en tonos elegantes de la paleta sugerida.",
+        hombres: "Traje formal oscuro o en tonos neutros con corbata o moño.",
+        paletaSugerida: [
+          { nombre: "Rosa Palo", hex: "#E6B8C4" },
+          { nombre: "Azul Serenidad", hex: "#7B92B2" },
+          { nombre: "Verde Salvia", hex: "#8AA18B" },
+          { nombre: "Dorado Champán", hex: "#D8BE8B" },
+          { nombre: "Ciruela", hex: "#4E3152" }
+        ],
+        notaColorReservado: "✦ Agradecemos reservar los tonos lila y lavanda exclusivamente para la festejada."
+      },
+
+      // 10. Mesa de Regalos y Tarjeta Bancaria 3D (Lluvia de Sobres)
+      regalos: {
+        mostrar: true,
+        intro: "Tu presencia y cariño son mi mejor regalo. Si deseas tener un detalle adicional conmigo, te comparto mis opciones de mesa de regalos y lluvia de sobres:",
+        tiendas: [
+          {
+            nombre: "Liverpool",
+            numeroEvento: "51840215",
+            url: "https://mesaderegalos.liverpool.com.mx/"
+          },
+          {
+            nombre: "Amazon",
+            numeroEvento: "XV-VALENTINA-27",
+            url: "https://www.amazon.com.mx/"
+          },
+          {
+            nombre: "Palacio de Hierro",
+            numeroEvento: "409515",
+            url: "https://www.elpalaciodehierro.com/celebra"
+          }
+        ],
+        tarjetaBancaria: {
+          mostrar: true,
+          descripcion: "En la recepción contaremos con un buzón especial de sobres, o si prefieres realizar una transferencia, toca la tarjeta para ver la CLABE y copiarla en un toque.",
+          banco: "BBVA México",
+          titular: "Mariana Delgado (Mamá de Valentina)",
+          numeroTarjeta: "4152 3138 7415 2027",
+          clabe: "012180015984321509",
+          cuenta: "1598432150",
+          concepto: "Regalo XV Valentina",
+          anioEtiqueta: "OCT / 27"
+        }
+      },
+
+      // 11. Galería Pre-XV (coloca tus 6 fotos seleccionadas dentro de img/)
+      //     gal1.jpg -> 17931245.jpg (Papá besándole la frente)
+      //     gal2.jpg -> 17931229.jpg (Vestido corto lila con tenis blancos)
+      //     gal3.jpg -> 17894277.jpg (Sesión jardín con canasta viendo a cámara)
+      //     gal4.jpg -> 17931231.jpg (Perfil con tiara)
+      //     gal5.jpg -> 17894275.jpg (Sesión jardín mirando flor)
+      //     gal6.jpg -> 17931321.jpg (Vestido princesa lila)
+      galeria: {
+        mostrar: true,
+        imagenes: [
+          "img/gal1.jpg",
+          "img/gal2.jpg",
+          "img/gal3.jpg",
+          "img/gal4.jpg",
+          "img/gal5.jpg",
+          "img/gal6.jpg"
+        ]
+      },
+
+      // 12. Hospedaje sugerido
+      hospedaje: {
+        mostrar: true,
+        hoteles: [
+          {
+            nombre: "Camino Real Polanco",
+            detalle: "A 6 min del salón · Tarifa preferencial con el código: XV-VALENTINA",
+            telefono: "55 5263 8888",
+            url: "https://www.google.com/maps/search/?api=1&query=Camino+Real+Polanco+CDMX"
+          },
+          {
+            nombre: "Hyatt Regency Mexico City",
+            detalle: "A 8 min de la parroquia · Estacionamiento y desayuno incluidos",
+            telefono: "55 5083 1234",
+            url: "https://www.google.com/maps/search/?api=1&query=Hyatt+Regency+Mexico+City"
+          }
+        ]
+      },
+
+      // 13. Notas importantes y Hashtag
+      notas: {
+        mostrar: true,
+        lista: [
+          { titulo: "Acceso con Pase QR", texto: "Al confirmar tu asistencia recibirás tu Pase QR personal con tus lugares asignados. Guárdalo en tu galería para agilizar tu entrada." },
+          { titulo: "Estacionamiento", texto: "El salón cuenta con servicio de Valet Parking en la entrada principal toda la noche." },
+          { titulo: "Puntualidad", texto: "La Misa de Acción de Gracias comenzará puntualmente a las 5:00 P.M.; sugerimos llegar 15 minutos antes." },
+          { titulo: "Pases Personales", texto: "Con mucho cariño hemos reservado los lugares exactos indicados en tu invitación para brindarte el mejor servicio." }
+        ],
+        hashtag: "#MisXVValentina"
+      },
+
+      // 14. Confirmación VIP en vivo (Google Sheets + Pase QR) y respaldo WhatsApp
+      rsvp: {
+        apiUrl: "https://script.google.com/macros/s/AKfycby0Ze8GeMzY519fFn84Vsn1o5w5TH52M_Iglf1nBbOsURJG2xRg6U1anxMzpbRxtp9L/exec",
+        mostrarBuscadorCodigo: true,
+        whatsappNumero: "5215566287099",
+        fechaLimiteTexto: "Por favor confírmanos tu asistencia antes del 1 de Octubre de 2027.",
+        maxPasesPorDefecto: 5
+      },
+
+      // 15. Pie de página comercial de E-Vite Studio
+      estudio: {
+        nombreCredito: "Diseñado por E-Vite Studio",
+        mostrarBoton: true,
+        textoBoton: "¡Quiero una invitación así!",
+        whatsappNegocio: "5215566287099",
+        mensajeWhatsApp: "¡Hola E-Vite Studio! Vi la invitación Diamante VIP de los XV Años de Valentina y me encantó. ¡Quiero cotizar una para mi evento!"
+      },
+
+      // 16. Traducción editorial en inglés (Quinceañera US & Bilingual Families)
+      en: {
+        evento: {
+          tituloPestana: "Valentina's Quinceañera",
+          etiquetaSobre: "You are warmly invited to",
+          tipoEvento: "MY QUINCEAÑERA",
+          fraseSuperior: "With God's blessing and the love of my parents",
+          fechaTexto: "October 23, 2027",
+          cita: "“Today begins a new chapter filled with dreams, magic, and joy; nothing will make me happier than celebrating it with you.”",
+          mensajeSobre: "A magical evening is about to begin, and I would be truly honored to have you be part of this dream.",
+          despedida: "Thank you for celebrating the most unforgettable night of my life!"
+        },
+        familias: {
+          intro: "With the unconditional love they have given me and God's blessing, we celebrate this dream together:",
+          titulosGrupos: [
+            "My Parents",
+            "My Godparents of Honor"
+          ]
+        },
+        clima: {
+          notaTemporada: "Expected October weather: mild afternoon (72°F / 22°C) and crisp evening (52°F / 11°C). We suggest bringing a shawl or light wrap."
+        },
+        ubicacionesTipos: [
+          "Thanksgiving Mass",
+          "Reception & Celebration"
+        ],
+        itinerarioPasos: [
+          { titulo: "Thanksgiving Mass", detalle: "Join me in giving thanks for 15 wonderful years." },
+          { titulo: "Welcome Reception", detalle: "Garden photos, music, and refreshing mocktails." },
+          { titulo: "Grand Entrance & Waltz", detalle: "The highlight of the evening with my family and court." },
+          { titulo: "Dinner & Toast", detalle: "Three-course gala dinner and heartfelt speeches." },
+          { titulo: "Surprise Dance & Party!", detalle: "Live DJ, illuminated dance floor, and dancing all night." }
+        ],
+        vestimenta: {
+          titulo: "Formal / Gala Attire",
+          descripcion: "We want you to feel radiant and comfortable celebrating this unforgettable night with me.",
+          mujeres: "Floor-length or midi evening gown in any shade from our suggested palette.",
+          hombres: "Dark or neutral tailored suit with tie or bow tie.",
+          paletaNombres: ["Dusty Rose", "Serenity Blue", "Sage Green", "Champagne Gold", "Deep Plum"],
+          notaColorReservado: "✦ We kindly ask you to reserve lilac and lavender tones exclusively for the Quinceañera."
+        },
+        regalos: {
+          intro: "Your presence and love are the greatest gift. If you wish to honor me with an additional detail, here are my gift registries and envelope fund details:",
+          tarjetaDescripcion: "A special envelope box will be available at the venue, or if you prefer a transfer, tap the card to view our CLABE and copy it in one tap.",
+          concepto: "Valentina Quinceanera Gift",
+          anioEtiqueta: "OCT / 27"
+        },
+        hospedajeDetalles: [
+          "6 min from the venue · Preferential rate with code: XV-VALENTINA",
+          "8 min from the church · Parking and breakfast included"
+        ],
+        notasLista: [
+          { titulo: "QR Pass Entry", texto: "Once you confirm your RSVP, you will receive your personal QR Pass with your reserved seats. Save it to Photos for smooth check-in." },
+          { titulo: "Parking", texto: "Complimentary Valet Parking is available at the main venue entrance all evening." },
+          { titulo: "Punctuality", texto: "The Thanksgiving Mass begins promptly at 5:00 P.M.; we suggest arriving 15 minutes early." },
+          { titulo: "Reserved Seating", texto: "Seats have been thoughtfully reserved as indicated on your personal invitation so every guest enjoys the best experience." }
+        ],
+        rsvp: {
+          fechaLimiteTexto: "Please confirm your attendance by October 1, 2027."
+        },
+        estudio: {
+          nombreCredito: "Designed by E-Vite Studio",
+          textoBoton: "I want an invitation like this!",
+          mensajeWhatsApp: "Hi E-Vite Studio! I saw Valentina's Diamond VIP Quinceañera invitation and loved it. I would like a quote for my event!"
+        }
+      }
+    };
+
+    // =========================================================================
+    // DICCIONARIO DE INTERFAZ BILINGÜE (AUTOMÁTICO PARA XV AÑOS)
+    // =========================================================================
+    const UI_TEXTS = {
+      es: {
+        splashGuestLabel: "Invitación exclusiva para",
+        openBtn: "Abrir Invitación",
+        musicHint: "♪ Incluye música de fondo",
+        scrollDown: "Desliza",
+        cdEyebrow: "Falta muy poco",
+        cdTitle: "Cuenta Regresiva",
+        cdDays: "Días",
+        cdHours: "Horas",
+        cdMins: "Min",
+        cdSecs: "Seg",
+        cdFinished: "¡Hoy es la gran noche!",
+        gcalBtn: "Agendar en Google",
+        icsBtn: "Apple / Outlook (.ics)",
+        icsDownloaded: "Archivo de calendario (.ics) descargado.",
+        icsError: "No se pudo descargar el archivo .ics.",
+        weatherEyebrow: "Prepárate para el día",
+        weatherTitle: "Clima en el Evento",
+        weatherLoading: "Consultando clima...",
+        weatherEventBadge: "Pronóstico del día del evento",
+        weatherTodayBadge: "Clima hoy en el destino",
+        weatherSeasonBadge: "Clima de temporada",
+        weatherRangeEvent: (min, max) => `Mín ${min}° · Máx ${max}°`,
+        weatherRangeToday: (min, max) => `Hoy ${min}° / ${max}°`,
+        weatherRain: (pct) => `Probabilidad de lluvia: ${pct}%`,
+        weatherHumidity: (pct) => `Humedad actual: ${pct}%`,
+        weatherLiveNote: "Datos meteorológicos en vivo",
+        weatherForecastNote: "Pronóstico actualizado en vivo",
+        weatherFallbackRange: "Estimado",
+        weatherFallbackDesc: "Consulta la recomendación del evento",
+        weatherFallbackExtra: "Actualización automática al acercarse la fecha",
+        wmo: {
+          clear: "Despejado",
+          mostlyClear: "Mayormente despejado",
+          partlyCloudy: "Parcialmente nublado",
+          cloudy: "Nublado",
+          fog: "Neblina",
+          drizzle: "Llovizna ligera",
+          rain: "Lluvia",
+          snow: "Nieve",
+          showers: "Chubascos",
+          storm: "Tormenta eléctrica",
+          pleasant: "Clima agradable"
+        },
+        locEyebrow: "Cuándo y dónde",
+        locTitle: "Ubicaciones",
+        itinEyebrow: "Minuto a minuto",
+        itinTitle: "Itinerario",
+        dressEyebrow: "Código de Vestimenta",
+        dressWomen: "Mujeres",
+        dressMen: "Hombres",
+        dressPalette: "Paleta de colores sugerida",
+        giftsEyebrow: "Sugerencia de obsequio",
+        giftsTitle: "Mesa de Regalos",
+        storeCardEyebrow: "Mesa de Regalos",
+        storeEventLabel: "Evento:",
+        storeCopyNo: "Copiar No.",
+        storeGoBtn: "Ir a tienda",
+        bankEyebrow: "✉ Lluvia de Sobres & Transferencia",
+        bankHeading: "Si prefieres tener un detalle en efectivo o transferencia",
+        cardTag: "Lluvia de Sobres · XV",
+        cardTapFlip: "Toca para girar ↻",
+        cardHolderLbl: "Titular",
+        cardEventLbl: "Evento",
+        cardClabeLbl: "CLABE Interbancaria",
+        cardAcctLbl: "No. de Cuenta",
+        cardConceptLbl: "Concepto",
+        cardBackFlip: "Volver ↺",
+        btnFlipCard: "↻ Girar tarjeta",
+        btnCopyClabe: "Copiar CLABE",
+        btnCopyCard: "Copiar Tarjeta",
+        galEyebrow: "Sesión Pre-XV",
+        galTitle: "Galería",
+        hotelsEyebrow: "Para familia foránea",
+        hotelsTitle: "Sugerencias de Hospedaje",
+        hotelBtn: "Ver ubicación / reservar",
+        hotelTelPrefix: "Tel:",
+        notesEyebrow: "Información útil",
+        notesTitle: "Notas Importantes",
+        hashtagHint: "Comparte tus fotos y videos usando mi hashtag",
+        copyWord: "Copiar",
+        rsvpTitle: "Confirma tu Asistencia",
+        vipTitle: "Acceso con Código VIP y Pase QR",
+        vipDescHtml: 'Si recibiste un código de invitación (ej. <strong class="font-mono">VAL01</strong>), ingrésalo para cargar tus pases exactos y generar tu Pase QR:',
+        vipPlaceholder: "Ej. VAL01",
+        vipSearchBtn: "Buscar",
+        vipEmptyErr: "Escribe tu código (ej. VAL01).",
+        vipNotFound: "Código no encontrado en la lista.",
+        vipLoading: "Cargando tus pases personalizados...",
+        vipUrlNotFound: (code) => `No encontramos el código "${code}". Verifica tu enlace o escribe tu nombre abajo.`,
+        vipLoadedToast: (name) => `¡Hola ${name}! Pases cargados.`,
+        qrFor: "Pase de Acceso para",
+        qrThanks: "¡Gracias por confirmar!",
+        qrSub: "Te espero para celebrar mis XV años",
+        qrShow: "Muestra este código en la entrada del salón:",
+        qrCodePrefix: "CÓDIGO:",
+        qrSaveBtn: "Guardar mi QR",
+        qrEditBtn: "Modificar mi respuesta o pases",
+        declinedTitle: "¡Gracias por avisarnos!",
+        declinedMsg: (name) => `${name}, lamentamos mucho que no puedas acompañarnos en mis XV años, pero te llevaré siempre en el corazón.`,
+        declinedEditBtn: "¿Cambiaron tus planes? Actualizar mi respuesta",
+        lblName: "Nombre completo *",
+        phName: "Ej. Familia Ramírez López",
+        lblStatus: "¿Nos acompañas? *",
+        optYes: "Sí, ¡ahí estaré!",
+        optNo: "No podré asistir",
+        lblGuests: "No. de personas",
+        onePerson: "1 persona",
+        nPersons: (n) => `${n} personas`,
+        lblDiet: "Alergias o restricción alimenticia (opcional)",
+        phDiet: "Ej. Ninguna / Vegetariano / Sin mariscos",
+        lblSong: "¿Qué canción le pides al DJ para mis XV? ♪",
+        phSong: "Ej. Dancing Queen - ABBA / 17 Años",
+        lblMsg: "Dedicatoria o buenos deseos para Valentina (opcional)",
+        phMsg: "Escríbeme un mensajito especial...",
+        submitWa: "Confirmar por WhatsApp",
+        submitVipYes: "Confirmar y generar mi QR",
+        submitVipNo: "Enviar respuesta",
+        submitSaving: "Guardando confirmación...",
+        reservedSplash: (n) => n === 1 ? "Te hemos reservado 1 lugar" : `Te hemos reservado ${n} lugares`,
+        assignedSplash: (n) => n === 1 ? "1 pase asignado" : `${n} pases asignados`,
+        vipBanner: (name, n, id) => `Invitación exclusiva para ${name} · ${n === 1 ? "1 lugar reservado" : n + " lugares reservados"} (${id}).`,
+        guestBannerPasses: (name, n) => `Invitación reservada para ${name} (${n === 1 ? "1 pase" : n + " pases"}).`,
+        guestBannerSimple: (name) => `Invitación especial para ${name}.`,
+        qrConfirmedPasses: (n) => n === 1 ? "1 lugar confirmado" : `${n} lugares confirmados`,
+        pngPassHeader: "PASE PERSONAL DE ACCESO · XV AÑOS",
+        pngPassConfirmed: (n) => n === 1 ? "1 LUGAR CONFIRMADO" : `${n} LUGARES CONFIRMADOS`,
+        pngCodePrefix: "CÓDIGO:",
+        pngFooterHint: "Muestra este pase en la entrada del salón",
+        toastCopied: (lbl) => `¡${lbl} copiado al portapapeles!`,
+        toastCopyErr: "No se pudo copiar automáticamente. Selecciónalo manualmente.",
+        toastQrSaved: "¡Pase QR descargado! Revisa tu carpeta de Descargas.",
+        toastQrShared: "¡Pase QR listo en tu dispositivo!",
+        toastQrErr: "Mantén presionada la imagen para guardarla en tus fotos.",
+        qrModalTitle: "Tu Pase de Acceso QR",
+        qrModalHint: "Mantén presionada la imagen y elige «Guardar en Fotos», o usa los botones de abajo:",
+        qrModalShareBtn: "Guardar en Fotos / Compartir",
+        qrModalDownloadBtn: "Descargar archivo (.PNG)",
+        calPassNote: (name, id, table) => `Pase VIP: ${name} · Código: ${id}${table ? " · " + table : ""}`,
+        toastVipSaved: "¡Confirmación guardada! Aquí tienes tu Pase QR.",
+        toastDeclinedSaved: "Tu respuesta fue registrada.",
+        toastConnErr: "Error de conexión. Intenta de nuevo.",
+        toastNameReq: "Por favor escribe tu nombre completo.",
+        toastOpeningWa: "Abriendo WhatsApp para enviar tu confirmación...",
+        toastNoMusic: "Agrega tu link .mp3 en CONFIG.musica.url para activar música.",
+        labelClabe: "CLABE interbancaria",
+        labelCard: "Número de tarjeta",
+        labelHashtag: "Hashtag",
+        labelStoreNo: (name) => `Número de evento (${name})`,
+        calDefaultDetails: "¡Te esperamos para celebrar los XV Años de Valentina!",
+        waIntro: (tipo, nombres) => `Hola, confirmo respecto a ${tipo} de *${nombres}*:`,
+        waName: "Nombre",
+        waStatus: "Respuesta",
+        waYesVal: "Sí, ¡ahí estaré con mucho gusto!",
+        waNoVal: "Lamentablemente no podré asistir",
+        waGuests: "Personas",
+        waDiet: "Restricción alimenticia",
+        waSong: "Canción para el DJ",
+        waMsg: "Dedicatoria"
+      },
+      en: {
+        splashGuestLabel: "Exclusive invitation for",
+        openBtn: "Open Invitation",
+        musicHint: "♪ Includes background music",
+        scrollDown: "Scroll",
+        cdEyebrow: "Almost time",
+        cdTitle: "Countdown",
+        cdDays: "Days",
+        cdHours: "Hours",
+        cdMins: "Min",
+        cdSecs: "Sec",
+        cdFinished: "Tonight is the night!",
+        gcalBtn: "Add to Google",
+        icsBtn: "Apple / Outlook (.ics)",
+        icsDownloaded: "Calendar file (.ics) downloaded.",
+        icsError: "Could not download the .ics file.",
+        weatherEyebrow: "Prepare for the day",
+        weatherTitle: "Event Weather",
+        weatherLoading: "Checking weather...",
+        weatherEventBadge: "Event day forecast",
+        weatherTodayBadge: "Live weather at destination",
+        weatherSeasonBadge: "Seasonal weather",
+        weatherRangeEvent: (min, max) => `Low ${min}° · High ${max}°`,
+        weatherRangeToday: (min, max) => `Today ${min}° / ${max}°`,
+        weatherRain: (pct) => `Chance of rain: ${pct}%`,
+        weatherHumidity: (pct) => `Current humidity: ${pct}%`,
+        weatherLiveNote: "Live weather data",
+        weatherForecastNote: "Live updated forecast",
+        weatherFallbackRange: "Estimated",
+        weatherFallbackDesc: "Check our weather note",
+        weatherFallbackExtra: "Updates automatically closer to the date",
+        wmo: {
+          clear: "Clear sky",
+          mostlyClear: "Mostly clear",
+          partlyCloudy: "Partly cloudy",
+          cloudy: "Cloudy",
+          fog: "Foggy",
+          drizzle: "Light drizzle",
+          rain: "Rain",
+          snow: "Snow",
+          showers: "Rain showers",
+          storm: "Thunderstorm",
+          pleasant: "Pleasant weather"
+        },
+        locEyebrow: "When & Where",
+        locTitle: "Locations",
+        itinEyebrow: "Schedule",
+        itinTitle: "Event Timeline",
+        dressEyebrow: "Dress Code",
+        dressWomen: "Women",
+        dressMen: "Men",
+        dressPalette: "Suggested Color Palette",
+        giftsEyebrow: "Gift Suggestions",
+        giftsTitle: "Gift Registry",
+        storeCardEyebrow: "Gift Registry",
+        storeEventLabel: "Event #:",
+        storeCopyNo: "Copy ID",
+        storeGoBtn: "Visit Store",
+        bankEyebrow: "✉ Cash Envelopes & Transfer",
+        bankHeading: "If you prefer to gift cash or a bank transfer",
+        cardTag: "Quinceañera Gift Fund",
+        cardTapFlip: "Tap to flip ↻",
+        cardHolderLbl: "Account Holder",
+        cardEventLbl: "Event",
+        cardClabeLbl: "CLABE / Routing",
+        cardAcctLbl: "Account No.",
+        cardConceptLbl: "Reference",
+        cardBackFlip: "Flip back ↺",
+        btnFlipCard: "↻ Flip card",
+        btnCopyClabe: "Copy CLABE",
+        btnCopyCard: "Copy Card",
+        galEyebrow: "Pre-XV Photoshoot",
+        galTitle: "Photo Gallery",
+        hotelsEyebrow: "For out-of-town guests",
+        hotelsTitle: "Accommodations",
+        hotelBtn: "View location / book",
+        hotelTelPrefix: "Phone:",
+        notesEyebrow: "Helpful info",
+        notesTitle: "Important Notes",
+        hashtagHint: "Share your photos and videos using my hashtag",
+        copyWord: "Copy",
+        rsvpTitle: "RSVP",
+        vipTitle: "VIP Code & QR Pass Access",
+        vipDescHtml: 'If you received an invitation code (e.g. <strong class="font-mono">VAL01</strong>), enter it to load your reserved seats and generate your QR Pass:',
+        vipPlaceholder: "E.g. VAL01",
+        vipSearchBtn: "Search",
+        vipEmptyErr: "Please enter your code (e.g. VAL01).",
+        vipNotFound: "Code not found on the guest list.",
+        vipLoading: "Loading your personalized seats...",
+        vipUrlNotFound: (code) => `We couldn't find code "${code}". Check your link or fill out your name below.`,
+        vipLoadedToast: (name) => `Welcome ${name}! Your seats are loaded.`,
+        qrFor: "Access Pass for",
+        qrThanks: "Thank you for confirming!",
+        qrSub: "I can't wait to celebrate my XV with you",
+        qrShow: "Please show this code at the venue entrance:",
+        qrCodePrefix: "CODE:",
+        qrSaveBtn: "Save my QR",
+        qrEditBtn: "Update my RSVP or guests",
+        declinedTitle: "Thank you for letting us know!",
+        declinedMsg: (name) => `${name}, we are sorry you won't be able to join us, and I will carry you in my heart on this special night.`,
+        declinedEditBtn: "Did your plans change? Update my RSVP",
+        lblName: "Full Name *",
+        phName: "E.g. Smith Family",
+        lblStatus: "Will you attend? *",
+        optYes: "Yes, I'll be there!",
+        optNo: "Sorry, I can't make it",
+        lblGuests: "Number of guests",
+        onePerson: "1 guest",
+        nPersons: (n) => `${n} guests`,
+        lblDiet: "Allergies or dietary restrictions (optional)",
+        phDiet: "E.g. None / Vegetarian / Nut allergy",
+        lblSong: "What song should the DJ play at my XV? ♪",
+        phSong: "E.g. Dancing Queen - ABBA",
+        lblMsg: "Message or warm wishes for Valentina (optional)",
+        phMsg: "Write a special note for me...",
+        submitWa: "Confirm via WhatsApp",
+        submitVipYes: "Confirm & Generate QR Pass",
+        submitVipNo: "Send Response",
+        submitSaving: "Saving your RSVP...",
+        reservedSplash: (n) => n === 1 ? "We have reserved 1 seat for you" : `We have reserved ${n} seats for you`,
+        assignedSplash: (n) => n === 1 ? "1 seat reserved" : `${n} seats reserved`,
+        vipBanner: (name, n, id) => `Exclusive invitation for ${name} · ${n === 1 ? "1 seat reserved" : n + " seats reserved"} (${id}).`,
+        guestBannerPasses: (name, n) => `Reserved invitation for ${name} (${n === 1 ? "1 seat" : n + " seats"}).`,
+        guestBannerSimple: (name) => `Special invitation for ${name}.`,
+        qrConfirmedPasses: (n) => n === 1 ? "1 confirmed seat" : `${n} confirmed seats`,
+        pngPassHeader: "PERSONAL ACCESS PASS · QUINCEAÑERA",
+        pngPassConfirmed: (n) => n === 1 ? "1 CONFIRMED SEAT" : `${n} CONFIRMED SEATS`,
+        pngCodePrefix: "CODE:",
+        pngFooterHint: "Please present this pass at the venue entrance",
+        toastCopied: (lbl) => `${lbl} copied to clipboard!`,
+        toastCopyErr: "Could not copy automatically. Please select it manually.",
+        toastQrSaved: "QR Pass downloaded! Check your Downloads folder.",
+        toastQrShared: "QR Pass saved to your device!",
+        toastQrErr: "Press and hold the image to save it to your Photos.",
+        qrModalTitle: "Your QR Access Pass",
+        qrModalHint: "Press and hold the image to save it to Photos, or use the buttons below:",
+        qrModalShareBtn: "Save to Photos / Share",
+        qrModalDownloadBtn: "Download File (.PNG)",
+        calPassNote: (name, id, table) => `VIP Pass: ${name} · Code: ${id}${table ? " · " + table : ""}`,
+        toastVipSaved: "RSVP saved! Here is your QR Pass.",
+        toastDeclinedSaved: "Your response has been recorded.",
+        toastConnErr: "Connection error. Please try again.",
+        toastNameReq: "Please enter your full name.",
+        toastOpeningWa: "Opening WhatsApp to send your RSVP...",
+        toastNoMusic: "Add your .mp3 link in CONFIG.musica.url to enable music.",
+        labelClabe: "CLABE",
+        labelCard: "Card number",
+        labelHashtag: "Hashtag",
+        labelStoreNo: (name) => `Registry ID (${name})`,
+        calDefaultDetails: "We can't wait to celebrate Valentina's Quinceañera!",
+        waIntro: (tipo, nombres) => `Hello! Here is my RSVP for ${tipo} of *${nombres}*:`,
+        waName: "Name",
+        waStatus: "Response",
+        waYesVal: "Yes, I will happily attend!",
+        waNoVal: "Sadly, I won't be able to attend",
+        waGuests: "Guests",
+        waDiet: "Dietary restrictions",
+        waSong: "DJ song request",
+        waMsg: "Wishes"
+      }
+    };
+
+    // =========================================================================
+    // LÓGICA INTERACTIVA, CARGADOR INTELIGENTE DE FOTOS Y MOTOR BILINGÜE
+    // =========================================================================
+    const $ = (id) => document.getElementById(id);
+    let currentLang = 'es';
+    let activeVipGuest = null;
+    let urlFallbackGuest = null;
+    let lastWeatherData = null;
+    let audioInitialized = false;
+    let cachedQrPass = null;
+    let resolvedGallerySources = [];
+
+    const T = () => UI_TEXTS[currentLang] || UI_TEXTS.es;
+
+    // Aplica imagen de fondo con respaldo automático si la ruta local img/... aún no existe
+    function setBackgroundWithFallback(element, primaryUrl, fallbackUrl) {
+      if (!element) return;
+      const tester = new Image();
+      tester.onload = () => {
+        element.style.backgroundImage = `url('${primaryUrl}')`;
+      };
+      tester.onerror = () => {
+        element.style.backgroundImage = `url('${fallbackUrl}')`;
+      };
+      tester.src = primaryUrl;
+    }
+
+    function getLocalizedContent() {
+      const en = (currentLang === 'en' && CONFIG.en) ? CONFIG.en : null;
+      return {
+        evento: { ...CONFIG.evento, ...(en && en.evento ? en.evento : {}) },
+        familias: {
+          ...CONFIG.familias,
+          intro: (en && en.familias && en.familias.intro) || CONFIG.familias.intro,
+          grupos: CONFIG.familias.grupos.map((g, i) => ({
+            ...g,
+            titulo: (en && en.familias && en.familias.titulosGrupos && en.familias.titulosGrupos[i]) || g.titulo
+          }))
+        },
+        clima: {
+          ...CONFIG.clima,
+          notaTemporada: (en && en.clima && en.clima.notaTemporada) || CONFIG.clima.notaTemporada
+        },
+        ubicaciones: CONFIG.ubicaciones.map((u, i) => ({
+          ...u,
+          tipo: (en && en.ubicacionesTipos && en.ubicacionesTipos[i]) || u.tipo
+        })),
+        itinerario: {
+          ...CONFIG.itinerario,
+          pasos: CONFIG.itinerario.pasos.map((p, i) => ({
+            ...p,
+            titulo: (en && en.itinerarioPasos && en.itinerarioPasos[i] && en.itinerarioPasos[i].titulo) || p.titulo,
+            detalle: (en && en.itinerarioPasos && en.itinerarioPasos[i] && en.itinerarioPasos[i].detalle) || p.detalle
+          }))
+        },
+        vestimenta: {
+          ...CONFIG.vestimenta,
+          ...(en && en.vestimenta ? {
+            titulo: en.vestimenta.titulo || CONFIG.vestimenta.titulo,
+            descripcion: en.vestimenta.descripcion || CONFIG.vestimenta.descripcion,
+            mujeres: en.vestimenta.mujeres || CONFIG.vestimenta.mujeres,
+            hombres: en.vestimenta.hombres || CONFIG.vestimenta.hombres,
+            notaColorReservado: en.vestimenta.notaColorReservado || CONFIG.vestimenta.notaColorReservado
+          } : {}),
+          paletaSugerida: CONFIG.vestimenta.paletaSugerida.map((c, i) => ({
+            ...c,
+            nombre: (en && en.vestimenta && en.vestimenta.paletaNombres && en.vestimenta.paletaNombres[i]) || c.nombre
+          }))
+        },
+        regalos: {
+          ...CONFIG.regalos,
+          intro: (en && en.regalos && en.regalos.intro) || CONFIG.regalos.intro,
+          tarjetaBancaria: CONFIG.regalos.tarjetaBancaria ? {
+            ...CONFIG.regalos.tarjetaBancaria,
+            descripcion: (en && en.regalos && en.regalos.tarjetaDescripcion) || CONFIG.regalos.tarjetaBancaria.descripcion,
+            concepto: (en && en.regalos && en.regalos.concepto) || CONFIG.regalos.tarjetaBancaria.concepto,
+            anioEtiqueta: (en && en.regalos && en.regalos.anioEtiqueta) || CONFIG.regalos.tarjetaBancaria.anioEtiqueta
+          } : null
+        },
+        hospedaje: {
+          ...CONFIG.hospedaje,
+          hoteles: CONFIG.hospedaje.hoteles.map((h, i) => ({
+            ...h,
+            detalle: (en && en.hospedajeDetalles && en.hospedajeDetalles[i]) || h.detalle
+          }))
+        },
+        notas: {
+          ...CONFIG.notas,
+          lista: CONFIG.notas.lista.map((n, i) => ({
+            titulo: (en && en.notasLista && en.notasLista[i] && en.notasLista[i].titulo) || n.titulo,
+            texto: (en && en.notasLista && en.notasLista[i] && en.notasLista[i].texto) || n.texto
+          }))
+        },
+        rsvp: {
+          ...CONFIG.rsvp,
+          fechaLimiteTexto: (en && en.rsvp && en.rsvp.fechaLimiteTexto) || CONFIG.rsvp.fechaLimiteTexto
+        },
+        estudio: {
+          ...CONFIG.estudio,
+          ...(en && en.estudio ? en.estudio : {})
+        }
+      };
+    }
+
+    function resolveInitialLang() {
+      const cfg = CONFIG.idioma || {};
+      if (!cfg.habilitarBilingue) return (cfg.porDefecto === 'en') ? 'en' : 'es';
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const urlLang = (params.get('lang') || '').trim().toLowerCase();
+        if (urlLang === 'en' || urlLang === 'es') return urlLang;
+      } catch (_) {}
+      if (cfg.detectarNavegador && navigator.language && navigator.language.toLowerCase().startsWith('en')) {
+        return 'en';
+      }
+      return (cfg.porDefecto === 'en') ? 'en' : 'es';
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const t = $('toast');
+      t.textContent = msg;
+      t.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.classList.add('hidden'), 3200);
+    }
+
+    async function copyToClipboard(text, label) {
+      const clean = String(text || '').trim();
+      if (!clean) return;
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = clean;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        showToast(T().toastCopied(label));
+      } catch (_) {
+        showToast(T().toastCopyErr);
+      }
+    }
+
+    function populatePassesSelect(maxPasses, selectedCount) {
+      const sel = $('rsvp-guests');
+      const t = T();
+      sel.innerHTML = '';
+      for (let i = 1; i <= maxPasses; i++) {
+        const opt = document.createElement('option');
+        opt.value = String(i);
+        opt.textContent = i === 1 ? t.onePerson : t.nPersons(i);
+        if (i === selectedCount) opt.selected = true;
+        sel.appendChild(opt);
+      }
+    }
+
+    function renderGuestQrCanvas(guest) {
+      const canvas = $('qr-canvas');
+      if (!canvas || typeof QRious === 'undefined') return;
+      new QRious({
+        element: canvas,
+        value: guest.id,
+        size: 210,
+        level: 'H',
+        foreground: '#2B2233',
+        background: '#FFFFFF'
+      });
+    }
+
+    function showQrPassCard(guest) {
+      const t = T();
+      const passes = guest.pasesConfirmados || guest.pasesAsignados || 1;
+      $('qr-guest-name').textContent = guest.nombre;
+      $('qr-guest-passes').textContent = t.qrConfirmedPasses(passes);
+      $('qr-guest-code').textContent = `${t.qrCodePrefix} ${guest.id}`;
+
+      const tableBadge = $('qr-guest-table');
+      if (guest.mesa) {
+        tableBadge.textContent = guest.mesa;
+        tableBadge.classList.remove('hidden');
+      } else {
+        tableBadge.classList.add('hidden');
+      }
+
+      renderGuestQrCanvas(guest);
+      prepareQrPassAssets(guest);
+      updateCalendarHref();
+      $('rsvp-code-lookup').classList.add('hidden');
+      $('rsvp-form').classList.add('hidden');
+      $('rsvp-declined-card').classList.add('hidden');
+      $('rsvp-qr-card').classList.remove('hidden');
+    }
+
+    function showDeclinedCard(guest) {
+      $('declined-guest-msg').textContent = T().declinedMsg(guest.nombre);
+      $('rsvp-code-lookup').classList.add('hidden');
+      $('rsvp-form').classList.add('hidden');
+      $('rsvp-qr-card').classList.add('hidden');
+      $('rsvp-declined-card').classList.remove('hidden');
+    }
+
+    function showRsvpForm() {
+      $('rsvp-qr-card').classList.add('hidden');
+      $('rsvp-declined-card').classList.add('hidden');
+      $('rsvp-form').classList.remove('hidden');
+    }
+
+    // Construye tarjeta Pase QR en alta resolución con estética Lavanda Real + Oro
+    function buildQrPassCanvas(guest) {
+      const t = T();
+      const L = getLocalizedContent();
+      const W = 900;
+      const H = 1280;
+      const c = document.createElement('canvas');
+      c.width = W;
+      c.height = H;
+      const ctx = c.getContext('2d');
+
+      ctx.fillStyle = CONFIG.colores.fondo || '#F9F6FC';
+      ctx.fillRect(0, 0, W, H);
+
+      // Marco doble Lavanda + Dorado
+      ctx.strokeStyle = CONFIG.colores.acento || '#7B5EA7';
+      ctx.lineWidth = 3;
+      ctx.strokeRect(36, 36, W - 72, H - 72);
+      ctx.strokeStyle = CONFIG.colores.oro || '#C5A059';
+      ctx.lineWidth = 1.4;
+      ctx.strokeRect(50, 50, W - 100, H - 100);
+
+      ctx.textAlign = 'center';
+
+      ctx.fillStyle = CONFIG.colores.oro || '#C5A059';
+      ctx.font = '600 22px Montserrat, sans-serif';
+      ctx.fillText((L.evento.tipoEvento || 'QUINCEAÑERA').toUpperCase(), W / 2, 130);
+
+      ctx.fillStyle = CONFIG.colores.texto || '#2B2233';
+      ctx.font = 'italic 600 66px "Cormorant Garamond", Georgia, serif';
+      ctx.fillText(L.evento.nombres || '', W / 2, 208);
+
+      ctx.fillStyle = CONFIG.colores.secundario || '#6D6278';
+      ctx.font = '500 22px Montserrat, sans-serif';
+      ctx.fillText((L.evento.fechaTexto || '').toUpperCase(), W / 2, 258);
+
+      ctx.strokeStyle = CONFIG.colores.oro || '#C5A059';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(220, 296);
+      ctx.lineTo(W - 220, 296);
+      ctx.stroke();
+
+      ctx.fillStyle = CONFIG.colores.secundario || '#6D6278';
+      ctx.font = '600 19px Montserrat, sans-serif';
+      ctx.fillText(t.pngPassHeader, W / 2, 355);
+
+      ctx.fillStyle = CONFIG.colores.texto || '#2B2233';
+      ctx.font = '600 46px "Cormorant Garamond", Georgia, serif';
+      ctx.fillText(guest.nombre || '', W / 2, 418, W - 140);
+
+      const passes = guest.pasesConfirmados || guest.pasesAsignados || 1;
+      const passLabel = t.pngPassConfirmed(passes);
+      const tableLabel = guest.mesa ? `  ·  ${guest.mesa.toUpperCase()}` : '';
+      ctx.fillStyle = CONFIG.colores.acentoOscuro || '#563D7C';
+      ctx.font = '600 23px Montserrat, sans-serif';
+      ctx.fillText(`${passLabel}${tableLabel}`, W / 2, 468);
+
+      const qrSize = 420;
+      const boxPad = 34;
+      const boxX = (W - (qrSize + boxPad * 2)) / 2;
+      const boxY = 520;
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fillRect(boxX, boxY, qrSize + boxPad * 2, qrSize + boxPad * 2);
+      ctx.strokeStyle = 'rgba(123, 94, 167, 0.45)';
+      ctx.lineWidth = 2;
+      ctx.strokeRect(boxX, boxY, qrSize + boxPad * 2, qrSize + boxPad * 2);
+
+      const qrTmp = document.createElement('canvas');
+      new QRious({
+        element: qrTmp,
+        value: guest.id,
+        size: qrSize,
+        level: 'H',
+        foreground: '#2B2233',
+        background: '#FFFFFF'
+      });
+      ctx.drawImage(qrTmp, boxX + boxPad, boxY + boxPad, qrSize, qrSize);
+
+      ctx.fillStyle = CONFIG.colores.texto || '#2B2233';
+      ctx.font = '600 26px monospace';
+      ctx.fillText(`${t.pngCodePrefix} ${guest.id}`, W / 2, 1075);
+
+      ctx.fillStyle = CONFIG.colores.secundario || '#6D6278';
+      ctx.font = 'italic 28px "Cormorant Garamond", Georgia, serif';
+      ctx.fillText(t.pngFooterHint, W / 2, 1135);
+
+      ctx.fillStyle = CONFIG.colores.acento || '#7B5EA7';
+      ctx.font = '500 18px Montserrat, sans-serif';
+      ctx.fillText((L.estudio.nombreCredito || 'E-Vite Studio').toUpperCase(), W / 2, 1205);
+
+      const slug = String(guest.nombre || guest.id)
+        .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+        .replace(/[^a-zA-Z0-9]+/g, '-')
+        .replace(/^-+|-+$/g, '');
+
+      return { canvas: c, filename: `XV-Valentina-QR-${slug || guest.id}.png` };
+    }
+
+    function getQrCacheKey(guest) {
+      return `${currentLang}|${guest.id}|${guest.pasesConfirmados || 0}|${guest.mesa || ''}`;
+    }
+
+    function prepareQrPassAssets(guest) {
+      if (!guest) return Promise.resolve(null);
+      const key = getQrCacheKey(guest);
+      if (cachedQrPass && cachedQrPass.key === key) return Promise.resolve(cachedQrPass);
+
+      return new Promise((resolve) => {
+        try {
+          const { canvas, filename } = buildQrPassCanvas(guest);
+          const dataUrl = canvas.toDataURL('image/png');
+          const finish = (blob) => {
+            let file = null;
+            if (blob) {
+              try { file = new File([blob], filename, { type: 'image/png' }); } catch (_) {}
+            }
+            cachedQrPass = { key, dataUrl, blob, file, filename };
+            resolve(cachedQrPass);
+          };
+          if (typeof canvas.toBlob === 'function') {
+            canvas.toBlob((blob) => finish(blob), 'image/png');
+          } else {
+            finish(null);
+          }
+        } catch (_) {
+          resolve(null);
+        }
+      });
+    }
+
+    function canNativeShareFile(file) {
+      if (!file) return false;
+      try {
+        return Boolean(navigator.share && navigator.canShare && navigator.canShare({ files: [file] }));
+      } catch (_) {
+        return false;
+      }
+    }
+
+    function isMobileDevice() {
+      return window.matchMedia('(pointer: coarse)').matches || /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent || '');
+    }
+
+    function triggerBlobDownload(assets) {
+      if (!assets) return false;
+      try {
+        const a = document.createElement('a');
+        a.download = assets.filename;
+        if (assets.blob) {
+          const objUrl = URL.createObjectURL(assets.blob);
+          a.href = objUrl;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          setTimeout(() => URL.revokeObjectURL(objUrl), 5000);
+        } else {
+          a.href = assets.dataUrl;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+        }
+        return true;
+      } catch (_) {
+        return false;
+      }
+    }
+
+    async function openQrSaveModal(guest) {
+      const assets = await prepareQrPassAssets(guest);
+      if (!assets) {
+        showToast(T().toastQrErr);
+        return;
+      }
+      $('qr-preview-img').src = assets.dataUrl;
+      $('btn-qr-modal-share').classList.toggle('hidden', !canNativeShareFile(assets.file));
+      $('qr-save-modal').classList.remove('hidden');
+    }
+
+    async function handleSaveQrClick(guest) {
+      if (!guest) return;
+      const t = T();
+      const L = getLocalizedContent();
+      const key = getQrCacheKey(guest);
+      const assets = (cachedQrPass && cachedQrPass.key === key)
+        ? cachedQrPass
+        : await prepareQrPassAssets(guest);
+
+      if (!assets) {
+        showToast(t.toastQrErr);
+        return;
+      }
+
+      if (isMobileDevice()) {
+        if (canNativeShareFile(assets.file)) {
+          try {
+            await navigator.share({
+              files: [assets.file],
+              title: `${t.qrModalTitle} · ${L.evento.nombres}`,
+              text: `${guest.nombre} (${guest.id})`
+            });
+            showToast(t.toastQrShared);
+            return;
+          } catch (err) {
+            if (err && err.name === 'AbortError') return;
+          }
+        }
+        await openQrSaveModal(guest);
+        return;
+      }
+
+      if (triggerBlobDownload(assets)) {
+        showToast(t.toastQrSaved);
+      } else {
+        await openQrSaveModal(guest);
+      }
+    }
+
+    function refreshGuestSessionTexts(preserveFormValues = false) {
+      const t = T();
+      if (activeVipGuest) {
+        const guest = activeVipGuest;
+        const maxPases = Math.max(1, Number(guest.pasesAsignados) || 1);
+        const currentSelected = preserveFormValues
+          ? (Number($('rsvp-guests').value) || maxPases)
+          : (guest.pasesConfirmados > 0 ? Math.min(maxPases, Number(guest.pasesConfirmados)) : maxPases);
+
+        $('splash-guest-name').textContent = guest.nombre;
+        $('splash-guest-passes').textContent = t.reservedSplash(maxPases);
+        $('splash-guest-badge').classList.remove('hidden');
+
+        const banner = $('rsvp-guest-banner');
+        banner.textContent = t.vipBanner(guest.nombre, maxPases, guest.id);
+        banner.classList.remove('hidden');
+
+        populatePassesSelect(maxPases, Math.min(maxPases, Math.max(1, currentSelected)));
+
+        const attending = $('rsvp-status').value === 'yes';
+        $('rsvp-submit-wa-icon').classList.add('hidden');
+        $('rsvp-submit-text').textContent = attending ? t.submitVipYes : t.submitVipNo;
+
+        if (!$('rsvp-qr-card').classList.contains('hidden')) {
+          showQrPassCard(guest);
+        } else if (!$('rsvp-declined-card').classList.contains('hidden')) {
+          showDeclinedCard(guest);
+        }
+        return;
+      }
+
+      const maxPasses = (urlFallbackGuest && urlFallbackGuest.passes > 0)
+        ? urlFallbackGuest.passes
+        : (CONFIG.rsvp.maxPasesPorDefecto || 5);
+      const selectedNow = preserveFormValues
+        ? (Number($('rsvp-guests').value) || Math.min(2, maxPasses))
+        : (urlFallbackGuest && urlFallbackGuest.passes > 0 ? urlFallbackGuest.passes : Math.min(2, maxPasses));
+
+      populatePassesSelect(maxPasses, Math.min(maxPasses, Math.max(1, selectedNow)));
+      $('rsvp-submit-wa-icon').classList.remove('hidden');
+      $('rsvp-submit-text').textContent = t.submitWa;
+
+      if (urlFallbackGuest && urlFallbackGuest.name) {
+        $('splash-guest-name').textContent = urlFallbackGuest.name;
+        $('splash-guest-passes').textContent = urlFallbackGuest.passes > 0 ? t.assignedSplash(urlFallbackGuest.passes) : '';
+        $('splash-guest-badge').classList.remove('hidden');
+
+        const banner = $('rsvp-guest-banner');
+        banner.textContent = urlFallbackGuest.passes > 0
+          ? t.guestBannerPasses(urlFallbackGuest.name, urlFallbackGuest.passes)
+          : t.guestBannerSimple(urlFallbackGuest.name);
+        banner.classList.remove('hidden');
+      }
+    }
+
+    function applyVipGuestToUI(guest) {
+      activeVipGuest = guest;
+      const nameInput = $('rsvp-name');
+      nameInput.value = guest.nombre;
+      nameInput.readOnly = true;
+      nameInput.classList.add('opacity-80', 'cursor-not-allowed');
+
+      if (guest.estatus === 'No asiste') {
+        $('rsvp-status').value = 'no';
+        $('rsvp-guests-wrap').style.opacity = '0.45';
+        $('rsvp-guests').disabled = true;
+      } else {
+        $('rsvp-status').value = 'yes';
+        $('rsvp-guests-wrap').style.opacity = '1';
+        $('rsvp-guests').disabled = false;
+      }
+
+      if (guest.alergias) $('rsvp-diet').value = guest.alergias;
+      if (guest.cancion) $('rsvp-song').value = guest.cancion;
+      if (guest.mensaje) $('rsvp-message').value = guest.mensaje;
+
+      $('rsvp-code-lookup').classList.add('hidden');
+      refreshGuestSessionTexts(false);
+
+      if (guest.estatus === 'Confirmado') {
+        showQrPassCard(guest);
+      } else if (guest.estatus === 'No asiste') {
+        showDeclinedCard(guest);
+      } else {
+        showRsvpForm();
+      }
+    }
+
+    async function fetchVipGuestById(rawId) {
+      const cleanId = String(rawId || '').trim().toUpperCase();
+      const apiUrl = (CONFIG.rsvp.apiUrl || '').trim();
+      if (!cleanId || !apiUrl) return null;
+
+      const url = `${apiUrl}?action=getGuest&id=${encodeURIComponent(cleanId)}&_t=${Date.now()}`;
+      const res = await fetch(url, { redirect: 'follow' });
+      const data = await res.json();
+      if (!data.ok || !data.guest) {
+        throw new Error(data.error || T().vipNotFound);
+      }
+      return data.guest;
+    }
+
+    async function initGuestSession() {
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const guestId = (params.get('id') || '').trim();
+        const apiUrl = (CONFIG.rsvp.apiUrl || '').trim();
+
+        if (guestId && apiUrl) {
+          const banner = $('rsvp-guest-banner');
+          banner.textContent = T().vipLoading;
+          banner.classList.remove('hidden');
+
+          try {
+            const guest = await fetchVipGuestById(guestId);
+            if (guest) {
+              applyVipGuestToUI(guest);
+              return;
+            }
+          } catch (_) {
+            banner.textContent = T().vipUrlNotFound(guestId);
+          }
+        }
+
+        if (apiUrl && CONFIG.rsvp.mostrarBuscadorCodigo) {
+          $('rsvp-code-lookup').classList.remove('hidden');
+        }
+
+        const guestName = (params.get('invitado') || '').trim();
+        const passesRaw = parseInt(params.get('pases') || '', 10);
+        urlFallbackGuest = {
+          name: guestName,
+          passes: Number.isFinite(passesRaw) && passesRaw > 0 ? passesRaw : 0
+        };
+        if (guestName) $('rsvp-name').value = guestName;
+        refreshGuestSessionTexts(false);
+      } catch (_) {
+        refreshGuestSessionTexts(false);
+      }
+    }
+
+    function applyThemeColors() {
+      const r = document.documentElement.style;
+      r.setProperty('--color-fondo', CONFIG.colores.fondo);
+      r.setProperty('--color-acento', CONFIG.colores.acento);
+      r.setProperty('--color-acento-oscuro', CONFIG.colores.acentoOscuro);
+      r.setProperty('--color-oro', CONFIG.colores.oro);
+      r.setProperty('--color-texto', CONFIG.colores.texto);
+      r.setProperty('--color-secundario', CONFIG.colores.secundario);
+
+      if (CONFIG.evento.faviconUrl) $('favicon-link').href = CONFIG.evento.faviconUrl;
+    }
+
+    function applyUiLanguageLabels() {
+      const t = T();
+      document.documentElement.lang = currentLang;
+
+      $('splash-guest-label').textContent = t.splashGuestLabel;
+      $('ui-open-btn').textContent = t.openBtn;
+      $('splash-music-hint').textContent = t.musicHint;
+      $('ui-scroll-down').textContent = t.scrollDown;
+
+      $('ui-cd-eyebrow').textContent = t.cdEyebrow;
+      $('ui-cd-title').textContent = t.cdTitle;
+      $('ui-cd-days').textContent = t.cdDays;
+      $('ui-cd-hours').textContent = t.cdHours;
+      $('ui-cd-mins').textContent = t.cdMins;
+      $('ui-cd-secs').textContent = t.cdSecs;
+      $('cd-finished-msg').textContent = t.cdFinished;
+      $('ui-gcal-btn').textContent = t.gcalBtn;
+      $('ui-ics-btn').textContent = t.icsBtn;
+
+      $('ui-weather-eyebrow').textContent = t.weatherEyebrow;
+      $('ui-weather-title').textContent = t.weatherTitle;
+
+      $('ui-loc-eyebrow').textContent = t.locEyebrow;
+      $('ui-loc-title').textContent = t.locTitle;
+      $('ui-itin-eyebrow').textContent = t.itinEyebrow;
+      $('ui-itin-title').textContent = t.itinTitle;
+
+      $('ui-dress-eyebrow').textContent = t.dressEyebrow;
+      $('ui-dress-women').textContent = t.dressWomen;
+      $('ui-dress-men').textContent = t.dressMen;
+      $('ui-dress-palette').textContent = t.dressPalette;
+
+      $('ui-gifts-eyebrow').textContent = t.giftsEyebrow;
+      $('ui-gifts-title').textContent = t.giftsTitle;
+      $('ui-bank-eyebrow').textContent = t.bankEyebrow;
+      $('ui-bank-heading').textContent = t.bankHeading;
+      $('ui-card-tag').textContent = t.cardTag;
+      $('ui-card-tap-flip').textContent = t.cardTapFlip;
+      $('ui-card-holder-lbl').textContent = t.cardHolderLbl;
+      $('ui-card-event-lbl').textContent = t.cardEventLbl;
+      $('ui-card-clabe-lbl').textContent = t.cardClabeLbl;
+      $('ui-card-acct-lbl').textContent = t.cardAcctLbl;
+      $('ui-card-concept-lbl').textContent = t.cardConceptLbl;
+      $('ui-card-back-flip').textContent = t.cardBackFlip;
+      $('btn-flip-card').textContent = t.btnFlipCard;
+      $('ui-copy-clabe-btn').textContent = t.btnCopyClabe;
+      $('btn-copy-card').textContent = t.btnCopyCard;
+
+      $('ui-gal-eyebrow').textContent = t.galEyebrow;
+      $('ui-gal-title').textContent = t.galTitle;
+      $('ui-hotels-eyebrow').textContent = t.hotelsEyebrow;
+      $('ui-hotels-title').textContent = t.hotelsTitle;
+      $('ui-notes-eyebrow').textContent = t.notesEyebrow;
+      $('ui-notes-title').textContent = t.notesTitle;
+      $('ui-hashtag-hint').textContent = t.hashtagHint;
+      $('ui-copy-word').textContent = t.copyWord;
+
+      $('ui-rsvp-title').textContent = t.rsvpTitle;
+      $('ui-vip-title').textContent = t.vipTitle;
+      $('ui-vip-desc').innerHTML = t.vipDescHtml;
+      $('rsvp-code-input').placeholder = t.vipPlaceholder;
+      $('btn-load-code').textContent = t.vipSearchBtn;
+
+      $('ui-qr-for').textContent = t.qrFor;
+      $('ui-qr-thanks').textContent = t.qrThanks;
+      $('ui-qr-sub').textContent = t.qrSub;
+      $('ui-qr-show').textContent = t.qrShow;
+      $('ui-qr-save-btn').textContent = t.qrSaveBtn;
+      $('btn-edit-rsvp-from-qr').textContent = t.qrEditBtn;
+      $('ui-qrmodal-title').textContent = t.qrModalTitle;
+      $('ui-qrmodal-hint').textContent = t.qrModalHint;
+      $('ui-qrmodal-share').textContent = t.qrModalShareBtn;
+      $('ui-qrmodal-dl').textContent = t.qrModalDownloadBtn;
+      $('ui-declined-title').textContent = t.declinedTitle;
+      $('btn-edit-rsvp-from-declined').textContent = t.declinedEditBtn;
+
+      $('ui-lbl-name').textContent = t.lblName;
+      $('rsvp-name').placeholder = t.phName;
+      $('ui-lbl-status').textContent = t.lblStatus;
+      $('opt-status-yes').textContent = t.optYes;
+      $('opt-status-no').textContent = t.optNo;
+      $('ui-lbl-guests').textContent = t.lblGuests;
+      $('ui-lbl-diet').textContent = t.lblDiet;
+      $('rsvp-diet').placeholder = t.phDiet;
+      $('ui-lbl-song').textContent = t.lblSong;
+      $('rsvp-song').placeholder = t.phSong;
+      $('ui-lbl-msg').textContent = t.lblMsg;
+      $('rsvp-message').placeholder = t.phMsg;
+
+      document.querySelectorAll('[data-set-lang]').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.setLang === currentLang);
+      });
+    }
+
+    function getItineraryIcon(type) {
+      const icons = {
+        church: `<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 2v4m-2-2h4M6 21V11l6-5 6 5v10M9 21v-5a3 3 0 016 0v5"/></svg>`,
+        cocktail: `<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 21h8m-4-9v9M5 4h14l-7 8-7-8z"/></svg>`,
+        crown: `<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 17l2-9 4.5 4L12 5l2.5 7L19 8l2 9H3zM4 20h16"/></svg>`,
+        dinner: `<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 3v7a3 3 0 006 0V3M7 3v18M17 3v18m0-12a3 3 0 003-3V3"/></svg>`,
+        party: `<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19V6l12-3v13M9 19c0 1.1-1.3 2-3 2s-3-.9-3-2 1.3-2 3-2 3 .9 3 2zm12-3c0 1.1-1.3 2-3 2s-3-.9-3-2 1.3-2 3-2 3 .9 3 2z"/></svg>`,
+        sparkle: `<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/></svg>`
+      };
+      return icons[type] || icons.sparkle;
+    }
+
+    function renderInvitation() {
+      const L = getLocalizedContent();
+      const t = T();
+      document.title = L.evento.tituloPestana;
+
+      // 1. Sobre y Portada (con fallback automático si aún no subes la carpeta img/)
+      setBackgroundWithFallback($('splash-bg'), CONFIG.fotos.sobreFondo || CONFIG.fotos.portada, FALLBACK_IMAGES.sobre);
+      setBackgroundWithFallback($('hero-bg'), CONFIG.fotos.portada, FALLBACK_IMAGES.portada);
+
+      $('splash-etiqueta').textContent = L.evento.etiquetaSobre;
+      $('splash-nombres').textContent = L.evento.nombres;
+      $('splash-mensaje').textContent = L.evento.mensajeSobre;
+      $('splash-monograma').textContent = L.evento.monograma;
+      if (!CONFIG.musica.mostrar || !CONFIG.musica.url) {
+        $('splash-music-hint').classList.add('hidden');
+      }
+
+      $('hero-frase-sup').textContent = L.evento.fraseSuperior;
+      $('hero-tipo').textContent = L.evento.tipoEvento;
+      $('hero-nombres').textContent = L.evento.nombres;
+      $('hero-fecha-texto').textContent = L.evento.fechaTexto;
+      $('hero-cita').textContent = L.evento.cita;
+
+      // 2. Música
+      if (!audioInitialized) {
+        audioInitialized = true;
+        if (CONFIG.musica.mostrar) {
+          $('btn-music').classList.remove('hidden');
+          if (CONFIG.musica.url) $('bg-audio').src = CONFIG.musica.url;
+        }
+      }
+
+      // 3. Familias
+      if (!L.familias.mostrar) {
+        $('sec-familias').classList.add('hidden');
+      } else {
+        $('fam-intro').textContent = L.familias.intro;
+        $('fam-grid').innerHTML = L.familias.grupos.map((g) => `
+          <div class="space-y-1.5">
+            <h4 class="font-serif-luxury italic text-2xl font-semibold" style="color: var(--color-acento);">${g.titulo}</h4>
+            ${g.nombres.map((n) => `<p class="text-sm font-medium">${n}</p>`).join('')}
+          </div>
+        `).join('');
+      }
+
+      // 4. Ubicaciones
+      $('locations-grid').innerHTML = L.ubicaciones.map((u) => `
+        <article class="rounded-3xl bg-white overflow-hidden shadow-sm border flex flex-col" style="border-color: var(--color-borde);">
+          <div class="h-44 sm:h-48 w-full overflow-hidden relative bg-purple-100">
+            <img src="${u.foto}" alt="${u.lugar}" class="w-full h-full object-cover"
+              onerror="this.onerror=null; this.src='${u.fallbackFoto || FALLBACK_IMAGES.salon}';">
+            <span class="absolute top-3.5 left-3.5 px-3 py-1 rounded-full text-[10px] uppercase tracking-[0.2em] font-semibold bg-[#241636]/82 text-[#FFF3D8] backdrop-blur-sm">
+              ${u.tipo}
+            </span>
+          </div>
+          <div class="p-6 flex-1 flex flex-col justify-between text-center">
+            <div>
+              <p class="text-xs uppercase tracking-[0.22em] font-semibold mb-1.5" style="color: var(--color-oro);">${u.hora}</p>
+              <h4 class="font-serif-luxury text-2xl font-semibold mb-2">${u.lugar}</h4>
+              <p class="text-xs sm:text-sm leading-relaxed mb-5" style="color: var(--color-secundario);">${u.direccion}</p>
+            </div>
+            <div class="flex flex-wrap items-center justify-center gap-2.5">
+              <a href="${u.mapsUrl}" target="_blank" rel="noopener noreferrer"
+                class="btn-accent inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-[11px] uppercase tracking-[0.15em] font-semibold">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/>
+                </svg>
+                Google Maps
+              </a>
+              ${u.wazeUrl ? `
+                <a href="${u.wazeUrl}" target="_blank" rel="noopener noreferrer"
+                  class="btn-outline-accent inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-[11px] uppercase tracking-[0.15em] font-semibold">
+                  Waze
+                </a>
+              ` : ''}
+            </div>
+          </div>
+        </article>
+      `).join('');
+
+      // 5. Itinerario
+      if (!L.itinerario.mostrar) {
+        $('sec-itinerario').classList.add('hidden');
+      } else {
+        $('itinerary-list').innerHTML = `
+          <div class="absolute left-[23px] top-4 bottom-4 w-[1.5px] opacity-35" style="background-color: var(--color-acento);"></div>
+          ${L.itinerario.pasos.map((p) => `
+            <div class="relative flex items-start gap-4 sm:gap-5">
+              <div class="relative z-10 w-12 h-12 rounded-full bg-white border flex items-center justify-center shrink-0 shadow-sm"
+                style="border-color: var(--color-oro); color: var(--color-acento);">
+                ${getItineraryIcon(p.icono)}
+              </div>
+              <div class="flex-1 rounded-2xl bg-white px-5 py-4 shadow-sm border" style="border-color: var(--color-borde);">
+                <span class="text-[11px] uppercase tracking-[0.2em] font-semibold" style="color: var(--color-oro);">${p.hora}</span>
+                <h4 class="font-serif-luxury text-xl sm:text-2xl font-semibold leading-snug">${p.titulo}</h4>
+                <p class="text-xs sm:text-sm mt-0.5" style="color: var(--color-secundario);">${p.detalle}</p>
+              </div>
+            </div>
+          `).join('')}
+        `;
+      }
+
+      // 6. Vestimenta
+      if (!L.vestimenta.mostrar) {
+        $('sec-vestimenta').classList.add('hidden');
+      } else {
+        $('dress-title').textContent = L.vestimenta.titulo;
+        $('dress-desc').textContent = L.vestimenta.descripcion;
+        $('dress-women').textContent = L.vestimenta.mujeres;
+        $('dress-men').textContent = L.vestimenta.hombres;
+        $('dress-suggested-swatches').innerHTML = L.vestimenta.paletaSugerida.map((c) => `
+          <div class="flex flex-col items-center gap-1">
+            <span class="w-8 h-8 rounded-full shadow-inner border border-black/10" style="background-color: ${c.hex};" title="${c.nombre}"></span>
+            <span class="text-[10px]" style="color: var(--color-secundario);">${c.nombre}</span>
+          </div>
+        `).join('');
+        $('dress-reserved-note').textContent = L.vestimenta.notaColorReservado;
+      }
+
+      // 7. Regalos y Tarjeta 3D
+      if (!L.regalos.mostrar) {
+        $('sec-regalos').classList.add('hidden');
+      } else {
+        $('gifts-intro').textContent = L.regalos.intro;
+        if (!L.regalos.tiendas || !L.regalos.tiendas.length) {
+          $('stores-grid').classList.add('hidden');
+        } else {
+          $('stores-grid').innerHTML = L.regalos.tiendas.map((st, idx) => `
+            <div class="rounded-3xl bg-white p-6 shadow-sm border text-center flex flex-col justify-between" style="border-color: var(--color-borde);">
+              <div>
+                <p class="text-[10px] uppercase tracking-[0.24em] font-semibold mb-1" style="color: var(--color-oro);">${t.storeCardEyebrow}</p>
+                <h4 class="font-serif-luxury text-2xl font-semibold mb-2">${st.nombre}</h4>
+                <p class="text-xs mb-4" style="color: var(--color-secundario);">
+                  ${t.storeEventLabel} <span class="font-mono font-semibold" style="color: var(--color-texto);">${st.numeroEvento}</span>
+                </p>
+              </div>
+              <div class="flex items-center justify-center gap-2">
+                <button type="button" data-copy-store="${idx}"
+                  class="px-3.5 py-2 rounded-full text-[11px] uppercase tracking-[0.12em] font-semibold border hover:bg-purple-50 transition"
+                  style="border-color: var(--color-borde);">
+                  ${t.storeCopyNo}
+                </button>
+                <a href="${st.url}" target="_blank" rel="noopener noreferrer"
+                  class="btn-accent px-4 py-2 rounded-full text-[11px] uppercase tracking-[0.14em] font-semibold">
+                  ${t.storeGoBtn}
+                </a>
+              </div>
+            </div>
+          `).join('');
+        }
+
+        const bank = L.regalos.tarjetaBancaria;
+        if (!bank || !bank.mostrar) {
+          $('bank-section-wrap').classList.add('hidden');
+        } else {
+          $('bank-desc').textContent = bank.descripcion;
+          $('card-bank-name').textContent = bank.banco;
+          $('card-number-display').textContent = bank.numeroTarjeta || bank.clabe;
+          $('card-holder-front').textContent = bank.titular;
+          $('card-holder-back').textContent = bank.titular;
+          $('card-event-year').textContent = bank.anioEtiqueta;
+          $('card-clabe-back').textContent = bank.clabe;
+          $('card-account-back').textContent = bank.cuenta || '—';
+          $('card-concept-back').textContent = bank.concepto || 'Gift';
+          if (!bank.numeroTarjeta) $('btn-copy-card').classList.add('hidden');
+        }
+      }
+
+      // 8. Galería (se construye una sola vez con respaldo inteligente para Lightbox)
+      if (!CONFIG.galeria.mostrar || !CONFIG.galeria.imagenes.length) {
+        $('sec-galeria').classList.add('hidden');
+      } else if (!$('gallery-grid').children.length) {
+        resolvedGallerySources = [...CONFIG.galeria.imagenes];
+        $('gallery-grid').innerHTML = CONFIG.galeria.imagenes.map((src, i) => `
+          <button type="button" data-gallery-idx="${i}"
+            class="gallery-item aspect-[4/5] rounded-2xl overflow-hidden bg-purple-100 shadow-sm border focus:outline-none"
+            style="border-color: var(--color-borde);">
+            <img src="${src}" alt="Sesión Valentina ${i + 1}" loading="lazy" class="w-full h-full object-cover" data-gal-img="${i}">
+          </button>
+        `).join('');
+
+        $('gallery-grid').querySelectorAll('img[data-gal-img]').forEach((imgEl) => {
+          const i = Number(imgEl.dataset.galImg);
+          imgEl.addEventListener('error', () => {
+            const fb = FALLBACK_IMAGES.galeria[i % FALLBACK_IMAGES.galeria.length];
+            if (imgEl.src !== fb) {
+              imgEl.src = fb;
+              resolvedGallerySources[i] = fb;
+            }
+          });
+        });
+      }
+
+      // 9. Hospedaje y Notas
+      if (!L.hospedaje.mostrar || !L.hospedaje.hoteles.length) {
+        $('hotels-wrap').classList.add('hidden');
+      } else {
+        $('hotels-grid').innerHTML = L.hospedaje.hoteles.map((h) => `
+          <div class="rounded-3xl bg-white p-6 shadow-sm border flex flex-col justify-between gap-4" style="border-color: var(--color-borde);">
+            <div>
+              <h4 class="font-serif-luxury text-2xl font-semibold mb-1">${h.nombre}</h4>
+              <p class="text-xs sm:text-sm leading-relaxed" style="color: var(--color-secundario);">${h.detalle}</p>
+              ${h.telefono ? `<p class="text-xs font-medium mt-2" style="color: var(--color-acento-oscuro);">${t.hotelTelPrefix} ${h.telefono}</p>` : ''}
+            </div>
+            <div>
+              <a href="${h.url}" target="_blank" rel="noopener noreferrer"
+                class="btn-outline-accent inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-[11px] uppercase tracking-[0.14em] font-semibold">
+                ${t.hotelBtn}
+              </a>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      if (!L.notas.mostrar) {
+        $('notes-wrap').classList.add('hidden');
+      } else {
+        $('notes-grid').innerHTML = L.notas.lista.map((n) => `
+          <div class="rounded-2xl p-4 border" style="background-color: var(--color-fondo); border-color: var(--color-borde);">
+            <p class="text-xs uppercase tracking-[0.16em] font-semibold mb-1" style="color: var(--color-acento);">${n.titulo}</p>
+            <p class="text-xs sm:text-sm leading-relaxed" style="color: var(--color-secundario);">${n.texto}</p>
+          </div>
+        `).join('');
+
+        if (CONFIG.notas.hashtag) {
+          $('hashtag-text').textContent = CONFIG.notas.hashtag;
+        } else {
+          $('hashtag-box').classList.add('hidden');
+        }
+      }
+
+      // 10. RSVP y Pie
+      $('rsvp-deadline-text').textContent = L.rsvp.fechaLimiteTexto;
+      $('footer-nombres').textContent = L.evento.nombres;
+      $('footer-despedida').textContent = L.evento.despedida;
+      $('footer-estudio').textContent = L.estudio.nombreCredito;
+
+      const studioCta = $('footer-studio-cta');
+      if (L.estudio.mostrarBoton) {
+        const studioPhone = (L.estudio.whatsappNegocio || '').replace(/\D/g, '');
+        const studioMsg = L.estudio.mensajeWhatsApp || '';
+        $('footer-studio-cta-text').textContent = L.estudio.textoBoton;
+        studioCta.href = `https://wa.me/${studioPhone}?text=${encodeURIComponent(studioMsg)}`;
+      } else {
+        studioCta.classList.add('hidden');
+      }
+    }
+
+    function formatCalDate(dateObj) {
+      const pad = (n) => String(n).padStart(2, '0');
+      return (
+        dateObj.getFullYear() +
+        pad(dateObj.getMonth() + 1) +
+        pad(dateObj.getDate()) +
+        'T' +
+        pad(dateObj.getHours()) +
+        pad(dateObj.getMinutes()) +
+        pad(dateObj.getSeconds())
+      );
+    }
+
+    function updateCalendarHref() {
+      const targetDate = new Date(CONFIG.evento.fechaISO);
+      if (Number.isNaN(targetDate.getTime())) return;
+
+      const L = getLocalizedContent();
+      const durationHours = Number(CONFIG.evento.duracionHoras) || 7;
+      const endDate = new Date(targetDate.getTime() + durationHours * 3600 * 1000);
+      const startStr = formatCalDate(targetDate);
+      const endStr = formatCalDate(endDate);
+      const eventTitle = `${L.evento.tipoEvento} · ${L.evento.nombres}`;
+      const passLine = (activeVipGuest && activeVipGuest.estatus === 'Confirmado')
+        ? `\n${T().calPassNote(activeVipGuest.nombre, activeVipGuest.id, activeVipGuest.mesa)}`
+        : '';
+      const eventDetails = `${L.evento.cita || ''} ${T().calDefaultDetails}${passLine}`.trim();
+      const eventLocation = CONFIG.evento.ubicacionCalendario || '';
+
+      const gCalParams = new URLSearchParams({
+        action: 'TEMPLATE',
+        text: eventTitle,
+        dates: `${startStr}/${endStr}`,
+        details: eventDetails,
+        location: eventLocation
+      });
+      $('btn-google-calendar').href = `https://calendar.google.com/calendar/render?${gCalParams.toString()}`;
+    }
+
+    function initCountdownAndCalendar() {
+      const targetDate = new Date(CONFIG.evento.fechaISO);
+      const isValidDate = !Number.isNaN(targetDate.getTime());
+
+      const updateCountdown = () => {
+        if (!isValidDate) return;
+        const diff = targetDate.getTime() - Date.now();
+        if (diff <= 0) {
+          ['cd-days', 'cd-hours', 'cd-mins', 'cd-secs'].forEach((id) => { $(id).textContent = '00'; });
+          $('cd-finished-msg').classList.remove('hidden');
+          return;
+        }
+        const totalSeconds = Math.floor(diff / 1000);
+        $('cd-days').textContent = String(Math.floor(totalSeconds / 86400)).padStart(2, '0');
+        $('cd-hours').textContent = String(Math.floor((totalSeconds % 86400) / 3600)).padStart(2, '0');
+        $('cd-mins').textContent = String(Math.floor((totalSeconds % 3600) / 60)).padStart(2, '0');
+        $('cd-secs').textContent = String(totalSeconds % 60).padStart(2, '0');
+      };
+
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
+      updateCalendarHref();
+
+      if (!isValidDate) return;
+      $('btn-ics-calendar').addEventListener('click', () => {
+        try {
+          const L = getLocalizedContent();
+          const durationHours = Number(CONFIG.evento.duracionHoras) || 7;
+          const endDate = new Date(targetDate.getTime() + durationHours * 3600 * 1000);
+          const eventTitle = `${L.evento.tipoEvento} · ${L.evento.nombres}`;
+          const passLine = (activeVipGuest && activeVipGuest.estatus === 'Confirmado')
+            ? `\n${T().calPassNote(activeVipGuest.nombre, activeVipGuest.id, activeVipGuest.mesa)}`
+            : '';
+          const eventDetails = `${L.evento.cita || ''} ${T().calDefaultDetails}${passLine}`.trim();
+          const escapeIcs = (str) => String(str || '').replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\n/g, '\\n');
+
+          const icsContent = [
+            'BEGIN:VCALENDAR',
+            'VERSION:2.0',
+            'PRODID:-//E-Vite Studio//Invitacion XV VIP//ES',
+            'CALSCALE:GREGORIAN',
+            'BEGIN:VEVENT',
+            `UID:${Date.now()}@evitestudio`,
+            `DTSTAMP:${formatCalDate(new Date())}`,
+            `DTSTART:${formatCalDate(targetDate)}`,
+            `DTEND:${formatCalDate(endDate)}`,
+            `SUMMARY:${escapeIcs(eventTitle)}`,
+            `DESCRIPTION:${escapeIcs(eventDetails)}`,
+            `LOCATION:${escapeIcs(CONFIG.evento.ubicacionCalendario || '')}`,
+            'END:VEVENT',
+            'END:VCALENDAR'
+          ].join('\r\n');
+
+          const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = 'xv-valentina.ics';
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          URL.revokeObjectURL(url);
+          showToast(T().icsDownloaded);
+        } catch (_) {
+          showToast(T().icsError);
+        }
+      });
+    }
+
+    function renderWeatherUI(data) {
+      if (!CONFIG.clima || !CONFIG.clima.mostrar) {
+        $('sec-clima').classList.add('hidden');
+        return;
+      }
+      const t = T();
+      const L = getLocalizedContent();
+      $('weather-city').textContent = CONFIG.clima.ciudad || '';
+      $('weather-tip').textContent = L.clima.notaTemporada || '';
+
+      const decodeWmo = (code) => {
+        if (code === 0) return { icon: '☀️', label: t.wmo.clear };
+        if (code === 1) return { icon: '🌤️', label: t.wmo.mostlyClear };
+        if (code === 2) return { icon: '⛅', label: t.wmo.partlyCloudy };
+        if (code === 3) return { icon: '☁️', label: t.wmo.cloudy };
+        if (code >= 45 && code <= 48) return { icon: '🌫️', label: t.wmo.fog };
+        if (code >= 51 && code <= 57) return { icon: '🌦️', label: t.wmo.drizzle };
+        if (code >= 61 && code <= 67) return { icon: '🌧️', label: t.wmo.rain };
+        if (code >= 71 && code <= 77) return { icon: '❄️', label: t.wmo.snow };
+        if (code >= 80 && code <= 82) return { icon: '🌦️', label: t.wmo.showers };
+        if (code >= 95) return { icon: '⛈️', label: t.wmo.storm };
+        return { icon: '🌤️', label: t.wmo.pleasant };
+      };
+
+      if (!data) {
+        $('weather-icon-wrap').textContent = '🌤️';
+        $('weather-mode-badge').textContent = t.weatherSeasonBadge;
+        $('weather-temp').textContent = '22°C';
+        $('weather-range').textContent = t.weatherFallbackRange;
+        $('weather-desc').textContent = t.weatherFallbackDesc;
+        $('weather-extra').textContent = t.weatherFallbackExtra;
+        return;
+      }
+
+      const eventDateStr = String(CONFIG.evento.fechaISO || '').slice(0, 10);
+      const dailyTimes = (data.daily && data.daily.time) || [];
+      const eventIdx = dailyTimes.indexOf(eventDateStr);
+
+      if (eventIdx !== -1) {
+        const wmo = decodeWmo(data.daily.weather_code[eventIdx]);
+        const maxT = Math.round(data.daily.temperature_2m_max[eventIdx]);
+        const minT = Math.round(data.daily.temperature_2m_min[eventIdx]);
+        const rain = data.daily.precipitation_probability_max ? data.daily.precipitation_probability_max[eventIdx] : null;
+        $('weather-icon-wrap').textContent = wmo.icon;
+        $('weather-mode-badge').textContent = t.weatherEventBadge;
+        $('weather-temp').textContent = `${maxT}°C`;
+        $('weather-range').textContent = t.weatherRangeEvent(minT, maxT);
+        $('weather-desc').textContent = wmo.label;
+        $('weather-extra').textContent = rain !== null ? t.weatherRain(rain) : t.weatherForecastNote;
+      } else if (data.current) {
+        const wmo = decodeWmo(data.current.weather_code);
+        const curT = Math.round(data.current.temperature_2m);
+        const humidity = data.current.relative_humidity_2m;
+        const todayMin = data.daily && data.daily.temperature_2m_min ? Math.round(data.daily.temperature_2m_min[0]) : null;
+        const todayMax = data.daily && data.daily.temperature_2m_max ? Math.round(data.daily.temperature_2m_max[0]) : null;
+        $('weather-icon-wrap').textContent = wmo.icon;
+        $('weather-mode-badge').textContent = t.weatherTodayBadge;
+        $('weather-temp').textContent = `${curT}°C`;
+        $('weather-range').textContent = (todayMin !== null && todayMax !== null) ? t.weatherRangeToday(todayMin, todayMax) : '';
+        $('weather-desc').textContent = wmo.label;
+        $('weather-extra').textContent = Number.isFinite(humidity) ? t.weatherHumidity(humidity) : t.weatherLiveNote;
+      }
+    }
+
+    async function loadWeather() {
+      if (!CONFIG.clima || !CONFIG.clima.mostrar) {
+        $('sec-clima').classList.add('hidden');
+        return;
+      }
+      $('weather-mode-badge').textContent = T().weatherLoading;
+      $('weather-city').textContent = CONFIG.clima.ciudad || '';
+      $('weather-tip').textContent = getLocalizedContent().clima.notaTemporada || '';
+
+      try {
+        const lat = Number(CONFIG.clima.latitud);
+        const lon = Number(CONFIG.clima.longitud);
+        const apiUrl =
+          `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}` +
+          `&current=temperature_2m,relative_humidity_2m,weather_code` +
+          `&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max` +
+          `&timezone=auto&forecast_days=16`;
+        const res = await fetch(apiUrl);
+        if (!res.ok) throw new Error('Weather error');
+        lastWeatherData = await res.json();
+        renderWeatherUI(lastWeatherData);
+      } catch (_) {
+        lastWeatherData = null;
+        renderWeatherUI(null);
+      }
+    }
+
+    function setLanguage(lang) {
+      currentLang = (lang === 'en') ? 'en' : 'es';
+      cachedQrPass = null;
+      applyUiLanguageLabels();
+      renderInvitation();
+      updateCalendarHref();
+      renderWeatherUI(lastWeatherData);
+      refreshGuestSessionTexts(true);
+    }
+
+    function initInteractions() {
+      if (CONFIG.idioma && CONFIG.idioma.habilitarBilingue) {
+        $('lang-switcher-wrap').classList.remove('hidden');
+        document.querySelectorAll('[data-set-lang]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            if (btn.dataset.setLang && btn.dataset.setLang !== currentLang) {
+              setLanguage(btn.dataset.setLang);
+            }
+          });
+        });
+      }
+
+      const audio = $('bg-audio');
+      const musicBtn = $('btn-music');
+      let isPlaying = false;
+
+      async function toggleMusic(forcePlay = false) {
+        if (!CONFIG.musica.url) {
+          if (!forcePlay) showToast(T().toastNoMusic);
+          return;
+        }
+        try {
+          if (forcePlay || !isPlaying) {
+            await audio.play();
+            isPlaying = true;
+          } else {
+            audio.pause();
+            isPlaying = false;
+          }
+          musicBtn.classList.toggle('music-playing', isPlaying);
+        } catch (_) {
+          isPlaying = false;
+          musicBtn.classList.remove('music-playing');
+        }
+      }
+
+      $('btn-open-invitation').addEventListener('click', () => {
+        $('splash-screen').classList.add('closed');
+        if (CONFIG.musica.mostrar && CONFIG.musica.url) toggleMusic(true);
+      });
+      musicBtn.addEventListener('click', () => toggleMusic(false));
+
+      $('stores-grid').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-copy-store]');
+        if (!btn) return;
+        const store = CONFIG.regalos.tiendas[Number(btn.dataset.copyStore)];
+        if (store) copyToClipboard(store.numeroEvento, T().labelStoreNo(store.nombre));
+      });
+
+      const bankCard = $('interactive-bank-card');
+      const toggleFlip = () => bankCard.classList.toggle('is-flipped');
+      bankCard.addEventListener('click', toggleFlip);
+      bankCard.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggleFlip(); }
+      });
+      $('btn-flip-card').addEventListener('click', toggleFlip);
+      $('btn-copy-clabe').addEventListener('click', () => copyToClipboard(CONFIG.regalos.tarjetaBancaria.clabe, T().labelClabe));
+      $('btn-copy-card').addEventListener('click', () => copyToClipboard(CONFIG.regalos.tarjetaBancaria.numeroTarjeta, T().labelCard));
+      $('btn-copy-hashtag').addEventListener('click', () => copyToClipboard(CONFIG.notas.hashtag, T().labelHashtag));
+
+      // Lightbox
+      let currentGalleryIdx = 0;
+      const lb = $('lightbox');
+      const lbImg = $('lb-img');
+      function openLightbox(idx) {
+        if (!resolvedGallerySources.length) return;
+        currentGalleryIdx = (idx + resolvedGallerySources.length) % resolvedGallerySources.length;
+        lbImg.src = resolvedGallerySources[currentGalleryIdx];
+        lb.classList.remove('hidden');
+      }
+      $('gallery-grid').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-gallery-idx]');
+        if (btn) openLightbox(Number(btn.dataset.galleryIdx));
+      });
+      $('lb-close').addEventListener('click', () => lb.classList.add('hidden'));
+      $('lb-prev').addEventListener('click', () => openLightbox(currentGalleryIdx - 1));
+      $('lb-next').addEventListener('click', () => openLightbox(currentGalleryIdx + 1));
+      lb.addEventListener('click', (e) => { if (e.target === lb) lb.classList.add('hidden'); });
+
+      // RSVP estatus
+      $('rsvp-status').addEventListener('change', (e) => {
+        const attending = e.target.value === 'yes';
+        $('rsvp-guests-wrap').style.opacity = attending ? '1' : '0.45';
+        $('rsvp-guests').disabled = !attending;
+        if (activeVipGuest) {
+          $('rsvp-submit-text').textContent = attending ? T().submitVipYes : T().submitVipNo;
+        }
+      });
+
+      // Buscador código VIP
+      const handleCodeSearch = async () => {
+        const code = $('rsvp-code-input').value.trim();
+        const errEl = $('rsvp-code-error');
+        const btn = $('btn-load-code');
+        errEl.classList.add('hidden');
+        if (!code) {
+          errEl.textContent = T().vipEmptyErr;
+          errEl.classList.remove('hidden');
+          return;
+        }
+        btn.disabled = true;
+        btn.textContent = '...';
+        try {
+          const guest = await fetchVipGuestById(code);
+          applyVipGuestToUI(guest);
+          showToast(T().vipLoadedToast(guest.nombre));
+        } catch (err) {
+          errEl.textContent = err.message || T().vipNotFound;
+          errEl.classList.remove('hidden');
+        } finally {
+          btn.disabled = false;
+          btn.textContent = T().vipSearchBtn;
+        }
+      };
+
+      $('btn-load-code').addEventListener('click', handleCodeSearch);
+      $('rsvp-code-input').addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') { e.preventDefault(); handleCodeSearch(); }
+      });
+
+      $('btn-download-qr').addEventListener('click', () => handleSaveQrClick(activeVipGuest));
+      $('btn-edit-rsvp-from-qr').addEventListener('click', () => showRsvpForm());
+      $('btn-edit-rsvp-from-declined').addEventListener('click', () => showRsvpForm());
+
+      $('btn-qr-modal-close').addEventListener('click', () => $('qr-save-modal').classList.add('hidden'));
+      $('qr-save-modal').addEventListener('click', (e) => { if (e.target === $('qr-save-modal')) $('qr-save-modal').classList.add('hidden'); });
+      $('btn-qr-modal-share').addEventListener('click', async () => {
+        if (!activeVipGuest) return;
+        const assets = await prepareQrPassAssets(activeVipGuest);
+        if (assets && canNativeShareFile(assets.file)) {
+          try {
+            await navigator.share({
+              files: [assets.file],
+              title: `${T().qrModalTitle} · ${getLocalizedContent().evento.nombres}`,
+              text: `${activeVipGuest.nombre} (${activeVipGuest.id})`
+            });
+            showToast(T().toastQrShared);
+          } catch (_) {}
+        }
+      });
+      $('btn-qr-modal-download').addEventListener('click', async () => {
+        if (!activeVipGuest) return;
+        const assets = await prepareQrPassAssets(activeVipGuest);
+        if (triggerBlobDownload(assets)) showToast(T().toastQrSaved);
+        else showToast(T().toastQrErr);
+      });
+
+      $('rsvp-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const t = T();
+        const L = getLocalizedContent();
+        const name = $('rsvp-name').value.trim();
+        if (!name) {
+          showToast(t.toastNameReq);
+          return;
+        }
+
+        const attending = $('rsvp-status').value === 'yes';
+        const guests = $('rsvp-guests').value;
+        const diet = $('rsvp-diet').value.trim();
+        const song = $('rsvp-song').value.trim();
+        const message = $('rsvp-message').value.trim();
+        const apiUrl = (CONFIG.rsvp.apiUrl || '').trim();
+
+        if (activeVipGuest && apiUrl) {
+          const submitBtn = $('rsvp-submit-btn');
+          const submitTxt = $('rsvp-submit-text');
+          submitBtn.disabled = true;
+          submitTxt.textContent = t.submitSaving;
+
+          try {
+            const res = await fetch(apiUrl, {
+              method: 'POST',
+              headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+              body: JSON.stringify({
+                action: 'rsvp',
+                id: activeVipGuest.id,
+                estatus: attending ? 'Confirmado' : 'No asiste',
+                pasesConfirmados: attending ? Number(guests) : 0,
+                alergias: attending ? diet : '',
+                cancion: attending ? song : '',
+                mensaje: message
+              }),
+              redirect: 'follow'
+            });
+            const data = await res.json();
+            if (!data.ok || !data.guest) throw new Error(data.error || t.toastConnErr);
+
+            activeVipGuest = data.guest;
+            if (attending) {
+              showQrPassCard(activeVipGuest);
+              showToast(t.toastVipSaved);
+            } else {
+              showDeclinedCard(activeVipGuest);
+              showToast(t.toastDeclinedSaved);
+            }
+          } catch (err) {
+            showToast(err.message || t.toastConnErr);
+          } finally {
+            submitBtn.disabled = false;
+            submitTxt.textContent = attending ? t.submitVipYes : t.submitVipNo;
+          }
+          return;
+        }
+
+        const lines = [
+          t.waIntro(L.evento.tipoEvento, L.evento.nombres),
+          `• *${t.waName}:* ${name}`,
+          `• *${t.waStatus}:* ${attending ? t.waYesVal : t.waNoVal}`
+        ];
+        if (attending) {
+          lines.push(`• *${t.waGuests}:* ${guests}`);
+          if (diet) lines.push(`• *${t.waDiet}:* ${diet}`);
+          if (song) lines.push(`• *${t.waSong}:* ${song}`);
+        }
+        if (message) lines.push(`• *${t.waMsg}:* ${message}`);
+
+        const phone = (CONFIG.rsvp.whatsappNumero || '').replace(/\D/g, '');
+        window.open(`https://wa.me/${phone}?text=${encodeURIComponent(lines.join('\n'))}`, '_blank', 'noopener,noreferrer');
+        showToast(t.toastOpeningWa);
+      });
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+      document.querySelectorAll('.reveal').forEach((node) => observer.observe(node));
+    }
+
+    currentLang = resolveInitialLang();
+    applyThemeColors();
+    applyUiLanguageLabels();
+    renderInvitation();
+    initGuestSession();
+    initCountdownAndCalendar();
+    loadWeather();
+    initInteractions();
+  </script>
+</body>
+</html>
